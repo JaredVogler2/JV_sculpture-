@@ -230,6 +230,18 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
                          ["validation/slicing_report.json"],
                          "hints are the slicer's own bridging / bed-adhesion remarks on parts printed without "
                          "supports by design; see docs/print_settings.md"))
+        fb = (sl.get("filament_budget") or {}).get(cfg.printing.scheme)
+        if fb:
+            ok = all(m["fits_one_spool"] for m in fb["materials"].values())
+            reqs.append(_req("S2", f"One complete build (incl. coupons, prototypes, a spare lattice) fits the owner's "
+                                   f"filament: one 1 kg spool each of black PETG and white PLA+ (scheme "
+                                   f"'{cfg.printing.scheme}', {cfg.printing.get('printer', 'printer')})",
+                             "PASS" if ok else "FAIL",
+                             {k: {x: m[x] for x in ("name", "grams", "spool_g", "margin_g")}
+                              for k, m in fb["materials"].items()},
+                             ["validation/slicing_report.json", "production/print_plates.json"],
+                             "grams from the generated toolpaths of every file with the part's own filament; purge "
+                             "waste of the multi-material unit is not included (single-material plates need none)"))
     else:
         reqs.append(_req("S1", "Slicer readiness", "NOT_RUN", note="run `python -m umbra.cli slice`"))
     for pid, text in PHYSICAL:

@@ -1,44 +1,45 @@
 category,item,quantity,specification,alternative,est_unit_price_eur_UNVERIFIED,used_for
-printed,sculpture_cap.stl,1,"black PLA+, 52.28 g each as sliced",-,,sculpture
-printed,sculpture_plinth.stl,1,"black PLA+, 103.33 g each as sliced",-,,sculpture
-printed,sculpture_lattice.stl,1,"black PLA+, 12.42 g each as sliced",-,,sculpture
-printed,mech_base_shell.stl,1,"black PLA+, 179.83 g each as sliced",-,,mechanism
-printed,mech_mid_plate.stl,1,"black PLA+, 62.85 g each as sliced",-,,mechanism
-printed,mech_deck.stl,1,"black PLA+, 90.29 g each as sliced",-,,mechanism
-printed,mech_cam.stl,1,"black PLA+, 77.59 g each as sliced",-,,mechanism
-printed,mech_turntable.stl,1,"black PLA+, 49.56 g each as sliced",-,,mechanism
-printed,mech_rack_slider.stl,1,"black PLA+, 5.31 g each as sliced",-,,mechanism
-printed,mech_spacer_a.stl,1,"black PLA+, 0.79 g each as sliced",-,,mechanism
-printed,mech_spacer_b.stl,1,"black PLA+, 0.12 g each as sliced",-,,mechanism
-printed,mech_magnet_cap.stl,4,"black PLA+, 0.76 g each as sliced",-,,mechanism
-printed,mech_idler_gear.stl,1,"black PLA+, 5.47 g each as sliced",-,,mechanism
-printed,mech_crank_shaft.stl,1,"black PLA+, 5.41 g each as sliced",-,,mechanism
-printed,mech_crank_knob.stl,1,"black PLA+, 5.32 g each as sliced",-,,mechanism
-printed,mech_shutter_follower.stl,1,"black PLA+, 2.56 g each as sliced",-,,mechanism
-printed,mech_vane_shaft.stl,1,"black PLA+, 4.86 g each as sliced",-,,mechanism
-printed,mech_shutter_vane.stl,1,"black PLA+, 7.39 g each as sliced",-,,mechanism
-printed,mech_rod_trunnion.stl,1,"black PLA+, 0.61 g each as sliced",-,,mechanism
-printed,mech_rail_a.stl,1,"black PLA+, 31.15 g each as sliced",-,,mechanism
-printed,mech_rail_b.stl,1,"black PLA+, 27.2 g each as sliced",-,,mechanism
-printed,mech_mast_sled.stl,1,"black PLA+, 45.99 g each as sliced",-,,mechanism
-printed,mech_mast_column.stl,1,"black PLA+, 22.84 g each as sliced",-,,mechanism
-printed,mech_led_carriage.stl,1,"black PLA+, 13.93 g each as sliced",-,,mechanism
-printed,mech_led_head.stl,1,"black PLA+, 10.76 g each as sliced",-,,mechanism
-printed,mech_snoot.stl,1,"black PLA+, 10.66 g each as sliced",-,,mechanism
-printed,mech_aperture_plate_2p0.stl,1,"black PLA+, 0.99 g each as sliced",-,,mechanism
-printed,mech_aperture_plate_2p6.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
-printed,mech_aperture_plate_3p0.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
-printed,mech_aperture_plate_3p6.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
-printed,mech_screen_foot.stl,2,"black PLA+, 27.99 g each as sliced",-,,mechanism
-printed,mech_coupon_clearance_plate.stl,1,"black PLA+, 10.55 g each as sliced",-,,mechanism
-printed,mech_coupon_clearance_plug.stl,1,"black PLA+, 2.18 g each as sliced",-,,mechanism
-printed,mech_coupon_bearing.stl,1,"black PLA+, 15.73 g each as sliced",-,,mechanism
-printed,mech_coupon_magnet.stl,1,"black PLA+, 8.93 g each as sliced",-,,mechanism
-printed,mech_coupon_fasteners.stl,1,"black PLA+, 9.94 g each as sliced",-,,mechanism
-printed,mech_coupon_rack_bed.stl,1,"black PLA+, 9.73 g each as sliced",-,,mechanism
-printed,mech_coupon_rack.stl,1,"black PLA+, 1.69 g each as sliced",-,,mechanism
-printed,mech_coupon_pinion.stl,1,"black PLA+, 2.38 g each as sliced",-,,mechanism
-printed,TOTAL filament (all files in outputs/stl),1,952.6 g as sliced; 1 kg spool is enough,-,20.0,"price = one 1 kg spool, estimate"
+printed,sculpture_cap.stl,1,"black PETG, 53.54 g each as sliced",-,,sculpture
+printed,sculpture_plinth.stl,1,"black PETG, 105.83 g each as sliced",-,,sculpture
+printed,sculpture_lattice.stl,2,"black PETG, 12.72 g each as sliced",-,,sculpture
+printed,mech_base_shell.stl,1,"white PLA+, 179.83 g each as sliced",-,,mechanism
+printed,mech_mid_plate.stl,1,"white PLA+, 62.85 g each as sliced",-,,mechanism
+printed,mech_deck.stl,1,"white PLA+, 90.29 g each as sliced",-,,mechanism
+printed,mech_cam.stl,1,"white PLA+, 77.59 g each as sliced",-,,mechanism
+printed,mech_turntable.stl,1,"white PLA+, 49.56 g each as sliced",-,,mechanism
+printed,mech_rack_slider.stl,1,"white PLA+, 5.31 g each as sliced",-,,mechanism
+printed,mech_spacer_a.stl,1,"white PLA+, 0.79 g each as sliced",-,,mechanism
+printed,mech_spacer_b.stl,1,"white PLA+, 0.12 g each as sliced",-,,mechanism
+printed,mech_magnet_cap.stl,4,"white PLA+, 0.76 g each as sliced",-,,mechanism
+printed,mech_idler_gear.stl,1,"white PLA+, 5.47 g each as sliced",-,,mechanism
+printed,mech_crank_shaft.stl,1,"white PLA+, 5.41 g each as sliced",-,,mechanism
+printed,mech_crank_knob.stl,1,"white PLA+, 5.32 g each as sliced",-,,mechanism
+printed,mech_shutter_follower.stl,1,"white PLA+, 2.56 g each as sliced",-,,mechanism
+printed,mech_vane_shaft.stl,1,"white PLA+, 4.86 g each as sliced",-,,mechanism
+printed,mech_shutter_vane.stl,1,"black PETG, 7.57 g each as sliced",-,,mechanism
+printed,mech_rod_trunnion.stl,1,"white PLA+, 0.61 g each as sliced",-,,mechanism
+printed,mech_rail_a.stl,1,"white PLA+, 31.15 g each as sliced",-,,mechanism
+printed,mech_rail_b.stl,1,"white PLA+, 27.2 g each as sliced",-,,mechanism
+printed,mech_mast_sled.stl,1,"white PLA+, 45.99 g each as sliced",-,,mechanism
+printed,mech_mast_column.stl,1,"white PLA+, 22.84 g each as sliced",-,,mechanism
+printed,mech_led_carriage.stl,1,"white PLA+, 13.93 g each as sliced",-,,mechanism
+printed,mech_led_head.stl,1,"black PETG, 11.02 g each as sliced",-,,mechanism
+printed,mech_snoot.stl,1,"black PETG, 10.92 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_2p0.stl,1,"white PLA+, 0.99 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_2p6.stl,1,"white PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_3p0.stl,1,"white PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_3p6.stl,1,"white PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_screen_foot.stl,2,"white PLA+, 27.99 g each as sliced",-,,mechanism
+printed,mech_coupon_clearance_plate.stl,1,"white PLA+, 10.55 g each as sliced",-,,mechanism
+printed,mech_coupon_clearance_plug.stl,1,"white PLA+, 2.18 g each as sliced",-,,mechanism
+printed,mech_coupon_bearing.stl,1,"white PLA+, 15.73 g each as sliced",-,,mechanism
+printed,mech_coupon_magnet.stl,1,"white PLA+, 8.93 g each as sliced",-,,mechanism
+printed,mech_coupon_fasteners.stl,1,"white PLA+, 9.94 g each as sliced",-,,mechanism
+printed,mech_coupon_rack_bed.stl,1,"white PLA+, 9.73 g each as sliced",-,,mechanism
+printed,mech_coupon_rack.stl,1,"white PLA+, 1.69 g each as sliced",-,,mechanism
+printed,mech_coupon_pinion.stl,1,"white PLA+, 2.38 g each as sliced",-,,mechanism
+filament,"ELEGOO Rapid PETG, black, 1.75 mm",1,307 g for one complete build (scheme functional); 693 g left on a 1 kg spool,-,0.0,owner's stock
+filament,"ELEGOO PLA+, white, 1.75 mm",1,774 g for one complete build (scheme functional); 226 g left on a 1 kg spool,-,0.0,owner's stock
 hardware,"Ball bearing 608 (8 x 22 x 7), 2RS or ZZ",3,ABEC-1 skate bearing is sufficient,printed bushing ring (higher friction: detent dead band grows),0.8,"turntable hub (2), cam (1)"
 hardware,Ball bearing MR63ZZ (3 x 6 x 2.5),3,miniature flanged-less,6 mm brass tube spacer on the same screw,0.7,cam follower rollers
 hardware,Hex bolt M8 x 45 fully threaded (ISO 4017) + M8 nut,1,"steel, zinc plated",M8 threaded rod + 2 nuts,0.6,dead shaft of turntable and cam

@@ -1,8 +1,8 @@
 {
  "project": "UMBRA MECHANICA",
- "generated": "2026-11-28T06:55:36Z",
- "config_hash": "06c648105a7d4994",
- "code_revision": "1110416",
+ "generated": "2026-11-28T11:49:04Z",
+ "config_hash": "51422a171dec9b13",
+ "code_revision": "8ab01c7",
  "units": "mm",
  "decoders": {
   "cv2_aruco": true,
@@ -2899,215 +2899,215 @@
      "mech_aperture_plate_2p0": {
       "status": "SLICED",
       "filament_g": 0.99,
-      "time": "7m 58s"
+      "time": "7m 59s"
      },
      "mech_aperture_plate_2p6": {
       "status": "SLICED",
       "filament_g": 0.98,
-      "time": "7m 56s"
+      "time": "7m 58s"
      },
      "mech_aperture_plate_3p0": {
       "status": "SLICED",
       "filament_g": 0.98,
-      "time": "7m 56s"
+      "time": "7m 57s"
      },
      "mech_aperture_plate_3p6": {
       "status": "SLICED",
       "filament_g": 0.98,
-      "time": "7m 54s"
+      "time": "7m 56s"
      },
      "mech_base_shell": {
       "status": "SLICED",
       "filament_g": 179.83,
-      "time": "18h 33m 19s"
+      "time": "18h 33m 20s"
      },
      "mech_cam": {
       "status": "SLICED",
       "filament_g": 77.59,
-      "time": "7h 9m 20s"
+      "time": "7h 9m 21s"
      },
      "mech_coupon_bearing": {
       "status": "SLICED",
       "filament_g": 15.73,
-      "time": "1h 34m 28s"
+      "time": "1h 34m 30s"
      },
      "mech_coupon_clearance_plate": {
       "status": "SLICED",
       "filament_g": 10.55,
-      "time": "1h 11m 3s"
+      "time": "1h 11m 4s"
      },
      "mech_coupon_clearance_plug": {
       "status": "SLICED",
       "filament_g": 2.18,
-      "time": "16m 42s"
+      "time": "16m 43s"
      },
      "mech_coupon_fasteners": {
       "status": "SLICED",
       "filament_g": 9.94,
-      "time": "1h 9m 55s"
+      "time": "1h 9m 57s"
      },
      "mech_coupon_magnet": {
       "status": "SLICED",
       "filament_g": 8.93,
-      "time": "57m 17s"
+      "time": "57m 19s"
      },
      "mech_coupon_pinion": {
       "status": "SLICED",
       "filament_g": 2.38,
-      "time": "15m 22s"
+      "time": "15m 23s"
      },
      "mech_coupon_rack": {
       "status": "SLICED",
       "filament_g": 1.69,
-      "time": "10m 0s"
+      "time": "10m 2s"
      },
      "mech_coupon_rack_bed": {
       "status": "SLICED",
       "filament_g": 9.73,
-      "time": "1h 4m 9s"
+      "time": "1h 4m 10s"
      },
      "mech_crank_knob": {
       "status": "SLICED",
       "filament_g": 5.32,
-      "time": "39m 0s"
+      "time": "39m 2s"
      },
      "mech_crank_shaft": {
       "status": "SLICED",
       "filament_g": 5.41,
-      "time": "48m 46s"
+      "time": "48m 47s"
      },
      "mech_deck": {
       "status": "SLICED",
       "filament_g": 90.29,
-      "time": "10h 47m 48s"
+      "time": "10h 47m 50s"
      },
      "mech_idler_gear": {
       "status": "SLICED",
       "filament_g": 5.47,
-      "time": "36m 13s"
+      "time": "36m 15s"
      },
      "mech_led_carriage": {
       "status": "SLICED",
       "filament_g": 13.93,
-      "time": "1h 14m 10s"
+      "time": "1h 14m 12s"
      },
      "mech_led_head": {
       "status": "SLICED",
-      "filament_g": 10.76,
-      "time": "1h 7m 2s"
+      "filament_g": 11.02,
+      "time": "1h 7m 3s"
      },
      "mech_magnet_cap": {
       "status": "SLICED",
       "filament_g": 0.76,
-      "time": "5m 32s"
+      "time": "5m 33s"
      },
      "mech_mast_column": {
       "status": "SLICED",
       "filament_g": 22.84,
-      "time": "2h 3m 54s"
+      "time": "2h 3m 56s"
      },
      "mech_mast_sled": {
       "status": "SLICED",
       "filament_g": 45.99,
-      "time": "4h 54m 31s"
+      "time": "4h 54m 33s"
      },
      "mech_mid_plate": {
       "status": "SLICED",
       "filament_g": 62.85,
-      "time": "7h 29m 24s"
+      "time": "7h 29m 25s"
      },
      "mech_rack_slider": {
       "status": "SLICED",
       "filament_g": 5.31,
-      "time": "31m 30s"
+      "time": "31m 31s"
      },
      "mech_rail_a": {
       "status": "SLICED",
       "filament_g": 31.15,
-      "time": "3h 33m 58s"
+      "time": "3h 34m 0s"
      },
      "mech_rail_b": {
       "status": "SLICED",
       "filament_g": 27.2,
-      "time": "2h 40m 22s"
+      "time": "2h 40m 24s"
      },
      "mech_rod_trunnion": {
       "status": "SLICED",
       "filament_g": 0.61,
-      "time": "6m 41s"
+      "time": "6m 43s"
      },
      "mech_screen_foot": {
       "status": "SLICED",
       "filament_g": 27.99,
-      "time": "2h 23m 9s"
+      "time": "2h 23m 10s"
      },
      "mech_shutter_follower": {
       "status": "SLICED",
       "filament_g": 2.56,
-      "time": "18m 10s"
+      "time": "18m 11s"
      },
      "mech_shutter_vane": {
       "status": "SLICED",
-      "filament_g": 7.39,
-      "time": "1h 9m 23s"
+      "filament_g": 7.57,
+      "time": "1h 9m 24s"
      },
      "mech_snoot": {
       "status": "SLICED",
-      "filament_g": 10.66,
-      "time": "1h 9m 22s"
+      "filament_g": 10.92,
+      "time": "1h 9m 24s"
      },
      "mech_spacer_a": {
       "status": "SLICED",
       "filament_g": 0.79,
-      "time": "9m 17s"
+      "time": "9m 19s"
      },
      "mech_spacer_b": {
       "status": "SLICED",
       "filament_g": 0.12,
-      "time": "1m 29s"
+      "time": "1m 30s"
      },
      "mech_turntable": {
       "status": "SLICED",
       "filament_g": 49.56,
-      "time": "5h 7m 56s"
+      "time": "5h 7m 57s"
      },
      "mech_vane_shaft": {
       "status": "SLICED",
       "filament_g": 4.86,
-      "time": "27m 28s"
+      "time": "27m 29s"
      },
      "sculpture_cap": {
       "status": "SLICED",
-      "filament_g": 52.28,
-      "time": "6h 51m 42s"
+      "filament_g": 53.54,
+      "time": "6h 51m 43s"
      },
      "sculpture_lattice": {
       "status": "SLICED",
-      "filament_g": 12.42,
-      "time": "1h 50m 51s"
+      "filament_g": 12.72,
+      "time": "1h 50m 52s"
      },
      "sculpture_plinth": {
       "status": "SLICED",
-      "filament_g": 103.33,
-      "time": "10h 23m 30s"
+      "filament_g": 105.83,
+      "time": "10h 23m 31s"
      },
      "name_only_riser": {
       "status": "SLICED",
-      "filament_g": 85.87,
-      "time": "8h 40m 22s"
+      "filament_g": 87.95,
+      "time": "8h 40m 23s"
      },
      "optical_coupon": {
       "status": "SLICED",
-      "filament_g": 4.95,
-      "time": "44m 18s"
+      "filament_g": 5.07,
+      "time": "44m 20s"
      },
      "qr_coupon_stand": {
       "status": "SLICED",
       "filament_g": 18.02,
-      "time": "1h 39m 14s"
+      "time": "1h 39m 15s"
      }
     },
-    "production_filament_total_g": 952.6,
+    "production_filament_total_g": 970.1,
     "tie_toolpath_check": {
      "status": "PASS",
      "layers_checked": [
@@ -3149,6 +3149,30 @@
     "validation/slicing_report.json"
    ],
    "note": "hints are the slicer's own bridging / bed-adhesion remarks on parts printed without supports by design; see docs/print_settings.md"
+  },
+  {
+   "id": "S2",
+   "requirement": "One complete build (incl. coupons, prototypes, a spare lattice) fits the owner's filament: one 1 kg spool each of black PETG and white PLA+ (scheme 'functional', ELEGOO Centauri Carbon 2 Combo (CoreXY, 0.4 mm nozzle, 256 x 256 x 256 mm))",
+   "status": "PASS",
+   "metrics": {
+    "black_petg": {
+     "name": "ELEGOO Rapid PETG, black, 1.75 mm",
+     "grams": 307.3,
+     "spool_g": 1000.0,
+     "margin_g": 692.7
+    },
+    "white_pla": {
+     "name": "ELEGOO PLA+, white, 1.75 mm",
+     "grams": 773.8,
+     "spool_g": 1000.0,
+     "margin_g": 226.2
+    }
+   },
+   "artifacts": [
+    "validation/slicing_report.json",
+    "production/print_plates.json"
+   ],
+   "note": "grams from the generated toolpaths of every file with the part's own filament; purge waste of the multi-material unit is not included (single-material plates need none)"
   },
   {
    "id": "P1",

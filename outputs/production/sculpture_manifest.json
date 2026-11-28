@@ -1,8 +1,8 @@
 {
  "units": "mm",
- "config_hash": "06c648105a7d4994",
- "code_revision": "1110416",
- "generated": "2026-11-28T06:53:08Z",
+ "config_hash": "51422a171dec9b13",
+ "code_revision": "8ab01c7",
+ "generated": "2026-11-28T11:47:06Z",
  "parts": {
   "sculpture_cap": {
    "step": "step/sculpture_cap.step",
@@ -19,7 +19,7 @@
     0.0
    ],
    "volume_mm3": 58279.2,
-   "mass_solid_g": 72.3,
+   "mass_solid_g": 74.0,
    "valid_brep": true,
    "solids": 1,
    "body_to_print": [
@@ -48,10 +48,10 @@
      1.0
     ]
    ],
-   "sha256_step": "8b8131c3abf5895c543faaf54666b46d5ca9df9d46186277bc6ff2a2400d4dd9",
+   "sha256_step": "8b7fc648afa345ddbda734548481a573d685939dc723d52f7d09e0de1bba0258",
    "sha256_stl": "900e67596a0b6be89c89d78b1be1e3f10600e9501e5205a290bf5790f0af55e7",
    "quantity": 1,
-   "material": "PLA+ (black)",
+   "material": "ELEGOO Rapid PETG, black, 1.75 mm",
    "print": {
     "orientation": "lid slab flat on the bed, letters up",
     "supports": "tree/organic supports under letter overhangs only (bars of E, bowls of R/G/D, arms of J); none on the bed side",
@@ -77,7 +77,7 @@
     0.0
    ],
    "volume_mm3": 95960.7,
-   "mass_solid_g": 119.0,
+   "mass_solid_g": 121.9,
    "valid_brep": true,
    "solids": 1,
    "body_to_print": [
@@ -106,10 +106,10 @@
      1.0
     ]
    ],
-   "sha256_step": "cc2c44265fcdf168a74b1fab9455795072d4b8a33ea80d3b14d2c17d97d2ebd3",
+   "sha256_step": "0ec72a455f69cd4392fc77e562eb7733e3d9ec86705d84fccdcd1a037f32099c",
    "sha256_stl": "d99ce007b72bcf5b7026c6eda48c999bc671d253e725287ff7d8c0512da4a097",
    "quantity": 1,
-   "material": "PLA+ (black)",
+   "material": "ELEGOO Rapid PETG, black, 1.75 mm",
    "print": {
     "orientation": "floor on the bed, walls vertical",
     "supports": "none (no bridges: the entrance aperture is open to the top and closed by the lid)",
@@ -135,7 +135,7 @@
     -0.0
    ],
    "volume_mm3": 9859.6,
-   "mass_solid_g": 12.2,
+   "mass_solid_g": 12.5,
    "valid_brep": true,
    "solids": 1,
    "body_to_print": [
@@ -164,10 +164,10 @@
      1.0
     ]
    ],
-   "sha256_step": "650fb0a5669f3a1b9dd7104eb8fd5beebe2a1946b787511ab9ed10397457bb77",
+   "sha256_step": "184d268810acc5084c1bd2574a89d84f259763ba74121702382791fd12261f74",
    "sha256_stl": "620f80be49a459b9a840aed5a973b3e6dfc5cc55fc72347223b9e63c54477b61",
    "quantity": 1,
-   "material": "PLA+ (black)",
+   "material": "ELEGOO Rapid PETG, black, 1.75 mm",
    "print": {
     "orientation": "flat, source-facing face on the bed (openings widen upwards)",
     "supports": "none",

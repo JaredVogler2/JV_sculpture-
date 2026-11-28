@@ -319,7 +319,7 @@ round-trip volumes match (manifest, `--roundtrip`).
 
 ## 14. Printed parts
 
-Material black PLA+, 0.4 mm nozzle, 0.2 mm layers unless noted.  Mass in this table = volume x
+Material: white PLA+ for the mechanism, black PETG for the light-path parts (`led_head`, `snoot`, `shutter_vane`) - see `print_settings.md`; 0.4 mm nozzle, 0.2 mm layers unless noted.  Mass in this table = volume x
 1.24 g/cm^3 x an assumed solid fraction per part; the masses and times actually produced by the slicer
 are in `docs/print_settings.md` (generated from `outputs/validation/slicing_report.json`).
 

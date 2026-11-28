@@ -5,6 +5,24 @@
    "filament_used_g": 0.99,
    "filament_used_mm": 330.39,
    "filament_used_cm3": 0.79,
+   "estimated_time": "7m 59s",
+   "layers": 5,
+   "status": "SLICED",
+   "settings": {
+    "layer": 0.2,
+    "perimeters": 3,
+    "infill": "20%",
+    "supports": false,
+    "brim": 0
+   },
+   "warnings": [],
+   "material": "white_pla",
+   "quantity": 1
+  },
+  "mech_aperture_plate_2p6": {
+   "filament_used_g": 0.98,
+   "filament_used_mm": 329.65,
+   "filament_used_cm3": 0.79,
    "estimated_time": "7m 58s",
    "layers": 5,
    "status": "SLICED",
@@ -16,29 +34,31 @@
     "brim": 0
    },
    "warnings": [],
-   "quantity": 1
-  },
-  "mech_aperture_plate_2p6": {
-   "filament_used_g": 0.98,
-   "filament_used_mm": 329.65,
-   "filament_used_cm3": 0.79,
-   "estimated_time": "7m 56s",
-   "layers": 5,
-   "status": "SLICED",
-   "settings": {
-    "layer": 0.2,
-    "perimeters": 3,
-    "infill": "20%",
-    "supports": false,
-    "brim": 0
-   },
-   "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_aperture_plate_3p0": {
    "filament_used_g": 0.98,
    "filament_used_mm": 329.05,
    "filament_used_cm3": 0.79,
+   "estimated_time": "7m 57s",
+   "layers": 5,
+   "status": "SLICED",
+   "settings": {
+    "layer": 0.2,
+    "perimeters": 3,
+    "infill": "20%",
+    "supports": false,
+    "brim": 0
+   },
+   "warnings": [],
+   "material": "white_pla",
+   "quantity": 1
+  },
+  "mech_aperture_plate_3p6": {
+   "filament_used_g": 0.98,
+   "filament_used_mm": 327.7,
+   "filament_used_cm3": 0.79,
    "estimated_time": "7m 56s",
    "layers": 5,
    "status": "SLICED",
@@ -50,30 +70,14 @@
     "brim": 0
    },
    "warnings": [],
-   "quantity": 1
-  },
-  "mech_aperture_plate_3p6": {
-   "filament_used_g": 0.98,
-   "filament_used_mm": 327.7,
-   "filament_used_cm3": 0.79,
-   "estimated_time": "7m 54s",
-   "layers": 5,
-   "status": "SLICED",
-   "settings": {
-    "layer": 0.2,
-    "perimeters": 3,
-    "infill": "20%",
-    "supports": false,
-    "brim": 0
-   },
-   "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_base_shell": {
    "filament_used_g": 179.83,
    "filament_used_mm": 60294.48,
    "filament_used_cm3": 145.03,
-   "estimated_time": "18h 33m 19s",
+   "estimated_time": "18h 33m 20s",
    "layers": 210,
    "status": "SLICED",
    "settings": {
@@ -84,13 +88,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_cam": {
    "filament_used_g": 77.59,
    "filament_used_mm": 26014.8,
    "filament_used_cm3": 62.57,
-   "estimated_time": "7h 9m 20s",
+   "estimated_time": "7h 9m 21s",
    "layers": 80,
    "status": "SLICED",
    "settings": {
@@ -103,13 +108,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_cam.stl | Floating bridge anchors, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_bearing": {
    "filament_used_g": 15.73,
-   "filament_used_mm": 5275.42,
+   "filament_used_mm": 5275.41,
    "filament_used_cm3": 12.69,
-   "estimated_time": "1h 34m 28s",
+   "estimated_time": "1h 34m 30s",
    "layers": 45,
    "status": "SLICED",
    "settings": {
@@ -120,13 +126,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_clearance_plate": {
    "filament_used_g": 10.55,
    "filament_used_mm": 3538.61,
    "filament_used_cm3": 8.51,
-   "estimated_time": "1h 11m 3s",
+   "estimated_time": "1h 11m 4s",
    "layers": 30,
    "status": "SLICED",
    "settings": {
@@ -137,13 +144,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_clearance_plug": {
    "filament_used_g": 2.18,
    "filament_used_mm": 731.12,
    "filament_used_cm3": 1.76,
-   "estimated_time": "16m 42s",
+   "estimated_time": "16m 43s",
    "layers": 80,
    "status": "SLICED",
    "settings": {
@@ -154,13 +162,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_fasteners": {
    "filament_used_g": 9.94,
    "filament_used_mm": 3331.12,
    "filament_used_cm3": 8.01,
-   "estimated_time": "1h 9m 55s",
+   "estimated_time": "1h 9m 57s",
    "layers": 40,
    "status": "SLICED",
    "settings": {
@@ -171,13 +180,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_magnet": {
    "filament_used_g": 8.93,
    "filament_used_mm": 2992.93,
    "filament_used_cm3": 7.2,
-   "estimated_time": "57m 17s",
+   "estimated_time": "57m 19s",
    "layers": 31,
    "status": "SLICED",
    "settings": {
@@ -188,13 +198,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_pinion": {
    "filament_used_g": 2.38,
    "filament_used_mm": 799.57,
    "filament_used_cm3": 1.92,
-   "estimated_time": "15m 22s",
+   "estimated_time": "15m 23s",
    "layers": 30,
    "status": "SLICED",
    "settings": {
@@ -205,13 +216,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_rack": {
    "filament_used_g": 1.69,
    "filament_used_mm": 566.6,
    "filament_used_cm3": 1.36,
-   "estimated_time": "10m 0s",
+   "estimated_time": "10m 2s",
    "layers": 30,
    "status": "SLICED",
    "settings": {
@@ -222,13 +234,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_coupon_rack_bed": {
    "filament_used_g": 9.73,
    "filament_used_mm": 3261.01,
    "filament_used_cm3": 7.84,
-   "estimated_time": "1h 4m 9s",
+   "estimated_time": "1h 4m 10s",
    "layers": 50,
    "status": "SLICED",
    "settings": {
@@ -239,13 +252,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_crank_knob": {
    "filament_used_g": 5.32,
    "filament_used_mm": 1783.85,
    "filament_used_cm3": 4.29,
-   "estimated_time": "39m 0s",
+   "estimated_time": "39m 2s",
    "layers": 130,
    "status": "SLICED",
    "settings": {
@@ -256,13 +270,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_crank_shaft": {
    "filament_used_g": 5.41,
-   "filament_used_mm": 1815.1,
+   "filament_used_mm": 1815.09,
    "filament_used_cm3": 4.37,
-   "estimated_time": "48m 46s",
+   "estimated_time": "48m 47s",
    "layers": 225,
    "status": "SLICED",
    "settings": {
@@ -273,13 +288,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_deck": {
    "filament_used_g": 90.29,
    "filament_used_mm": 30273.96,
    "filament_used_cm3": 72.82,
-   "estimated_time": "10h 47m 48s",
+   "estimated_time": "10h 47m 50s",
    "layers": 85,
    "status": "SLICED",
    "settings": {
@@ -292,13 +308,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_deck.stl | Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_idler_gear": {
    "filament_used_g": 5.47,
    "filament_used_mm": 1832.72,
    "filament_used_cm3": 4.41,
-   "estimated_time": "36m 13s",
+   "estimated_time": "36m 15s",
    "layers": 81,
    "status": "SLICED",
    "settings": {
@@ -309,13 +326,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_led_carriage": {
    "filament_used_g": 13.93,
    "filament_used_mm": 4671.23,
    "filament_used_cm3": 11.24,
-   "estimated_time": "1h 14m 10s",
+   "estimated_time": "1h 14m 12s",
    "layers": 120,
    "status": "SLICED",
    "settings": {
@@ -326,13 +344,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_led_head": {
-   "filament_used_g": 10.76,
+   "filament_used_g": 11.02,
    "filament_used_mm": 3608.2,
    "filament_used_cm3": 8.68,
-   "estimated_time": "1h 7m 2s",
+   "estimated_time": "1h 7m 3s",
    "layers": 230,
    "status": "SLICED",
    "settings": {
@@ -343,13 +362,14 @@
     "brim": 5
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "mech_magnet_cap": {
    "filament_used_g": 0.76,
    "filament_used_mm": 255.09,
    "filament_used_cm3": 0.61,
-   "estimated_time": "5m 32s",
+   "estimated_time": "5m 33s",
    "layers": 10,
    "status": "SLICED",
    "settings": {
@@ -360,13 +380,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 4
   },
   "mech_mast_column": {
    "filament_used_g": 22.84,
    "filament_used_mm": 7657.49,
    "filament_used_cm3": 18.42,
-   "estimated_time": "2h 3m 54s",
+   "estimated_time": "2h 3m 56s",
    "layers": 70,
    "status": "SLICED",
    "settings": {
@@ -377,13 +398,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_mast_sled": {
    "filament_used_g": 45.99,
    "filament_used_mm": 15420.08,
    "filament_used_cm3": 37.09,
-   "estimated_time": "4h 54m 31s",
+   "estimated_time": "4h 54m 33s",
    "layers": 512,
    "status": "SLICED",
    "settings": {
@@ -396,13 +418,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_mast_sled.stl | Floating bridge anchors, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_mid_plate": {
    "filament_used_g": 62.85,
    "filament_used_mm": 21071.45,
    "filament_used_cm3": 50.68,
-   "estimated_time": "7h 29m 24s",
+   "estimated_time": "7h 29m 25s",
    "layers": 12,
    "status": "SLICED",
    "settings": {
@@ -413,13 +436,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_rack_slider": {
    "filament_used_g": 5.31,
    "filament_used_mm": 1780.86,
    "filament_used_cm3": 4.28,
-   "estimated_time": "31m 30s",
+   "estimated_time": "31m 31s",
    "layers": 58,
    "status": "SLICED",
    "settings": {
@@ -430,13 +454,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_rail_a": {
    "filament_used_g": 31.15,
    "filament_used_mm": 10445.75,
    "filament_used_cm3": 25.12,
-   "estimated_time": "3h 33m 58s",
+   "estimated_time": "3h 34m 0s",
    "layers": 170,
    "status": "SLICED",
    "settings": {
@@ -447,13 +472,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_rail_b": {
    "filament_used_g": 27.2,
    "filament_used_mm": 9119.66,
    "filament_used_cm3": 21.94,
-   "estimated_time": "2h 40m 22s",
+   "estimated_time": "2h 40m 24s",
    "layers": 55,
    "status": "SLICED",
    "settings": {
@@ -466,13 +492,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_rail_b.stl | Floating bridge anchors, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_rod_trunnion": {
    "filament_used_g": 0.61,
    "filament_used_mm": 203.77,
    "filament_used_cm3": 0.49,
-   "estimated_time": "6m 41s",
+   "estimated_time": "6m 43s",
    "layers": 53,
    "status": "SLICED",
    "settings": {
@@ -483,13 +510,14 @@
     "brim": 3
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_screen_foot": {
    "filament_used_g": 27.99,
    "filament_used_mm": 9385.33,
    "filament_used_cm3": 22.57,
-   "estimated_time": "2h 23m 9s",
+   "estimated_time": "2h 23m 10s",
    "layers": 110,
    "status": "SLICED",
    "settings": {
@@ -500,13 +528,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 2
   },
   "mech_shutter_follower": {
    "filament_used_g": 2.56,
    "filament_used_mm": 857.73,
    "filament_used_cm3": 2.06,
-   "estimated_time": "18m 10s",
+   "estimated_time": "18m 11s",
    "layers": 37,
    "status": "SLICED",
    "settings": {
@@ -517,13 +546,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_shutter_vane": {
-   "filament_used_g": 7.39,
+   "filament_used_g": 7.57,
    "filament_used_mm": 2478.2,
    "filament_used_cm3": 5.96,
-   "estimated_time": "1h 9m 23s",
+   "estimated_time": "1h 9m 24s",
    "layers": 289,
    "status": "SLICED",
    "settings": {
@@ -534,13 +564,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "mech_snoot": {
-   "filament_used_g": 10.66,
+   "filament_used_g": 10.92,
    "filament_used_mm": 3573.83,
    "filament_used_cm3": 8.6,
-   "estimated_time": "1h 9m 22s",
+   "estimated_time": "1h 9m 24s",
    "layers": 91,
    "status": "SLICED",
    "settings": {
@@ -553,13 +584,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_snoot.stl | Floating bridge anchors, Loose extrusions, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "black_petg",
    "quantity": 1
   },
   "mech_spacer_a": {
    "filament_used_g": 0.79,
    "filament_used_mm": 263.89,
    "filament_used_cm3": 0.63,
-   "estimated_time": "9m 17s",
+   "estimated_time": "9m 19s",
    "layers": 65,
    "status": "SLICED",
    "settings": {
@@ -570,13 +602,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_spacer_b": {
    "filament_used_g": 0.12,
    "filament_used_mm": 41.85,
    "filament_used_cm3": 0.1,
-   "estimated_time": "1m 29s",
+   "estimated_time": "1m 30s",
    "layers": 10,
    "status": "SLICED",
    "settings": {
@@ -587,13 +620,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_turntable": {
    "filament_used_g": 49.56,
    "filament_used_mm": 16615.61,
    "filament_used_cm3": 39.97,
-   "estimated_time": "5h 7m 56s",
+   "estimated_time": "5h 7m 57s",
    "layers": 165,
    "status": "SLICED",
    "settings": {
@@ -606,13 +640,14 @@
    "warnings": [
     "print warning: Detected print stability issues: | mech_turntable.stl | Floating bridge anchors, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
+   "material": "white_pla",
    "quantity": 1
   },
   "mech_vane_shaft": {
    "filament_used_g": 4.86,
    "filament_used_mm": 1630.73,
    "filament_used_cm3": 3.92,
-   "estimated_time": "27m 28s",
+   "estimated_time": "27m 29s",
    "layers": 37,
    "status": "SLICED",
    "settings": {
@@ -623,13 +658,14 @@
     "brim": 4
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   },
   "sculpture_cap": {
-   "filament_used_g": 52.28,
+   "filament_used_g": 53.54,
    "filament_used_mm": 17528.21,
    "filament_used_cm3": 42.16,
-   "estimated_time": "6h 51m 42s",
+   "estimated_time": "6h 51m 43s",
    "layers": 133,
    "status": "SLICED",
    "settings": {
@@ -640,13 +676,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "sculpture_lattice": {
-   "filament_used_g": 12.42,
+   "filament_used_g": 12.72,
    "filament_used_mm": 4162.78,
    "filament_used_cm3": 10.01,
-   "estimated_time": "1h 50m 51s",
+   "estimated_time": "1h 50m 52s",
    "layers": 18,
    "status": "SLICED",
    "settings": {
@@ -657,13 +694,14 @@
     "brim": 0
    },
    "warnings": [],
-   "quantity": 1
+   "material": "black_petg",
+   "quantity": 2
   },
   "sculpture_plinth": {
-   "filament_used_g": 103.33,
-   "filament_used_mm": 34644.49,
+   "filament_used_g": 105.83,
+   "filament_used_mm": 34644.47,
    "filament_used_cm3": 83.33,
-   "estimated_time": "10h 23m 30s",
+   "estimated_time": "10h 23m 31s",
    "layers": 440,
    "status": "SLICED",
    "settings": {
@@ -674,13 +712,14 @@
     "brim": 3
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "name_only_riser": {
-   "filament_used_g": 85.87,
+   "filament_used_g": 87.95,
    "filament_used_mm": 28790.65,
    "filament_used_cm3": 69.25,
-   "estimated_time": "8h 40m 22s",
+   "estimated_time": "8h 40m 23s",
    "layers": 440,
    "status": "SLICED",
    "settings": {
@@ -691,13 +730,14 @@
     "brim": 3
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "optical_coupon": {
-   "filament_used_g": 4.95,
+   "filament_used_g": 5.07,
    "filament_used_mm": 1660.0,
    "filament_used_cm3": 3.99,
-   "estimated_time": "44m 18s",
+   "estimated_time": "44m 20s",
    "layers": 18,
    "status": "SLICED",
    "settings": {
@@ -708,13 +748,14 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "black_petg",
    "quantity": 1
   },
   "qr_coupon_stand": {
    "filament_used_g": 18.02,
    "filament_used_mm": 6041.68,
    "filament_used_cm3": 14.53,
-   "estimated_time": "1h 39m 14s",
+   "estimated_time": "1h 39m 15s",
    "layers": 70,
    "status": "SLICED",
    "settings": {
@@ -725,17 +766,20 @@
     "brim": 0
    },
    "warnings": [],
+   "material": "white_pla",
    "quantity": 1
   }
  },
  "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
  "bed_mm": [
-  180.0,
-  180.0,
-  180.0
+  256.0,
+  256.0,
+  256.0
  ],
- "note": "Generic 0.4 mm nozzle Marlin profile, PLA+ 1.24 g/cm3, 210/60 C. Times depend on the machine limits and are indicative only; filament mass comes from the generated toolpaths.",
- "production_filament_total_g": 952.6,
+ "printer": "ELEGOO Centauri Carbon 2 Combo (CoreXY, 0.4 mm nozzle, 256 x 256 x 256 mm)",
+ "scheme": "functional",
+ "note": "Generic 0.4 mm nozzle Marlin profile with per-part filament (black PETG 1.27 g/cm3 240/80 C, white PLA+ 1.24 g/cm3 215/60 C). Filament mass comes from the generated toolpaths; times use generic machine limits and are much longer than a 500 mm/s CoreXY will need - use the printer's slicer for times.",
+ "production_filament_total_g": 970.1,
  "tie_toolpath_check": {
   "status": "PASS",
   "layers_checked": [
@@ -751,5 +795,478 @@
   },
   "limit_mm": 0.275,
   "ties_checked": 26
+ },
+ "filament_budget": {
+  "functional": {
+   "scheme": "functional",
+   "materials": {
+    "black_petg": {
+     "name": "ELEGOO Rapid PETG, black, 1.75 mm",
+     "grams": 307.3,
+     "spool_g": 1000.0,
+     "margin_g": 692.7,
+     "fits_one_spool": true,
+     "parts": [
+      {
+       "part": "sculpture_cap",
+       "qty": 1,
+       "g_each": 53.5
+      },
+      {
+       "part": "sculpture_plinth",
+       "qty": 1,
+       "g_each": 105.8
+      },
+      {
+       "part": "sculpture_lattice",
+       "qty": 2,
+       "g_each": 12.7
+      },
+      {
+       "part": "mech_shutter_vane",
+       "qty": 1,
+       "g_each": 7.6
+      },
+      {
+       "part": "mech_led_head",
+       "qty": 1,
+       "g_each": 11.0
+      },
+      {
+       "part": "mech_snoot",
+       "qty": 1,
+       "g_each": 10.9
+      },
+      {
+       "part": "name_only_riser",
+       "qty": 1,
+       "g_each": 88.0
+      },
+      {
+       "part": "optical_coupon",
+       "qty": 1,
+       "g_each": 5.1
+      }
+     ]
+    },
+    "white_pla": {
+     "name": "ELEGOO PLA+, white, 1.75 mm",
+     "grams": 773.8,
+     "spool_g": 1000.0,
+     "margin_g": 226.2,
+     "fits_one_spool": true,
+     "parts": [
+      {
+       "part": "mech_base_shell",
+       "qty": 1,
+       "g_each": 179.8
+      },
+      {
+       "part": "mech_mid_plate",
+       "qty": 1,
+       "g_each": 62.9
+      },
+      {
+       "part": "mech_deck",
+       "qty": 1,
+       "g_each": 90.3
+      },
+      {
+       "part": "mech_cam",
+       "qty": 1,
+       "g_each": 77.6
+      },
+      {
+       "part": "mech_turntable",
+       "qty": 1,
+       "g_each": 49.6
+      },
+      {
+       "part": "mech_rack_slider",
+       "qty": 1,
+       "g_each": 5.3
+      },
+      {
+       "part": "mech_spacer_a",
+       "qty": 1,
+       "g_each": 0.8
+      },
+      {
+       "part": "mech_spacer_b",
+       "qty": 1,
+       "g_each": 0.1
+      },
+      {
+       "part": "mech_magnet_cap",
+       "qty": 4,
+       "g_each": 0.8
+      },
+      {
+       "part": "mech_idler_gear",
+       "qty": 1,
+       "g_each": 5.5
+      },
+      {
+       "part": "mech_crank_shaft",
+       "qty": 1,
+       "g_each": 5.4
+      },
+      {
+       "part": "mech_crank_knob",
+       "qty": 1,
+       "g_each": 5.3
+      },
+      {
+       "part": "mech_shutter_follower",
+       "qty": 1,
+       "g_each": 2.6
+      },
+      {
+       "part": "mech_vane_shaft",
+       "qty": 1,
+       "g_each": 4.9
+      },
+      {
+       "part": "mech_rod_trunnion",
+       "qty": 1,
+       "g_each": 0.6
+      },
+      {
+       "part": "mech_rail_a",
+       "qty": 1,
+       "g_each": 31.1
+      },
+      {
+       "part": "mech_rail_b",
+       "qty": 1,
+       "g_each": 27.2
+      },
+      {
+       "part": "mech_mast_sled",
+       "qty": 1,
+       "g_each": 46.0
+      },
+      {
+       "part": "mech_mast_column",
+       "qty": 1,
+       "g_each": 22.8
+      },
+      {
+       "part": "mech_led_carriage",
+       "qty": 1,
+       "g_each": 13.9
+      },
+      {
+       "part": "mech_aperture_plate_2p0",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_2p6",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_3p0",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_3p6",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_screen_foot",
+       "qty": 2,
+       "g_each": 28.0
+      },
+      {
+       "part": "mech_coupon_clearance_plate",
+       "qty": 1,
+       "g_each": 10.6
+      },
+      {
+       "part": "mech_coupon_clearance_plug",
+       "qty": 1,
+       "g_each": 2.2
+      },
+      {
+       "part": "mech_coupon_bearing",
+       "qty": 1,
+       "g_each": 15.7
+      },
+      {
+       "part": "mech_coupon_magnet",
+       "qty": 1,
+       "g_each": 8.9
+      },
+      {
+       "part": "mech_coupon_fasteners",
+       "qty": 1,
+       "g_each": 9.9
+      },
+      {
+       "part": "mech_coupon_rack_bed",
+       "qty": 1,
+       "g_each": 9.7
+      },
+      {
+       "part": "mech_coupon_rack",
+       "qty": 1,
+       "g_each": 1.7
+      },
+      {
+       "part": "mech_coupon_pinion",
+       "qty": 1,
+       "g_each": 2.4
+      },
+      {
+       "part": "qr_coupon_stand",
+       "qty": 1,
+       "g_each": 18.0
+      }
+     ]
+    }
+   }
+  },
+  "black_exterior": {
+   "scheme": "black_exterior",
+   "materials": {
+    "black_petg": {
+     "name": "ELEGOO Rapid PETG, black, 1.75 mm",
+     "grams": 820.2,
+     "spool_g": 1000.0,
+     "margin_g": 179.8,
+     "fits_one_spool": true,
+     "parts": [
+      {
+       "part": "sculpture_cap",
+       "qty": 1,
+       "g_each": 53.5
+      },
+      {
+       "part": "sculpture_plinth",
+       "qty": 1,
+       "g_each": 105.8
+      },
+      {
+       "part": "sculpture_lattice",
+       "qty": 2,
+       "g_each": 12.7
+      },
+      {
+       "part": "mech_base_shell",
+       "qty": 1,
+       "g_each": 184.2
+      },
+      {
+       "part": "mech_deck",
+       "qty": 1,
+       "g_each": 92.5
+      },
+      {
+       "part": "mech_turntable",
+       "qty": 1,
+       "g_each": 50.8
+      },
+      {
+       "part": "mech_crank_knob",
+       "qty": 1,
+       "g_each": 5.4
+      },
+      {
+       "part": "mech_shutter_vane",
+       "qty": 1,
+       "g_each": 7.6
+      },
+      {
+       "part": "mech_rail_a",
+       "qty": 1,
+       "g_each": 31.9
+      },
+      {
+       "part": "mech_rail_b",
+       "qty": 1,
+       "g_each": 27.9
+      },
+      {
+       "part": "mech_mast_sled",
+       "qty": 1,
+       "g_each": 47.1
+      },
+      {
+       "part": "mech_mast_column",
+       "qty": 1,
+       "g_each": 23.4
+      },
+      {
+       "part": "mech_led_carriage",
+       "qty": 1,
+       "g_each": 14.3
+      },
+      {
+       "part": "mech_led_head",
+       "qty": 1,
+       "g_each": 11.0
+      },
+      {
+       "part": "mech_snoot",
+       "qty": 1,
+       "g_each": 10.9
+      },
+      {
+       "part": "mech_coupon_magnet",
+       "qty": 1,
+       "g_each": 9.1
+      },
+      {
+       "part": "mech_coupon_fasteners",
+       "qty": 1,
+       "g_each": 10.2
+      },
+      {
+       "part": "name_only_riser",
+       "qty": 1,
+       "g_each": 88.0
+      },
+      {
+       "part": "optical_coupon",
+       "qty": 1,
+       "g_each": 5.1
+      },
+      {
+       "part": "mech_coupon_bearing (second copy)",
+       "qty": 1,
+       "g_each": 15.7
+      }
+     ]
+    },
+    "white_pla": {
+     "name": "ELEGOO PLA+, white, 1.75 mm",
+     "grams": 288.8,
+     "spool_g": 1000.0,
+     "margin_g": 711.2,
+     "fits_one_spool": true,
+     "parts": [
+      {
+       "part": "mech_mid_plate",
+       "qty": 1,
+       "g_each": 62.9
+      },
+      {
+       "part": "mech_cam",
+       "qty": 1,
+       "g_each": 77.6
+      },
+      {
+       "part": "mech_rack_slider",
+       "qty": 1,
+       "g_each": 5.3
+      },
+      {
+       "part": "mech_spacer_a",
+       "qty": 1,
+       "g_each": 0.8
+      },
+      {
+       "part": "mech_spacer_b",
+       "qty": 1,
+       "g_each": 0.1
+      },
+      {
+       "part": "mech_magnet_cap",
+       "qty": 4,
+       "g_each": 0.8
+      },
+      {
+       "part": "mech_idler_gear",
+       "qty": 1,
+       "g_each": 5.5
+      },
+      {
+       "part": "mech_crank_shaft",
+       "qty": 1,
+       "g_each": 5.4
+      },
+      {
+       "part": "mech_shutter_follower",
+       "qty": 1,
+       "g_each": 2.6
+      },
+      {
+       "part": "mech_vane_shaft",
+       "qty": 1,
+       "g_each": 4.9
+      },
+      {
+       "part": "mech_rod_trunnion",
+       "qty": 1,
+       "g_each": 0.6
+      },
+      {
+       "part": "mech_aperture_plate_2p0",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_2p6",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_3p0",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_aperture_plate_3p6",
+       "qty": 1,
+       "g_each": 1.0
+      },
+      {
+       "part": "mech_screen_foot",
+       "qty": 2,
+       "g_each": 28.0
+      },
+      {
+       "part": "mech_coupon_clearance_plate",
+       "qty": 1,
+       "g_each": 10.6
+      },
+      {
+       "part": "mech_coupon_clearance_plug",
+       "qty": 1,
+       "g_each": 2.2
+      },
+      {
+       "part": "mech_coupon_bearing",
+       "qty": 1,
+       "g_each": 15.7
+      },
+      {
+       "part": "mech_coupon_rack_bed",
+       "qty": 1,
+       "g_each": 9.7
+      },
+      {
+       "part": "mech_coupon_rack",
+       "qty": 1,
+       "g_each": 1.7
+      },
+      {
+       "part": "mech_coupon_pinion",
+       "qty": 1,
+       "g_each": 2.4
+      },
+      {
+       "part": "qr_coupon_stand",
+       "qty": 1,
+       "g_each": 18.0
+      }
+     ]
+    }
+   }
+  }
  }
 }

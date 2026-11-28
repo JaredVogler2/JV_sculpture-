@@ -8,7 +8,7 @@ Units: mm, degrees. Every value below is generated from `configs/default.yaml`
 
 | Item | Value |
 |---|---|
-| Function | one rigid black PLA+ sculpture on a hand-cranked turntable; a single fixed LED casts three different shadows |
+| Function | one rigid black (PETG) sculpture on a hand-cranked turntable; a single fixed LED casts three different shadows |
 | States (output yaw) | JARED 0 deg, VOGLER +90 deg, QR +45 deg (positive = counter-clockwise from above) |
 | Cycle | JARED -> VOGLER -> QR -> JARED per cam revolution = 6.67 crank turns |
 | Light sources | **1** white LED, stationary; effective emitter 3.0 mm (usable 2.3-3.4 mm) |
@@ -17,6 +17,7 @@ Units: mm, degrees. Every value below is generated from `configs/default.yaml`
 | Picture at 250 mm | words 191 x 38.5 mm; QR symbol 94 mm (3.76 mm modules) in a 125 mm bright window |
 | Overall | base 170 x 170 x 45 mm (+3 mm feet); LED rail to x = -300; sculpture top 115 mm above the platter |
 | Power | USB 5 V, about 0.37 A; no motor, no microcontroller |
+| Printer / filament | ELEGOO Centauri Carbon 2 Combo (256 mm bed); black ELEGOO Rapid PETG for the optical and light-path parts, white ELEGOO PLA+ for the mechanism (307 g / 774 g for one complete build) |
 
 Drawings generated from the CAD: `outputs/renders/assembly_dimensioned.png`
 (side elevation, top view, sculpture section with heights) and
