@@ -1,8 +1,8 @@
 {
  "units": "mm",
  "config_hash": "06c648105a7d4994",
- "code_revision": "5daeeaa",
- "generated": "2026-11-28T03:08:22Z",
+ "code_revision": "bae8378",
+ "generated": "2026-11-28T03:17:00Z",
  "parts": {
   "sculpture_cap": {
    "step": "step/sculpture_cap.step",
@@ -48,7 +48,7 @@
      1.0
     ]
    ],
-   "sha256_step": "e897c602e11ef4dc89499906d43e844e2a3fdbdf353ff1f6ce78a2a8c58effed",
+   "sha256_step": "8a11295765f27fedb0f03751f0f7f9e375f16b5915341cecc1a90799e408854e",
    "sha256_stl": "900e67596a0b6be89c89d78b1be1e3f10600e9501e5205a290bf5790f0af55e7",
    "quantity": 1,
    "material": "PLA+ (black)",
@@ -106,7 +106,7 @@
      1.0
     ]
    ],
-   "sha256_step": "039f7f2303ddaa0dc7cdc3fa361130ef6447611a3cfb6ed46f8d827aad1cfefd",
+   "sha256_step": "b20e1a37a87784f60fc097f001cd5ca3fdd245de8635b709a215c922ec40c9d5",
    "sha256_stl": "d99ce007b72bcf5b7026c6eda48c999bc671d253e725287ff7d8c0512da4a097",
    "quantity": 1,
    "material": "PLA+ (black)",
@@ -164,7 +164,7 @@
      1.0
     ]
    ],
-   "sha256_step": "91046a860d00d17298516df0b14afeb2aa5c62fa71782fd7a1fca1dc5b8373b0",
+   "sha256_step": "70029a24ce4bebe4f3f9f38e47650f831dc688e917adb3ba0cc2de9455fcdc71",
    "sha256_stl": "620f80be49a459b9a840aed5a973b3e6dfc5cc55fc72347223b9e63c54477b61",
    "quantity": 1,
    "material": "PLA+ (black)",

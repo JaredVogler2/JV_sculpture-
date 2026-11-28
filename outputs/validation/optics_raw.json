@@ -1,7 +1,7 @@
 {
  "meta": {
   "config_hash": "06c648105a7d4994",
-  "code_revision": "5daeeaa",
+  "code_revision": "bae8378",
   "decoders": {
    "cv2_aruco": true,
    "cv2_std": true,
@@ -3542,5 +3542,5 @@
    "solids": 1
   }
  },
- "runtime_s": 123.5
+ "runtime_s": 130.1
 }
