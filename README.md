@@ -1,6 +1,6 @@
 # UMBRA MECHANICA
 
-A hand-cranked desktop shadow sculpture. One rigid black PLA+ body on a
+A hand-cranked desktop shadow sculpture. One rigid black (PETG) body on a
 turntable, one fixed white LED, one matte screen:
 
 | Crank dwell | Turntable yaw | Shadow on the screen |
@@ -131,17 +131,43 @@ Seeds, config hash, code revision and checksums are written into every
 manifest (`outputs/production/sculpture_manifest.json`,
 `outputs/stl/mech_manifest.json`).
 
+## Your printer and filament
+
+Set up for an **ELEGOO Centauri Carbon 2 Combo** (256 x 256 x 256 mm, 0.4 mm
+nozzle) with one spool each of **ELEGOO Rapid PETG, black** and **ELEGOO PLA+,
+white** (`printing` section of `configs/default.yaml`).
+
+* **Black PETG** for everything that forms or touches the light: the three
+  sculpture parts (cap, plinth, QR lattice), the shutter vane, the LED snoot and
+  LED head. White PLA is translucent in thin sections - the 0.45 mm QR ties and
+  2.4 mm block walls would glow instead of casting a clean shadow - and PETG
+  also tolerates the LED's warmth better.
+* **White PLA+** for the gears, cam, rack, slider and the rest of the mechanism:
+  stiffer, more accurate fits, cleaner bridges.
+* Never mix the two inside one part (they do not bond). The multi-material unit
+  is useful instead for PLA+ support *interfaces* under the PETG letter
+  overhangs, which then peel off cleanly.
+* One complete build (every coupon, both bench prototypes, a spare QR plate)
+  needs 307 g of black PETG and 774 g of white PLA+; both fit your 1 kg spools.
+  `printing.scheme: black_exterior` also prints the base, deck, turntable, knob
+  and LED arm in black (820 g PETG / 289 g PLA+) for an all-black look.
+* Ready-to-load plates with the parts already placed:
+  `outputs/3mf/plates/plate_NN_<step>_<filament>.3mf` (9 plates, map in
+  `outputs/renders/print_plates.png`). Open them in ElegooSlicer, pick the
+  printer and the matching ELEGOO filament profile, and slice.
+
 ## What to print, and in which order
 
-1. `outputs/prototypes/optical_coupon.stl` and `outputs/stl/mech_coupon_*.stl`
-   - 1.5 h; they set the clearances and the thinnest tie your printer can do.
+1. Plates `1-calibration`: `optical_coupon` (black PETG, the lattice's
+   material) and the `mech_coupon_*` set (white PLA+) - they set the clearances
+   and the thinnest tie your printer can do.
    Measure a coupon's length too: if your PLA shrinks more than 0.3 %, scale the
    three sculpture parts up by that amount in the slicer.
-2. Gate A: `outputs/stl/sculpture_cap.stl` + `outputs/prototypes/name_only_riser.stl`
-   - both words with a bare LED and a card.
-3. Gate B: `outputs/stl/sculpture_lattice.stl` (print two) +
-   `outputs/prototypes/qr_coupon_stand.stl` - scan the shadow with phones.
-4. Everything else: `docs/print_settings.md` (39 files, about 950 g), then
+2. Plates `2-gates`: Gate A = `sculpture_cap` on `name_only_riser` (both
+   black PETG) - both words with a bare LED and a card; Gate B = two
+   `sculpture_lattice` plates (black PETG) in `qr_coupon_stand` (white PLA+) -
+   scan the shadow with phones. The cap and the lattices are the final parts.
+3. Plates `3-production`: everything else, per `docs/print_settings.md`, then
    `docs/assembly.md` with `outputs/renders/assembly_exploded_numbered.png`,
    `docs/parts_list.md`, `docs/wiring.md`, `docs/optical_calibration.md`.
 

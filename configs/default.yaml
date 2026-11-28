@@ -96,9 +96,38 @@ solver:
 
 # -------------------------------------------------------------- printing ---
 printing:
+  printer: "ELEGOO Centauri Carbon 2 Combo (CoreXY, 0.4 mm nozzle, 256 x 256 x 256 mm)"
   nozzle: 0.4
   layer: 0.2
   extrusion_width: 0.45
-  bed: [180.0, 180.0, 180.0]
-  material: "PLA+ (black)"
-  density: 1.24                # g/cm^3
+  bed: [256.0, 256.0, 256.0]   # owner's printer; the design also fits a 180 mm bed
+  design_bed: [180.0, 180.0, 180.0]   # envelope the parts were designed to (brief)
+  material: "black ELEGOO Rapid PETG (optics, light path) + white ELEGOO PLA+ (mechanism)"
+  density: 1.24                # g/cm^3, PLA+ (used for generic mass estimates)
+  # Which filament each printed part uses.  "functional": only the parts that form or
+  # touch the light are black (opacity, heat); "black_exterior": also every visible
+  # outside part, for the all-black look of the brief (uses about 3x more PETG).
+  scheme: functional
+  materials:
+    black_petg:
+      name: "ELEGOO Rapid PETG, black, 1.75 mm"
+      type: PETG
+      density: 1.27
+      spool_g: 1000
+      # generic PETG starting values for the PrusaSlicer estimate only; print with the
+      # printer's own ElegooSlicer profile for this filament
+      nozzle_temp: 240
+      bed_temp: 80
+    white_pla:
+      name: "ELEGOO PLA+, white, 1.75 mm"
+      type: PLA
+      density: 1.24
+      spool_g: 1000
+      nozzle_temp: 215
+      bed_temp: 60
+  # part-name prefixes (STL stems)
+  black_always: [sculpture_, mech_shutter_vane, mech_snoot, mech_led_head, optical_coupon, name_only_riser]
+  black_exterior_extra: [mech_base_shell, mech_deck, mech_turntable, mech_crank_knob, mech_rail_a, mech_rail_b,
+                         mech_mast_sled, mech_mast_column, mech_led_carriage, mech_coupon_magnet,
+                         mech_coupon_fasteners]
+  spare_parts: {sculpture_lattice: 1}   # print a second lattice plate (fragile 0.45 mm ties)

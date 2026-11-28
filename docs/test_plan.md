@@ -29,13 +29,17 @@ is tagged `PHYSICAL_TEST_REQUIRED` in the report.
 
 Record every result in a copy of `docs/physical_test_log_template.md`.
 
-### P1. Coupons (about 1.5 h of printing)
-1. Print `outputs/stl/mech_coupon_*.stl` (fits) and
-   `outputs/prototypes/optical_coupon.stl` (0.16 mm layers, 100 % infill, Arachne,
+### P1. Coupons (plates `1-calibration`)
+1. Print `outputs/stl/mech_coupon_*.stl` (fits) in **white PLA+** - the material
+   of the parts they calibrate - and `outputs/prototypes/optical_coupon.stl` in
+   **black PETG**, the lattice's material (0.16 mm layers, 100 % infill, Arachne,
    elephant-foot compensation 0.15 mm). Measure the length of the longest coupon,
-   `mech_coupon_bearing` (96.0 mm as designed), with callipers to get your PLA's
-   shrinkage (0.1 mm = 0.1 %); above 0.3 % scale the three sculpture parts up by
-   that amount in the slicer.
+   `mech_coupon_bearing` (96.0 mm as designed), with callipers to get your PLA+'s
+   shrinkage (0.1 mm = 0.1 %), and the 66 mm optical coupon for the PETG; above
+   0.3 % scale the three (PETG) sculpture parts up by that amount in the slicer.
+   If you switch to `printing.scheme: black_exterior`, print the magnet,
+   fastener and bearing coupons once more in PETG (the deck, base and turntable
+   are then PETG).
 2. Fit coupon: note the tightest clearance that still runs freely, the 608 bore
    that needs a firm thumb press, the magnet pocket that takes the magnet without
    play, the 8 mm shaft fit, the M3 nut trap. Put the values into

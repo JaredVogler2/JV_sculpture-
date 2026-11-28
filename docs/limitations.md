@@ -35,6 +35,15 @@ CAD files. See `test_plan.md` for the physical tests that remain.
    therefore soft (penumbra about 1.3-3.3 mm on the screen at 250 mm). Simulated IoU is
    still 0.974-0.979 because the 50 % contour stays on the geometric edge.
 
+7. **Material: black PETG instead of black PLA+.** The owner's filaments are
+   white PLA+ and black PETG. White PLA is translucent in thin sections, so every
+   part that forms or touches the light is black PETG; the mechanism is white
+   PLA+. PETG strings more and bridges less cleanly than PLA (check the lattice
+   openings for strings; the 22-26 mm bridges stay in PLA+ in the default
+   scheme), is tougher (good for the 0.45 mm ties) and keeps its shape at higher
+   temperature (good near the LED). Black PETG is glossy: reflections at grazing
+   incidence on the lattice walls only brighten the edges of bright modules.
+
 ## Model limitations
 
 * Black PLA is treated as perfectly absorbing. Light scattered by the inside of

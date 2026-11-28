@@ -13,16 +13,24 @@ import subprocess
 from pathlib import Path
 
 from .config import Cfg
+from .materials import budget, material_info, material_of, quantity
 
 COMMON = [
-    "--nozzle-diameter", "0.4", "--filament-diameter", "1.75", "--filament-density", "1.24",
-    "--temperature", "210", "--first-layer-temperature", "215", "--bed-temperature", "60",
-    "--first-layer-bed-temperature", "60", "--extrusion-width", "0.45", "--first-layer-height", "0.2",
+    "--nozzle-diameter", "0.4", "--filament-diameter", "1.75", "--extrusion-width", "0.45",
+    "--first-layer-height", "0.2",
     "--perimeter-generator", "arachne", "--thin-walls", "--fill-pattern", "gyroid", "--top-solid-layers", "5",
     "--bottom-solid-layers", "4", "--skirts", "1", "--perimeter-speed", "45", "--external-perimeter-speed", "30",
     "--infill-speed", "70", "--travel-speed", "150", "--retract-length", "0.8", "--elefant-foot-compensation", "0.15",
-    "--gcode-flavor", "marlin2", "--center", "90,90",
+    "--gcode-flavor", "marlin2",
 ]
+
+
+def filament_args(mat: dict) -> list[str]:
+    """Generic filament settings for the estimate (the real print uses the printer's own profile)."""
+    t, b = int(mat["nozzle_temp"]), int(mat["bed_temp"])
+    return ["--filament-type", str(mat["type"]), "--filament-density", str(mat["density"]),
+            "--temperature", str(t), "--first-layer-temperature", str(t), "--bed-temperature", str(b),
+            "--first-layer-bed-temperature", str(b)]
 
 # per-part overrides (fallback: DEFAULT).  Keys are STL stems.
 DEFAULT = {"layer": 0.2, "perimeters": 3, "infill": "20%", "supports": False, "brim": 0}
@@ -70,13 +78,18 @@ def _parse_gcode(path: Path) -> dict:
             "layers": layers}
 
 
-def slice_part(exe: str, stl: Path, out_dir: Path, bed, profile: dict, supports_from_manifest: bool | None = None):
+PLA_DEFAULT = {"type": "PLA", "density": 1.24, "nozzle_temp": 215, "bed_temp": 60}
+
+
+def slice_part(exe: str, stl: Path, out_dir: Path, bed, profile: dict, supports_from_manifest: bool | None = None,
+               material: dict | None = None):
     out_dir.mkdir(parents=True, exist_ok=True)
     gcode = out_dir / f"{stl.stem}.gcode"
     p = dict(DEFAULT, **profile)
     if supports_from_manifest is not None and "supports" not in profile:
         p["supports"] = supports_from_manifest
-    cmd = [exe, "--export-gcode", str(stl), "--output", str(gcode), *COMMON,
+    cmd = [exe, "--export-gcode", str(stl), "--output", str(gcode), *COMMON, *filament_args(material or PLA_DEFAULT),
+           "--center", f"{bed[0] / 2:.0f},{bed[1] / 2:.0f}",
            "--bed-shape", f"0x0,{bed[0]}x0,{bed[0]}x{bed[1]},0x{bed[1]}", "--max-print-height", str(bed[2]),
            "--layer-height", str(p["layer"]), "--perimeters", str(p["perimeters"]), "--fill-density", p["infill"],
            "--brim-width", str(p["brim"])]
@@ -110,8 +123,11 @@ def slice_all(cfg: Cfg, out_root="outputs") -> dict:
         path.write_text(json.dumps(report, indent=1))
         return report
     report.update({"slicer": slicer_version(exe), "bed_mm": list(cfg.printing.bed),
-                   "note": "Generic 0.4 mm nozzle Marlin profile, PLA+ 1.24 g/cm3, 210/60 C. Times depend on the "
-                           "machine limits and are indicative only; filament mass comes from the generated toolpaths."})
+                   "printer": cfg.printing.get("printer"), "scheme": cfg.printing.scheme,
+                   "note": "Generic 0.4 mm nozzle Marlin profile with per-part filament (black PETG 1.27 g/cm3 "
+                           "240/80 C, white PLA+ 1.24 g/cm3 215/60 C). Filament mass comes from the generated "
+                           "toolpaths; times use generic machine limits and are much longer than a 500 mm/s "
+                           "CoreXY will need - use the printer's slicer for times."})
     stls = sorted((out_root / "stl").glob("*.stl")) + sorted((out_root / "prototypes").glob("*.stl"))
     from .validate import manifest_parts
 
@@ -124,8 +140,11 @@ def slice_all(cfg: Cfg, out_root="outputs") -> dict:
         if rec and "supports" not in prof and rec["group"] == "mechanism":
             sup = str(rec["print"].get("supports") or "none").lower()
             prof["supports"] = not sup.startswith("none")
-        info = slice_part(exe, stl, out_root / "cache" / "gcode", cfg.printing.bed, prof)
-        info["quantity"] = qty.get(stl.stem, 1)
+        mat_key = material_of(cfg, stl.stem)
+        info = slice_part(exe, stl, out_root / "cache" / "gcode", cfg.printing.bed, prof,
+                          material=material_info(cfg, mat_key))
+        info["material"] = mat_key
+        info["quantity"] = quantity(cfg, stl.stem, qty.get(stl.stem, 1))
         info.pop("gcode", None)
         report["parts"][stl.stem] = info
         if info["status"] == "SLICED" and stl.parent.name == "stl":
@@ -134,6 +153,9 @@ def slice_all(cfg: Cfg, out_root="outputs") -> dict:
     report["status"] = "SLICED" if len(ok) == len(report["parts"]) else "PARTIAL"
     report["production_filament_total_g"] = round(total_g, 1)
     report["tie_toolpath_check"] = tie_toolpath_check(cfg, out_root)
+    allrecs = manifest_parts(out_root, include_prototypes=True)
+    report["filament_budget"] = {sch: budget(cfg, report["parts"], allrecs, sch)
+                                 for sch in ("functional", "black_exterior")}
     path.write_text(json.dumps(report, indent=1))
     return report
 
@@ -174,6 +196,7 @@ def tie_toolpath_check(cfg: Cfg, out_root="outputs", layers=(1, 4, 8, 12)) -> di
         return np.array(out)
 
     m, half = lay.module, lay.n * lay.module / 2
+    bed_c = np.array([float(cfg.printing.bed[0]) / 2, float(cfg.printing.bed[1]) / 2])   # slicer centres the part
     worst = {"finder": 0.0, "data": 0.0, "quiet": 0.0}
     for li in layers:
         if li >= len(chunks):
@@ -187,7 +210,7 @@ def tie_toolpath_check(cfg: Cfg, out_root="outputs", layers=(1, 4, 8, 12)) -> di
             for f in np.linspace(0.15, 0.85, 5):
                 c = t.a + (t.b - t.a) * f
                 xl, yl = (c * m - half, half - t.line * m) if t.kind == "h" else (t.line * m - half, half - c * m)
-                p = np.array([yl, xl]) - centre + 90.0                  # lattice -> print -> bed coordinates
+                p = np.array([yl, xl]) - centre + bed_c                  # lattice -> print -> bed coordinates
                 tt = np.clip(((p - a) * ab).sum(1) / den, 0, 1)
                 d = float(np.linalg.norm(a + ab * tt[:, None] - p, axis=1).min())
                 worst[t.cls] = max(worst[t.cls], d)

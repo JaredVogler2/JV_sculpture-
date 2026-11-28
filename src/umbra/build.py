@@ -132,8 +132,10 @@ def export_sculpture(cfg: Cfg, out_root: str | Path = "outputs", built: dict | N
     (out_root / "stl").mkdir(parents=True, exist_ok=True)
     manifest = {"units": "mm", "config_hash": cfg._meta.hash, "code_revision": git_revision(),
                 "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "parts": {}}
-    density = float(cfg.printing.density)
+    from .materials import material_info, material_of
+
     for name, shape in built["parts"].items():
+        density = float(material_info(cfg, material_of(cfg, name))["density"])
         T = print_transform(name, lay)
         pshape = transformed(shape, T)
         bb = pshape.BoundingBox()
@@ -151,7 +153,7 @@ def export_sculpture(cfg: Cfg, out_root: str | Path = "outputs", built: dict | N
             "valid_brep": bool(shape.isValid()), "solids": len(shape.Solids()),
             "body_to_print": [[round(float(x), 9) for x in row] for row in T],
             "sha256_step": sha256(step), "sha256_stl": sha256(stl),
-            "quantity": 1, "material": cfg.printing.material, "print": PRINT_NOTES[name],
+            "quantity": 1, "material": material_info(cfg, material_of(cfg, name))["name"], "print": PRINT_NOTES[name],
             "fits_bed": bool(bb.xlen <= cfg.printing.bed[0] and bb.ylen <= cfg.printing.bed[1]
                              and bb.zlen <= cfg.printing.bed[2]),
         }
