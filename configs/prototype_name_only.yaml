@@ -1,0 +1,10 @@
+# Gate A bench prototype: the production letter cap on a plain riser, no QR,
+# no mechanism.  Same optics and text as the integrated design, so the printed
+# cap is the real part.  Use with:
+#   python -m umbra.cli solve --config configs/prototype_name_only.yaml --stage name-only
+#   python -m umbra.cli build --config configs/prototype_name_only.yaml --sculpture-only
+# Parts to print: outputs/stl/sculpture_cap.stl + outputs/prototypes/name_only_riser.stl
+include:
+  - default.yaml
+project:
+  stage: name-only

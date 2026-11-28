@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+outputs/cache/
+*.npy
+*.npz
+.DS_Store
+outputs/step/mech_assembly.step
+outputs/cache_feas.log

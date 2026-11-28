@@ -1,0 +1,104 @@
+# UMBRA MECHANICA - default (integrated three-state) configuration.
+# Units: mm, degrees.  See docs/design_decisions.md for the rationale of every
+# number in this file.  Derived geometry is computed in src/umbra/layout.py.
+include:
+  - mechanism.yaml
+
+project:
+  name: UMBRA MECHANICA
+  seed: 20261127
+  stage: integrated            # name-only | qr-only | integrated
+
+# ---------------------------------------------------------------- optics ---
+# Fixed frame: origin on the turntable axis at the platter top (z = 0),
+# +X from the LED towards the screen, +Z up, +Y = Z x X.  The emitter sits at
+# (-source_distance, 0, source_height); the screen is the plane
+# x = +screen_distance.  Image axes for a viewer standing on the LED side:
+# u (reading direction, left->right) = -y, v (up) = z.
+# Positive yaw = counter-clockwise seen from above; p_fixed = Rz(yaw) p_body.
+optics:
+  source_distance: 300.0       # L1, emitter to turntable axis
+  screen_distance: 250.0       # L2, axis to screen.  Free parameter (only scales the picture and
+                               # its penumbra); 250 keeps the whole QR quiet zone above the
+                               # table top on a card standing next to the base
+  source_height: auto          # auto = text baseline height (slab top)
+  emitter:
+    shape: square              # square | disc
+    size: 3.0                  # effective source edge: 2x2 mm-die domed LED (XM-L2/XP-L
+                               # class) or diffuser + 3 mm aperture.  Deliberately not
+                               # smaller: the penumbra must wash out the 0.45 mm finder
+                               # ties (see docs/feasibility_report.md, Gate B)
+    samples: 5                 # NxN (square) quadrature for penumbra renders
+  ambient: 0.04                # ambient / direct illuminance ratio on screen
+  render_px: 0.15              # screen pixel pitch for validation renders
+
+states:                        # output yaw of the three dwell states
+  jared: 0.0
+  vogler: 90.0
+  qr: 45.0                     # selected by the yaw sweep (see feasibility report)
+
+# ------------------------------------------------------------------ text ---
+text:
+  font: assets/fonts/Inter-ExtraBold.otf
+  jared: JARED
+  vogler: VOGLER
+  cap_height: 21.0             # axis-plane mm (screen = x magnification 2.0)
+  width: 104.0                 # both words fitted to this axis-plane width
+  x_scale_limits: [0.86, 1.06] # allowed horizontal glyph scaling
+  flatten_tol: 0.02            # bezier flattening tolerance, axis-plane mm
+  # lateral image offsets (axis-plane mm) are derived so the letter ridge is
+  # centred on the turntable axis; set numbers to override.
+  offset_jared: auto
+  offset_vogler: auto
+
+# -------------------------------------------------------------------- qr ---
+qr:
+  payload: "https://jaredvogler.com"
+  version: 2                   # smallest version holding the 23-byte payload
+  ecc: auto                    # L | M | auto (chosen with mask by tie-cost search)
+  mask: auto                   # 0..7 or auto (min. tie cost, see qr.py)
+  module: 2.2                  # physical module pitch at the lattice plane
+  quiet_modules: 4.1           # illuminated margin (>= 4 required; +0.1 print allowance)
+  lattice_depth: 3.0           # thickness of the QR lattice along the ray
+  tie_width: 0.6               # data-field and quiet-zone ties
+  tie_width_fine: 0.45         # finder-pattern ties (single extrusion, sub-threshold)
+  gusset: 0.9                  # neck width of corner joints for diagonal contacts
+  frame_rail: 3.0              # solid rail around the window in the lattice plate
+  hole_comp: 0.0               # per-side XY growth of bright openings (print comp.)
+
+# ------------------------------------------------------------- sculpture ---
+sculpture:
+  floor: 4.0                   # plinth floor thickness (z = 0 .. floor)
+  sill: 8.0                    # window bottom above the floor top (QR rays must clear the platter)
+  slab: 4.0                    # roof / letter slab thickness (top = baseline)
+  lintel: 3.0                  # clearance between window top and slab bottom
+  wall: 2.4                    # plinth wall thickness
+  plinth_margin: 3.0           # plinth shadow wider than the word by this (axis-plane, per side)
+  entrance_margin: 3.0         # entrance aperture larger than the QR ray pyramid
+  ridge_margin: 2.0            # slab strip beyond the letter cells
+  plate_lip: 2.0               # floor / lid lip beyond the lattice plate (groove wall)
+  plate_tongue: 1.5            # lattice plate tongue captured in floor and lid grooves
+  plate_clearance: 0.25        # groove clearance around the plate (per side)
+  boss: 8.0                    # corner boss size for the lid screws
+  lid_screw:                   # 4 x M3x10 countersunk, thread-forming into the bosses
+    pilot: 2.6
+    depth: 12.0
+    clearance: 3.4
+    head: 6.3
+  cell_mode: cover             # cover (minimal set cover) | hull (all grounded cells)
+
+# ---------------------------------------------------------------- solver ---
+solver:
+  voxel_coarse: 2.0
+  voxel_fine: 0.8
+  screen_px: 0.25              # target mask pixel pitch, axis-plane mm
+  yaw_candidates: [15, 30, 45, 60, 75, 105, 120, 135, 150, 165]
+
+# -------------------------------------------------------------- printing ---
+printing:
+  nozzle: 0.4
+  layer: 0.2
+  extrusion_width: 0.45
+  bed: [180.0, 180.0, 180.0]
+  material: "PLA+ (black)"
+  density: 1.24                # g/cm^3

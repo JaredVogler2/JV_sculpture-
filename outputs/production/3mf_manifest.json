@@ -1,0 +1,158 @@
+{
+ "sculpture_cap": {
+  "file": "3mf/sculpture_cap.3mf",
+  "valid": true
+ },
+ "sculpture_plinth": {
+  "file": "3mf/sculpture_plinth.3mf",
+  "valid": true
+ },
+ "sculpture_lattice": {
+  "file": "3mf/sculpture_lattice.3mf",
+  "valid": true
+ },
+ "mech_base_shell": {
+  "file": "3mf/mech_base_shell.3mf",
+  "valid": true
+ },
+ "mech_mid_plate": {
+  "file": "3mf/mech_mid_plate.3mf",
+  "valid": true
+ },
+ "mech_deck": {
+  "file": "3mf/mech_deck.3mf",
+  "valid": true
+ },
+ "mech_cam": {
+  "file": "3mf/mech_cam.3mf",
+  "valid": true
+ },
+ "mech_turntable": {
+  "file": "3mf/mech_turntable.3mf",
+  "valid": true
+ },
+ "mech_rack_slider": {
+  "file": "3mf/mech_rack_slider.3mf",
+  "valid": true
+ },
+ "mech_spacer_a": {
+  "file": "3mf/mech_spacer_a.3mf",
+  "valid": true
+ },
+ "mech_spacer_b": {
+  "file": "3mf/mech_spacer_b.3mf",
+  "valid": true
+ },
+ "mech_magnet_cap": {
+  "file": "3mf/mech_magnet_cap.3mf",
+  "valid": true
+ },
+ "mech_idler_gear": {
+  "file": "3mf/mech_idler_gear.3mf",
+  "valid": true
+ },
+ "mech_crank_shaft": {
+  "file": "3mf/mech_crank_shaft.3mf",
+  "valid": true
+ },
+ "mech_crank_knob": {
+  "file": "3mf/mech_crank_knob.3mf",
+  "valid": true
+ },
+ "mech_shutter_follower": {
+  "file": "3mf/mech_shutter_follower.3mf",
+  "valid": true
+ },
+ "mech_vane_shaft": {
+  "file": "3mf/mech_vane_shaft.3mf",
+  "valid": true
+ },
+ "mech_shutter_vane": {
+  "file": "3mf/mech_shutter_vane.3mf",
+  "valid": true
+ },
+ "mech_rod_trunnion": {
+  "file": "3mf/mech_rod_trunnion.3mf",
+  "valid": true
+ },
+ "mech_rail_a": {
+  "file": "3mf/mech_rail_a.3mf",
+  "valid": true
+ },
+ "mech_rail_b": {
+  "file": "3mf/mech_rail_b.3mf",
+  "valid": true
+ },
+ "mech_mast_sled": {
+  "file": "3mf/mech_mast_sled.3mf",
+  "valid": true
+ },
+ "mech_mast_column": {
+  "file": "3mf/mech_mast_column.3mf",
+  "valid": true
+ },
+ "mech_led_carriage": {
+  "file": "3mf/mech_led_carriage.3mf",
+  "valid": true
+ },
+ "mech_led_head": {
+  "file": "3mf/mech_led_head.3mf",
+  "valid": true
+ },
+ "mech_snoot": {
+  "file": "3mf/mech_snoot.3mf",
+  "valid": true
+ },
+ "mech_aperture_plate_2p0": {
+  "file": "3mf/mech_aperture_plate_2p0.3mf",
+  "valid": true
+ },
+ "mech_aperture_plate_2p6": {
+  "file": "3mf/mech_aperture_plate_2p6.3mf",
+  "valid": true
+ },
+ "mech_aperture_plate_3p0": {
+  "file": "3mf/mech_aperture_plate_3p0.3mf",
+  "valid": true
+ },
+ "mech_aperture_plate_3p6": {
+  "file": "3mf/mech_aperture_plate_3p6.3mf",
+  "valid": true
+ },
+ "mech_screen_foot": {
+  "file": "3mf/mech_screen_foot.3mf",
+  "valid": true
+ },
+ "mech_coupon_clearance_plate": {
+  "file": "3mf/mech_coupon_clearance_plate.3mf",
+  "valid": true
+ },
+ "mech_coupon_clearance_plug": {
+  "file": "3mf/mech_coupon_clearance_plug.3mf",
+  "valid": true
+ },
+ "mech_coupon_bearing": {
+  "file": "3mf/mech_coupon_bearing.3mf",
+  "valid": true
+ },
+ "mech_coupon_magnet": {
+  "file": "3mf/mech_coupon_magnet.3mf",
+  "valid": true
+ },
+ "mech_coupon_fasteners": {
+  "file": "3mf/mech_coupon_fasteners.3mf",
+  "valid": true
+ },
+ "mech_coupon_rack_bed": {
+  "file": "3mf/mech_coupon_rack_bed.3mf",
+  "valid": true
+ },
+ "mech_coupon_rack": {
+  "file": "3mf/mech_coupon_rack.3mf",
+  "valid": true
+ },
+ "mech_coupon_pinion": {
+  "file": "3mf/mech_coupon_pinion.3mf",
+  "valid": true
+ }
+}

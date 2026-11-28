@@ -1,0 +1,9 @@
+# Gate B bench coupon: the production QR lattice plate in a slotted stand.
+#   python -m umbra.cli solve --config configs/prototype_qr.yaml --stage qr-only
+#   python -m umbra.cli build --config configs/prototype_qr.yaml --sculpture-only
+# Parts to print: outputs/stl/sculpture_lattice.stl + outputs/prototypes/qr_coupon_stand.stl
+# (print outputs/prototypes/optical_coupon.stl first to find the thinnest reliable tie).
+include:
+  - default.yaml
+project:
+  stage: qr-only

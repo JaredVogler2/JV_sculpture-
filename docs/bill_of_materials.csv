@@ -1,0 +1,72 @@
+category,item,quantity,specification,alternative,est_unit_price_eur_UNVERIFIED,used_for
+printed,sculpture_cap.stl,1,"black PLA+, 52.28 g each as sliced",-,,sculpture
+printed,sculpture_plinth.stl,1,"black PLA+, 103.33 g each as sliced",-,,sculpture
+printed,sculpture_lattice.stl,1,"black PLA+, 12.42 g each as sliced",-,,sculpture
+printed,mech_base_shell.stl,1,"black PLA+, 179.83 g each as sliced",-,,mechanism
+printed,mech_mid_plate.stl,1,"black PLA+, 62.85 g each as sliced",-,,mechanism
+printed,mech_deck.stl,1,"black PLA+, 89.46 g each as sliced",-,,mechanism
+printed,mech_cam.stl,1,"black PLA+, 77.59 g each as sliced",-,,mechanism
+printed,mech_turntable.stl,1,"black PLA+, 49.56 g each as sliced",-,,mechanism
+printed,mech_rack_slider.stl,1,"black PLA+, 5.31 g each as sliced",-,,mechanism
+printed,mech_spacer_a.stl,1,"black PLA+, 0.79 g each as sliced",-,,mechanism
+printed,mech_spacer_b.stl,1,"black PLA+, 0.12 g each as sliced",-,,mechanism
+printed,mech_magnet_cap.stl,4,"black PLA+, 0.76 g each as sliced",-,,mechanism
+printed,mech_idler_gear.stl,1,"black PLA+, 5.47 g each as sliced",-,,mechanism
+printed,mech_crank_shaft.stl,1,"black PLA+, 5.41 g each as sliced",-,,mechanism
+printed,mech_crank_knob.stl,1,"black PLA+, 5.32 g each as sliced",-,,mechanism
+printed,mech_shutter_follower.stl,1,"black PLA+, 2.56 g each as sliced",-,,mechanism
+printed,mech_vane_shaft.stl,1,"black PLA+, 4.6 g each as sliced",-,,mechanism
+printed,mech_shutter_vane.stl,1,"black PLA+, 7.39 g each as sliced",-,,mechanism
+printed,mech_rod_trunnion.stl,1,"black PLA+, 0.58 g each as sliced",-,,mechanism
+printed,mech_rail_a.stl,1,"black PLA+, 29.82 g each as sliced",-,,mechanism
+printed,mech_rail_b.stl,1,"black PLA+, 27.2 g each as sliced",-,,mechanism
+printed,mech_mast_sled.stl,1,"black PLA+, 45.99 g each as sliced",-,,mechanism
+printed,mech_mast_column.stl,1,"black PLA+, 22.84 g each as sliced",-,,mechanism
+printed,mech_led_carriage.stl,1,"black PLA+, 13.93 g each as sliced",-,,mechanism
+printed,mech_led_head.stl,1,"black PLA+, 10.58 g each as sliced",-,,mechanism
+printed,mech_snoot.stl,1,"black PLA+, 10.66 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_2p0.stl,1,"black PLA+, 0.99 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_2p6.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_3p0.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_aperture_plate_3p6.stl,1,"black PLA+, 0.98 g each as sliced",-,,mechanism
+printed,mech_screen_foot.stl,2,"black PLA+, 27.99 g each as sliced",-,,mechanism
+printed,mech_coupon_clearance_plate.stl,1,"black PLA+, 10.55 g each as sliced",-,,mechanism
+printed,mech_coupon_clearance_plug.stl,1,"black PLA+, 2.18 g each as sliced",-,,mechanism
+printed,mech_coupon_bearing.stl,1,"black PLA+, 15.73 g each as sliced",-,,mechanism
+printed,mech_coupon_magnet.stl,1,"black PLA+, 8.93 g each as sliced",-,,mechanism
+printed,mech_coupon_fasteners.stl,1,"black PLA+, 9.94 g each as sliced",-,,mechanism
+printed,mech_coupon_rack_bed.stl,1,"black PLA+, 9.73 g each as sliced",-,,mechanism
+printed,mech_coupon_rack.stl,1,"black PLA+, 1.69 g each as sliced",-,,mechanism
+printed,mech_coupon_pinion.stl,1,"black PLA+, 2.38 g each as sliced",-,,mechanism
+printed,TOTAL filament (all files in outputs/stl),1,950.0 g as sliced; 1 kg spool is enough,-,20.0,"price = one 1 kg spool, estimate"
+hardware,"Ball bearing 608 (8 x 22 x 7), 2RS or ZZ",3,ABEC-1 skate bearing is sufficient,printed bushing ring (higher friction: detent dead band grows),0.8,"turntable hub (2), cam (1)"
+hardware,Ball bearing MR63ZZ (3 x 6 x 2.5),3,miniature flanged-less,6 mm brass tube spacer on the same screw,0.7,cam follower rollers
+hardware,Hex bolt M8 x 45 fully threaded (ISO 4017) + M8 nut,1,"steel, zinc plated",M8 threaded rod + 2 nuts,0.6,dead shaft of turntable and cam
+hardware,"Disc magnet 12.7 x 3.175 mm, axially magnetised (N35-N52)",4,owner's stock,-,0.0,3 deck detents + 1 platter
+hardware,M3 x 40 countersunk screw + M3 nut,6,ISO 10642 / DIN 965,M3 x 45 with washer,0.15,deck / mid plate / base stack
+hardware,M3 x 6 countersunk screw,6,thread-forming into PLA pilot,M3 x 8 shortened,0.05,deck magnet caps
+hardware,M3 x 5 countersunk screw,2,or M3 x 6 shortened by 1 mm,-,0.05,platter magnet cap
+hardware,M3 x 16 button head screw,1,ISO 7380,M3 x 16 cap screw,0.08,turntable follower roller axle
+hardware,M3 x 8 button head screw,1,ISO 7380,-,0.08,shutter follower roller axle
+hardware,M3 x 12 cap screw,3,ISO 4762,-,0.08,"knob (1), sculpture to platter (2)"
+hardware,M3 nut (in addition to the nuts listed with screws above/below),8,ISO 4032,-,0.03,"push rod (4), rail to base (2), sculpture mount under the platter (2)"
+hardware,Dowel pin dia 4 x 8 mm,2,steel h6 or cut from 4 mm rod,printed pin dia 3.9,0.1,sculpture yaw key on the platter
+hardware,M3 x 10 countersunk screw,6,ISO 10642,-,0.05,"lid to plinth bosses (4), rail to base (2)"
+hardware,"M3 threaded rod, 200 mm",1,steel or brass,2 mm steel wire + clevis,0.8,shutter push rod
+hardware,M3 x 6 countersunk + nut,2,,-,0.08,rail lap joint
+hardware,M3 x 20 screw + nut,6,ISO 4762,-,0.1,"sled clamp (2), snoot + heat sink + head (4)"
+hardware,M3 x 10 screw (thread-forming),3,,-,0.05,"column socket (2), vane hub (1)"
+hardware,M4 x 25 screw + nut,1,,-,0.15,LED carriage pinch clamp
+hardware,M3 x 50 screw + nut,1,,-,0.2,LED head pitch hinge
+hardware,"White power LED on 20 mm star MCPCB, 2 x 2 mm die class",1,"Cree XM-L2 / XP-L or Luminus SST-40, 5000-6500 K; run at 350 mA","any LED whose apparent source is 2.3-3.4 mm, or diffuser + 3.0 mm metal aperture",5.0,the single light source
+hardware,Aluminium plate 50 x 50 x 3 mm,1,drilled 4 x dia 3.4 on a 40 mm square,20-30 mm star heat sink,1.5,LED heat sink
+hardware,"Thermal pad or thermal adhesive, 20 x 20 mm",1,,thermal paste + the two star screws,0.5,star to plate
+hardware,"Power resistor 5.6 ohm, 2 W",1,metal oxide / wirewound,"2 x 12 ohm 1 W in parallel, or a 350 mA constant-current module",0.5,LED current limit from 5 V
+hardware,"USB-A lead (cut) or USB-C 5 V trigger lead, inline rocker switch",1,>= 0.5 A source,enclosed commercial USB power bank,3.0,power
+hardware,"Hook-up wire 24-26 AWG silicone, red/black, 0.5 m each",1,,-,0.5,LED wiring
+hardware,"Aperture plate, 0.3-0.5 mm aluminium or brass, 24.8 x 32 mm, hole 3.0 mm",1,matte black; only if the LED's apparent source is outside 2.3-3.4 mm,set of 2.0 / 2.6 / 3.0 / 3.6 mm,0.5,defines the source size (with diffuser)
+hardware,PTFE tape or 1 mm opal film,1,diffuser behind the aperture,-,0.2,only with an aperture plate
+hardware,"Rubber foot dia 12 x 3 mm, self-adhesive",4,,-,0.1,base
+hardware,"Matte white card / foam board A4, 5 mm",1,or a matte white wall,-,1.0,screen
+hardware,Plastic-safe grease (PTFE / silicone),1,a few drops,-,1.0,"cam grooves, rack, slider rib"
+hardware,"NFC tag NTAG213 on ferrite (anti-metal) sticker, dia 25 mm",1,"OPTIONAL backup, never counted as a QR pass",-,0.5,opens the same URL; keep >= 40 mm from the magnets

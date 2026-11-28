@@ -1,0 +1,3546 @@
+{
+ "meta": {
+  "config_hash": "06c648105a7d4994",
+  "code_revision": "bae8378",
+  "decoders": {
+   "cv2_aruco": true,
+   "cv2_std": true,
+   "zxing": true,
+   "zbar": true,
+   "opencv_version": "5.1.0"
+  },
+  "fixed_scene": "mechanism CAD (umbra.cad.mech_assembly.fixed_frame_shapes)"
+ },
+ "nominal": {
+  "render_px_mm": 0.15,
+  "emitter": {
+   "shape": "square",
+   "size": 3.0,
+   "samples": 5
+  },
+  "fixed_scene": "mechanism CAD (umbra.cad.mech_assembly.fixed_frame_shapes)",
+  "states": {
+   "jared": {
+    "image": "jared_nominal.png",
+    "yaw_deg": 0.0,
+    "finite_emitter": {
+     "iou": 0.9786838640521048,
+     "missing_dark_fraction": 0.01675660489997542,
+     "bright_contamination_fraction": 0.0046588395041496445,
+     "contrast": 0.8993385434150696,
+     "threshold": 0.5
+    },
+    "point_source": {
+     "iou": 0.9846598657372453,
+     "missing_dark_fraction": 0.015334371232251343,
+     "bright_contamination_fraction": 5.852813447424177e-06,
+     "contrast": 0.9846631288528442,
+     "threshold": 0.5
+    },
+    "plinth_solidity": {
+     "max_illumination": 0.0,
+     "mean_illumination": 0.0,
+     "leak_pixels_gt_2pct": 0,
+     "pixels": 1041837
+    },
+    "ocr_tesseract": "JARED",
+    "expected_text": "JARED"
+   },
+   "vogler": {
+    "image": "vogler_nominal.png",
+    "yaw_deg": 90.0,
+    "finite_emitter": {
+     "iou": 0.9735889781051866,
+     "missing_dark_fraction": 0.02154448302082535,
+     "bright_contamination_fraction": 0.004998555841767414,
+     "contrast": 0.8829837441444397,
+     "threshold": 0.5
+    },
+    "point_source": {
+     "iou": 0.982074965664806,
+     "missing_dark_fraction": 0.017913456607466002,
+     "bright_contamination_fraction": 1.1789046796621259e-05,
+     "contrast": 0.9820815920829773,
+     "threshold": 0.5
+    },
+    "plinth_solidity": {
+     "max_illumination": 0.0,
+     "mean_illumination": 0.0,
+     "leak_pixels_gt_2pct": 0,
+     "pixels": 1042644
+    },
+    "ocr_tesseract": "VOGLER",
+    "expected_text": "VOGLER"
+   },
+   "qr": {
+    "image": "qr_nominal.png",
+    "yaw_deg": 45.0,
+    "decode_full_frame": {
+     "pyramid": {
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true
+     },
+     "native": {
+      "cv2_aruco": false,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true
+     },
+     "scale_hit": {
+      "cv2_aruco": 0.7,
+      "cv2_std": null,
+      "zxing": 1.0,
+      "zbar": 1.0
+     }
+    },
+    "decode_crop": {
+     "pyramid": {
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true
+     },
+     "native": {
+      "cv2_aruco": false,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true
+     },
+     "scale_hit": {
+      "cv2_aruco": 0.7,
+      "cv2_std": null,
+      "zxing": 1.0,
+      "zbar": 1.0
+     }
+    },
+    "metrics_finite_emitter": {
+     "module_errors": 0,
+     "module_error_positions": [],
+     "finder_errors": 0,
+     "timing_errors": 0,
+     "alignment_errors": 0,
+     "dark_module_mean": 0.0,
+     "dark_module_max": 0.0,
+     "bright_module_mean": 0.9921908064781566,
+     "bright_module_min": 0.9344445466995239,
+     "module_contrast_worst": 0.9344445466995239,
+     "quiet_zone_mean_illumination": 0.9607798457145691,
+     "quiet_zone_min_illumination": 0.23999999463558197,
+     "quiet_zone_fraction_below_50pct": 0.01317809577541844,
+     "quiet_zone_fraction_below_90pct": 0.12273341197791113,
+     "quiet_zone_modules_design": 4.1,
+     "pitch_on_screen_mm": 3.7606837606837606
+    },
+    "metrics_point_source": {
+     "module_errors": 0,
+     "module_error_positions": [],
+     "finder_errors": 0,
+     "timing_errors": 0,
+     "alignment_errors": 0,
+     "dark_module_mean": 0.0,
+     "dark_module_max": 0.0,
+     "bright_module_mean": 1.0,
+     "bright_module_min": 1.0,
+     "module_contrast_worst": 1.0,
+     "quiet_zone_mean_illumination": 0.9807559847831726,
+     "quiet_zone_min_illumination": 0.0,
+     "quiet_zone_fraction_below_50pct": 0.019243986254295534,
+     "quiet_zone_fraction_below_90pct": 0.019243986254295534,
+     "quiet_zone_modules_design": 4.1,
+     "pitch_on_screen_mm": 3.7606837606837606
+    }
+   }
+  }
+ },
+ "qr_perturbations": {
+  "render_px_mm": 0.2,
+  "payload": "https://jaredvogler.com",
+  "decoders": [
+   "cv2_aruco",
+   "cv2_std",
+   "zxing",
+   "zbar"
+  ],
+  "primary_decoders": [
+   "cv2_aruco",
+   "zxing",
+   "zbar"
+  ],
+  "scan_attempt": "decoder run on a 4-level image pyramid (1.0/0.7/0.5/0.35); native-scale-only results are reported separately",
+  "nominal_case": {
+   "yaw": 0.0,
+   "tilt": [
+    0.0,
+    0.0
+   ],
+   "src": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "emitter": null,
+   "L2": null,
+   "feature": 0.0,
+   "ambient": null,
+   "blur": 0.5,
+   "noise": 0.006,
+   "cam": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "module_px": 11.0
+  },
+  "groups": {
+   "one_factor": {
+    "cases": 39,
+    "decode_rate": {
+     "cv2_aruco": 0.9743589743589743,
+     "cv2_std": 0.46153846153846156,
+     "zxing": 1.0,
+     "zbar": 1.0
+    },
+    "decode_rate_native_scale_only": {
+     "cv2_aruco": 0.9230769230769231,
+     "cv2_std": 0.05128205128205128,
+     "zxing": 0.9743589743589743,
+     "zbar": 1.0
+    },
+    "rate_any_primary": 1.0,
+    "rate_all_primary": 0.9743589743589743,
+    "failures_all_primary": [
+     "emitter 4.2 mm"
+    ],
+    "failures_any_primary": [],
+    "rows": [
+     {
+      "case": "nominal",
+      "params": {},
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "one_factor_00_PASS.png"
+     },
+     {
+      "case": "yaw -2.0 deg",
+      "params": {
+       "yaw": -2
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "yaw -1.0 deg",
+      "params": {
+       "yaw": -1
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "yaw -0.5 deg",
+      "params": {
+       "yaw": -0.5
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "yaw +0.5 deg",
+      "params": {
+       "yaw": 0.5
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "yaw +1.0 deg",
+      "params": {
+       "yaw": 1
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "yaw +2.0 deg",
+      "params": {
+       "yaw": 2
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "tilt x -0.5 deg",
+      "params": {
+       "tilt": [
+        -0.5,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "tilt x +0.5 deg",
+      "params": {
+       "tilt": [
+        0.5,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "tilt y -0.5 deg",
+      "params": {
+       "tilt": [
+        0.0,
+        -0.5
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "tilt y +0.5 deg",
+      "params": {
+       "tilt": [
+        0.0,
+        0.5
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "one_factor_10_PASS.png"
+     },
+     {
+      "case": "source lateral -3 mm",
+      "params": {
+       "src": [
+        0.0,
+        -3,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "source lateral +3 mm",
+      "params": {
+       "src": [
+        0.0,
+        3,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "source height -3 mm",
+      "params": {
+       "src": [
+        0.0,
+        0.0,
+        -3
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "source height +3 mm",
+      "params": {
+       "src": [
+        0.0,
+        0.0,
+        3
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "source distance -10 mm",
+      "params": {
+       "src": [
+        -10,
+        0.0,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "source distance +10 mm",
+      "params": {
+       "src": [
+        10,
+        0.0,
+        0.0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "emitter 1.0 mm",
+      "params": {
+       "emitter": 1.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": false,
+       "zbar": true
+      }
+     },
+     {
+      "case": "emitter 2.0 mm",
+      "params": {
+       "emitter": 2.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "emitter 2.4 mm",
+      "params": {
+       "emitter": 2.4
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "emitter 3.6 mm",
+      "params": {
+       "emitter": 3.6
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "one_factor_20_PASS.png"
+     },
+     {
+      "case": "emitter 4.2 mm",
+      "params": {
+       "emitter": 4.2
+      },
+      "cv2_aruco": false,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "one_factor_21_PARTIAL.png"
+     },
+     {
+      "case": "screen distance 200 mm",
+      "params": {
+       "L2": 200.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "screen distance 300 mm",
+      "params": {
+       "L2": 300.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "screen distance 400 mm",
+      "params": {
+       "L2": 400.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "print feature offset -0.10 mm",
+      "params": {
+       "feature": -0.1
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "print feature offset -0.05 mm",
+      "params": {
+       "feature": -0.05
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "print feature offset +0.05 mm",
+      "params": {
+       "feature": 0.05
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "print feature offset +0.10 mm",
+      "params": {
+       "feature": 0.1
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "ambient ratio 0.15",
+      "params": {
+       "ambient": 0.15
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "ambient ratio 0.40",
+      "params": {
+       "ambient": 0.4
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "one_factor_30_PASS.png"
+     },
+     {
+      "case": "camera blur 0.0 px",
+      "params": {
+       "blur": 0.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera blur 1.5 px",
+      "params": {
+       "blur": 1.5
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera noise 2 %",
+      "params": {
+       "noise": 0.02
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera oblique yaw +20 pitch +0 roll +0",
+      "params": {
+       "cam": [
+        20,
+        0,
+        0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera oblique yaw +0 pitch +15 roll +0",
+      "params": {
+       "cam": [
+        0,
+        15,
+        0
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera oblique yaw -15 pitch +10 roll +8",
+      "params": {
+       "cam": [
+        -15,
+        10,
+        8
+       ]
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera sampling 6 px/module",
+      "params": {
+       "module_px": 6.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "camera sampling 20 px/module",
+      "params": {
+       "module_px": 20.0
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     }
+    ]
+   },
+   "combined_envelope": {
+    "cases": 40,
+    "decode_rate": {
+     "cv2_aruco": 1.0,
+     "cv2_std": 0.45,
+     "zxing": 1.0,
+     "zbar": 1.0
+    },
+    "decode_rate_native_scale_only": {
+     "cv2_aruco": 0.875,
+     "cv2_std": 0.1,
+     "zxing": 1.0,
+     "zbar": 0.925
+    },
+    "rate_any_primary": 1.0,
+    "rate_all_primary": 1.0,
+    "failures_all_primary": [],
+    "failures_any_primary": [],
+    "rows": [
+     {
+      "case": "combined #00",
+      "params": {
+       "yaw": -0.26169322673571593,
+       "tilt": [
+        -0.272,
+        -0.011
+       ],
+       "src": [
+        -2.8590010634260636,
+        2.1884277995595065,
+        -1.483400578198778
+       ],
+       "emitter": 3.174006842607702,
+       "L2": 295.4162095004858,
+       "feature": 0.05,
+       "ambient": 0.14191076768269156,
+       "blur": 0.430064029440329,
+       "noise": 0.006088788020836001,
+       "cam": [
+        9.82,
+        -8.85,
+        -2.99
+       ],
+       "module_px": 8.531597823581402
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "combined_envelope_00_PASS.png"
+     },
+     {
+      "case": "combined #01",
+      "params": {
+       "yaw": 0.466840305436812,
+       "tilt": [
+        0.306,
+        0.05
+       ],
+       "src": [
+        0.9688000341205694,
+        2.2527484886236877,
+        -1.7372447626257892
+       ],
+       "emitter": 2.862647009641435,
+       "L2": 282.1110391681308,
+       "feature": 0.0,
+       "ambient": 0.1663637159856692,
+       "blur": 0.3853608925851866,
+       "noise": 0.009426667544031193,
+       "cam": [
+        -9.73,
+        -9.39,
+        9.68
+       ],
+       "module_px": 10.295291161798875
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #02",
+      "params": {
+       "yaw": -0.6207084926916422,
+       "tilt": [
+        0.232,
+        -0.36
+       ],
+       "src": [
+        -0.6434516536783761,
+        -1.1828813040080755,
+        -0.8432806307536311
+       ],
+       "emitter": 3.396665400716055,
+       "L2": 238.85537317752545,
+       "feature": 0.0,
+       "ambient": 0.12666392628513373,
+       "blur": 0.9658953780011592,
+       "noise": 0.01482172485470721,
+       "cam": [
+        -6.86,
+        -6.62,
+        -4.42
+       ],
+       "module_px": 11.269433846403317
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #03",
+      "params": {
+       "yaw": 0.8643011797000504,
+       "tilt": [
+        0.073,
+        0.223
+       ],
+       "src": [
+        5.413404602363103,
+        -0.772853158913942,
+        -1.5572411480670016
+       ],
+       "emitter": 3.5158340032494895,
+       "L2": 239.0617134999098,
+       "feature": 0.05,
+       "ambient": 0.21493058897647566,
+       "blur": 1.1366593104443437,
+       "noise": 0.004284369093074648,
+       "cam": [
+        3.46,
+        11.27,
+        8.53
+       ],
+       "module_px": 13.957598590553475
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #04",
+      "params": {
+       "yaw": -0.7677936063976478,
+       "tilt": [
+        -0.112,
+        -0.257
+       ],
+       "src": [
+        -5.011492273841132,
+        -0.5169057584436993,
+        -2.231920164717412
+       ],
+       "emitter": 3.4773024829286863,
+       "L2": 294.71838927884494,
+       "feature": 0.0,
+       "ambient": 0.033944936854967044,
+       "blur": 0.36388056270116176,
+       "noise": 0.01261347491390659,
+       "cam": [
+        -9.44,
+        4.7,
+        2.14
+       ],
+       "module_px": 15.853873585467344
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": false
+      }
+     },
+     {
+      "case": "combined #05",
+      "params": {
+       "yaw": 0.06361612182998866,
+       "tilt": [
+        0.378,
+        -0.287
+       ],
+       "src": [
+        -1.1642728425802211,
+        -1.532668331995772,
+        0.46870286058027677
+       ],
+       "emitter": 2.8872458454989136,
+       "L2": 299.7615694766107,
+       "feature": 0.0,
+       "ambient": 0.22254420409701542,
+       "blur": 0.6577241746080842,
+       "noise": 0.010572669042786339,
+       "cam": [
+        -4.49,
+        8.79,
+        -10.64
+       ],
+       "module_px": 12.860697114374076
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #06",
+      "params": {
+       "yaw": -0.11487171852698297,
+       "tilt": [
+        0.203,
+        -0.127
+       ],
+       "src": [
+        5.334546340011594,
+        2.271016632855247,
+        0.5888614592936579
+       ],
+       "emitter": 3.006694509511832,
+       "L2": 247.31865485764794,
+       "feature": 0.0,
+       "ambient": 0.04694252519390113,
+       "blur": 0.5985258643432418,
+       "noise": 0.0045214785277014925,
+       "cam": [
+        -1.71,
+        -2.38,
+        -3.86
+       ],
+       "module_px": 13.333535020953168
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #07",
+      "params": {
+       "yaw": -0.29183622036684587,
+       "tilt": [
+        0.357,
+        -0.006
+       ],
+       "src": [
+        6.930117670341776,
+        -1.48931906278426,
+        1.8221858315605868
+       ],
+       "emitter": 2.896225226324127,
+       "L2": 228.63664099293794,
+       "feature": 0.05,
+       "ambient": 0.23830527717116873,
+       "blur": 1.0652346278781017,
+       "noise": 0.002726956801531849,
+       "cam": [
+        3.07,
+        0.72,
+        -11.04
+       ],
+       "module_px": 8.38473149210478
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #08",
+      "params": {
+       "yaw": -0.5058536659737183,
+       "tilt": [
+        0.13,
+        -0.202
+       ],
+       "src": [
+        1.7967537336904442,
+        -0.008620024850840124,
+        -1.1516507805241716
+       ],
+       "emitter": 3.182069154847205,
+       "L2": 313.3782935807067,
+       "feature": 0.05,
+       "ambient": 0.07717963832037937,
+       "blur": 0.9200840458971706,
+       "noise": 0.01223133578029828,
+       "cam": [
+        6.22,
+        -4.42,
+        -6.57
+       ],
+       "module_px": 12.33783139983102
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #09",
+      "params": {
+       "yaw": 0.19632918364174512,
+       "tilt": [
+        -0.276,
+        -0.4
+       ],
+       "src": [
+        2.463362755790598,
+        -1.564412524050346,
+        0.28331821430096227
+       ],
+       "emitter": 2.6899359494459043,
+       "L2": 297.84516523208606,
+       "feature": 0.0,
+       "ambient": 0.17363165990002438,
+       "blur": 0.6830650292300401,
+       "noise": 0.006027264314774466,
+       "cam": [
+        4.02,
+        3.58,
+        -5.04
+       ],
+       "module_px": 15.305289432505871
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #10",
+      "params": {
+       "yaw": 0.29685311816547455,
+       "tilt": [
+        0.092,
+        -0.054
+       ],
+       "src": [
+        -4.870708631810739,
+        -0.5294541923807927,
+        1.4798253742400829
+       ],
+       "emitter": 2.6044488001888477,
+       "L2": 284.1129980517163,
+       "feature": 0.0,
+       "ambient": 0.11636678323442243,
+       "blur": 0.7025211944111598,
+       "noise": 0.011751857085044594,
+       "cam": [
+        9.5,
+        10.39,
+        11.38
+       ],
+       "module_px": 9.493906304143833
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "combined_envelope_10_PASS.png"
+     },
+     {
+      "case": "combined #11",
+      "params": {
+       "yaw": 0.7063524396077949,
+       "tilt": [
+        -0.06,
+        -0.09
+       ],
+       "src": [
+        -0.5200377341190219,
+        -2.0273887705145874,
+        -0.7937903741616381
+       ],
+       "emitter": 2.718745312661882,
+       "L2": 245.6054952476472,
+       "feature": 0.0,
+       "ambient": 0.21075971277246078,
+       "blur": 0.9369005048004253,
+       "noise": 0.013675751340231206,
+       "cam": [
+        -9.05,
+        -1.86,
+        3.06
+       ],
+       "module_px": 15.400919314473263
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #12",
+      "params": {
+       "yaw": 0.0011258367904900535,
+       "tilt": [
+        -0.184,
+        0.248
+       ],
+       "src": [
+        -6.248732118912345,
+        2.0100888914183574,
+        0.6613595456647148
+       ],
+       "emitter": 3.4755260339730105,
+       "L2": 298.8231083845161,
+       "feature": -0.05,
+       "ambient": 0.08251712453156573,
+       "blur": 0.8977601321064228,
+       "noise": 0.003789948845419426,
+       "cam": [
+        7.62,
+        11.93,
+        -4.72
+       ],
+       "module_px": 7.327149058386659
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #13",
+      "params": {
+       "yaw": -0.25502974643632803,
+       "tilt": [
+        0.263,
+        0.294
+       ],
+       "src": [
+        -3.277191360783128,
+        -1.4612450743018612,
+        -0.16094569649641421
+       ],
+       "emitter": 3.3656086176847646,
+       "L2": 226.0342168829122,
+       "feature": -0.05,
+       "ambient": 0.027245714016739787,
+       "blur": 0.9007079599976884,
+       "noise": 0.014180445607372243,
+       "cam": [
+        -9.88,
+        0.21,
+        11.65
+       ],
+       "module_px": 10.696067961204596
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": false
+      }
+     },
+     {
+      "case": "combined #14",
+      "params": {
+       "yaw": -0.7196399943126222,
+       "tilt": [
+        0.209,
+        0.068
+       ],
+       "src": [
+        5.564680153726478,
+        1.2887171855254098,
+        -1.2585479380309024
+       ],
+       "emitter": 3.590657037387567,
+       "L2": 269.5720603437733,
+       "feature": 0.05,
+       "ambient": 0.14735746394088217,
+       "blur": 0.6749300889197336,
+       "noise": 0.011470438368907536,
+       "cam": [
+        -11.5,
+        7.07,
+        -4.85
+       ],
+       "module_px": 13.767293564145799
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #15",
+      "params": {
+       "yaw": -0.6970315288818043,
+       "tilt": [
+        -0.229,
+        -0.137
+       ],
+       "src": [
+        -0.49478495418679636,
+        -1.3761653622385346,
+        0.6565029729125693
+       ],
+       "emitter": 3.4592801493811427,
+       "L2": 283.5207520377535,
+       "feature": 0.0,
+       "ambient": 0.21292927493861358,
+       "blur": 0.6701285613184154,
+       "noise": 0.0140911575040638,
+       "cam": [
+        -10.56,
+        1.74,
+        -1.09
+       ],
+       "module_px": 9.395785290557825
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #16",
+      "params": {
+       "yaw": 0.16414505120113088,
+       "tilt": [
+        -0.017,
+        -0.278
+       ],
+       "src": [
+        2.305167500329837,
+        2.2570961209967324,
+        0.17015329996775863
+       ],
+       "emitter": 2.604096770010896,
+       "L2": 287.6914788625563,
+       "feature": -0.05,
+       "ambient": 0.13726613200864102,
+       "blur": 0.5682212087244416,
+       "noise": 0.014970376652153335,
+       "cam": [
+        11.34,
+        -10.89,
+        2.29
+       ],
+       "module_px": 13.813226301950415
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #17",
+      "params": {
+       "yaw": 0.3513273853717189,
+       "tilt": [
+        0.124,
+        0.395
+       ],
+       "src": [
+        -6.418609964520806,
+        0.7420494021346085,
+        -2.311372622044352
+       ],
+       "emitter": 2.679918912250661,
+       "L2": 305.77742702113187,
+       "feature": -0.05,
+       "ambient": 0.06078408748652031,
+       "blur": 0.5975729498911202,
+       "noise": 0.003788147399174772,
+       "cam": [
+        9.32,
+        8.18,
+        -10.94
+       ],
+       "module_px": 11.129876296689412
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #18",
+      "params": {
+       "yaw": 0.640279210436838,
+       "tilt": [
+        -0.275,
+        -0.043
+       ],
+       "src": [
+        4.5072782443415615,
+        -1.7575875019667497,
+        -0.35033682721046144
+       ],
+       "emitter": 3.2587266707840095,
+       "L2": 232.74112896273257,
+       "feature": 0.0,
+       "ambient": 0.1755908033969305,
+       "blur": 1.1690358114933406,
+       "noise": 0.013228530981138657,
+       "cam": [
+        -3.0,
+        -3.06,
+        3.38
+       ],
+       "module_px": 9.912939920904835
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #19",
+      "params": {
+       "yaw": 0.6671730996450134,
+       "tilt": [
+        0.074,
+        0.234
+       ],
+       "src": [
+        1.6173574779471451,
+        -2.416675277804453,
+        -1.4789590320398716
+       ],
+       "emitter": 3.347046998546024,
+       "L2": 285.793402763853,
+       "feature": 0.05,
+       "ambient": 0.026448967131821738,
+       "blur": 0.6743110420854654,
+       "noise": 0.010604937171356974,
+       "cam": [
+        -0.24,
+        -0.76,
+        6.25
+       ],
+       "module_px": 14.991086557811755
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": false
+      }
+     },
+     {
+      "case": "combined #20",
+      "params": {
+       "yaw": -0.5711304129038026,
+       "tilt": [
+        -0.278,
+        0.295
+       ],
+       "src": [
+        -0.8557412412601195,
+        -0.21594496332906576,
+        -1.3732318999390931
+       ],
+       "emitter": 2.414021045174569,
+       "L2": 309.79659498145463,
+       "feature": -0.05,
+       "ambient": 0.06189964512039403,
+       "blur": 0.7296533085950987,
+       "noise": 0.009004097254976872,
+       "cam": [
+        9.51,
+        -7.49,
+        7.06
+       ],
+       "module_px": 8.120811946107443
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "combined_envelope_20_PASS.png"
+     },
+     {
+      "case": "combined #21",
+      "params": {
+       "yaw": 0.41576197414215055,
+       "tilt": [
+        -0.057,
+        0.373
+       ],
+       "src": [
+        -1.2197200034664686,
+        0.200729202235296,
+        1.8397892814524095
+       ],
+       "emitter": 3.49989843017379,
+       "L2": 279.8605878922724,
+       "feature": -0.05,
+       "ambient": 0.031043640097828763,
+       "blur": 1.1491443997643185,
+       "noise": 0.003914353105527203,
+       "cam": [
+        10.9,
+        -8.52,
+        5.14
+       ],
+       "module_px": 14.250600637886402
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #22",
+      "params": {
+       "yaw": -0.773018071788891,
+       "tilt": [
+        0.209,
+        -0.163
+       ],
+       "src": [
+        -4.6589856698797565,
+        1.5599770227313359,
+        -1.5911546579192097
+       ],
+       "emitter": 3.189377814393669,
+       "L2": 318.42291616646827,
+       "feature": 0.0,
+       "ambient": 0.13442686475687685,
+       "blur": 0.5502380808167148,
+       "noise": 0.007261144672624972,
+       "cam": [
+        10.22,
+        3.96,
+        -4.08
+       ],
+       "module_px": 11.992072461139024
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #23",
+      "params": {
+       "yaw": 0.665976908074746,
+       "tilt": [
+        0.091,
+        -0.178
+       ],
+       "src": [
+        -3.771079897790285,
+        -1.537961362774316,
+        1.9180953938906447
+       ],
+       "emitter": 2.5255603275197047,
+       "L2": 223.56229079078594,
+       "feature": 0.05,
+       "ambient": 0.20283396395858905,
+       "blur": 0.6110188601165101,
+       "noise": 0.003597719759356763,
+       "cam": [
+        -6.49,
+        -5.53,
+        -5.94
+       ],
+       "module_px": 15.521303698686248
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #24",
+      "params": {
+       "yaw": -0.6514276247969835,
+       "tilt": [
+        0.026,
+        -0.352
+       ],
+       "src": [
+        4.665557018244,
+        -1.871956908871562,
+        1.8968757426558955
+       ],
+       "emitter": 2.8329690844158395,
+       "L2": 275.3727724286416,
+       "feature": 0.0,
+       "ambient": 0.04404330286909552,
+       "blur": 0.48926531576344356,
+       "noise": 0.00885436100821097,
+       "cam": [
+        2.93,
+        1.08,
+        10.36
+       ],
+       "module_px": 14.058042676511036
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #25",
+      "params": {
+       "yaw": -0.2020242673079078,
+       "tilt": [
+        0.25,
+        -0.192
+       ],
+       "src": [
+        -2.0936761982479943,
+        0.5406525031058322,
+        -2.1639202018286046
+       ],
+       "emitter": 3.408089190037148,
+       "L2": 270.89640506723924,
+       "feature": 0.05,
+       "ambient": 0.07154424076308934,
+       "blur": 1.0155408316309522,
+       "noise": 0.0022001330105026603,
+       "cam": [
+        11.83,
+        -7.34,
+        -2.78
+       ],
+       "module_px": 13.3483135039003
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #26",
+      "params": {
+       "yaw": 0.38030025022630776,
+       "tilt": [
+        0.284,
+        -0.181
+       ],
+       "src": [
+        0.1544181848308348,
+        -1.9289707806439176,
+        -2.1424915905156325
+       ],
+       "emitter": 3.232526424779397,
+       "L2": 297.59273408042577,
+       "feature": 0.0,
+       "ambient": 0.20398303687033284,
+       "blur": 0.5599592845803174,
+       "noise": 0.002918485115068683,
+       "cam": [
+        11.24,
+        -5.81,
+        -10.84
+       ],
+       "module_px": 13.833440152700813
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #27",
+      "params": {
+       "yaw": 0.11923074763287733,
+       "tilt": [
+        0.247,
+        -0.238
+       ],
+       "src": [
+        4.951816773927996,
+        -2.4011836682858445,
+        0.872849035193731
+       ],
+       "emitter": 2.4153321583395937,
+       "L2": 242.21528800438736,
+       "feature": -0.05,
+       "ambient": 0.072906241097152,
+       "blur": 0.6296979865015873,
+       "noise": 0.00893995372492907,
+       "cam": [
+        3.88,
+        3.52,
+        2.29
+       ],
+       "module_px": 14.082702033151213
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #28",
+      "params": {
+       "yaw": -0.20985391672317832,
+       "tilt": [
+        0.27,
+        0.023
+       ],
+       "src": [
+        0.03204741857918414,
+        -0.26175156580226755,
+        0.7993978812692366
+       ],
+       "emitter": 2.786358809393482,
+       "L2": 281.81575545715214,
+       "feature": 0.0,
+       "ambient": 0.17519469711233318,
+       "blur": 0.9058937137862391,
+       "noise": 0.013538767458286801,
+       "cam": [
+        -10.57,
+        0.03,
+        11.58
+       ],
+       "module_px": 8.534366366844065
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #29",
+      "params": {
+       "yaw": 0.1480898612434105,
+       "tilt": [
+        0.275,
+        -0.334
+       ],
+       "src": [
+        -5.801916326675425,
+        1.255841510384132,
+        1.5077592956888743
+       ],
+       "emitter": 3.333521755406503,
+       "L2": 227.78717277039775,
+       "feature": 0.0,
+       "ambient": 0.19399808935374446,
+       "blur": 0.8171056021823886,
+       "noise": 0.006072376924132296,
+       "cam": [
+        4.15,
+        4.56,
+        -9.63
+       ],
+       "module_px": 11.600777827852628
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #30",
+      "params": {
+       "yaw": 0.30974376591698194,
+       "tilt": [
+        0.17,
+        0.144
+       ],
+       "src": [
+        -3.690771602386949,
+        1.6787351223906812,
+        -0.48442637143917544
+       ],
+       "emitter": 2.8383755266305344,
+       "L2": 236.75307753633524,
+       "feature": 0.0,
+       "ambient": 0.1726139129447019,
+       "blur": 0.9440437627898541,
+       "noise": 0.013468956111083624,
+       "cam": [
+        -1.3,
+        8.59,
+        8.1
+       ],
+       "module_px": 11.495165023458515
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      },
+      "image": "combined_envelope_30_PASS.png"
+     },
+     {
+      "case": "combined #31",
+      "params": {
+       "yaw": 0.4409819212398982,
+       "tilt": [
+        0.303,
+        0.195
+       ],
+       "src": [
+        -4.702302048165256,
+        0.26060945215806175,
+        -0.17574603043277115
+       ],
+       "emitter": 2.779559689134209,
+       "L2": 224.70255660947433,
+       "feature": 0.0,
+       "ambient": 0.2421712408671102,
+       "blur": 0.699171289985699,
+       "noise": 0.01201368394746733,
+       "cam": [
+        0.73,
+        1.89,
+        2.48
+       ],
+       "module_px": 12.059255571735228
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #32",
+      "params": {
+       "yaw": -0.22096599453153365,
+       "tilt": [
+        -0.26,
+        0.027
+       ],
+       "src": [
+        2.431375180322286,
+        2.3908457010614175,
+        -2.4512748824275663
+       ],
+       "emitter": 2.545353793156146,
+       "L2": 245.96020126920223,
+       "feature": -0.05,
+       "ambient": 0.1616584085811257,
+       "blur": 0.5230879886072535,
+       "noise": 0.008080294497055641,
+       "cam": [
+        6.18,
+        -10.61,
+        5.06
+       ],
+       "module_px": 11.632569836177044
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #33",
+      "params": {
+       "yaw": -0.45472731366645336,
+       "tilt": [
+        0.13,
+        -0.311
+       ],
+       "src": [
+        -4.362268303276823,
+        -1.5100448890293117,
+        -1.9715079067405976
+       ],
+       "emitter": 2.8973768375661644,
+       "L2": 256.54611994629994,
+       "feature": -0.05,
+       "ambient": 0.09890807605972134,
+       "blur": 0.7826504590337873,
+       "noise": 0.0061923698255760195,
+       "cam": [
+        5.08,
+        -3.79,
+        -8.31
+       ],
+       "module_px": 11.451262335731599
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #34",
+      "params": {
+       "yaw": -0.6814070534313263,
+       "tilt": [
+        -0.192,
+        0.221
+       ],
+       "src": [
+        2.0507294164963117,
+        0.6600844737139093,
+        -2.1426260716174883
+       ],
+       "emitter": 2.885003354660857,
+       "L2": 220.81195681693848,
+       "feature": 0.0,
+       "ambient": 0.22879284968318936,
+       "blur": 0.6631460638856062,
+       "noise": 0.006302884739563178,
+       "cam": [
+        9.33,
+        9.81,
+        -11.42
+       ],
+       "module_px": 10.996141160236496
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #35",
+      "params": {
+       "yaw": -0.021108058592978374,
+       "tilt": [
+        0.054,
+        0.396
+       ],
+       "src": [
+        1.0424173632652014,
+        2.4262572813232763,
+        1.9345156857882708
+       ],
+       "emitter": 3.3697619920821227,
+       "L2": 313.8391645316707,
+       "feature": 0.05,
+       "ambient": 0.05097335003510241,
+       "blur": 0.4480640250881982,
+       "noise": 0.008779152569335535,
+       "cam": [
+        7.22,
+        -10.07,
+        6.7
+       ],
+       "module_px": 7.494143129885044
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": false,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #36",
+      "params": {
+       "yaw": -0.5859897005776566,
+       "tilt": [
+        0.218,
+        0.357
+       ],
+       "src": [
+        -5.851452656286366,
+        1.6897637410427029,
+        0.0018838980588880005
+       ],
+       "emitter": 3.3278399750343763,
+       "L2": 240.62620160635146,
+       "feature": 0.05,
+       "ambient": 0.09322524921250049,
+       "blur": 1.0598663785117635,
+       "noise": 0.006982697704815361,
+       "cam": [
+        -11.75,
+        -1.47,
+        -7.53
+       ],
+       "module_px": 9.205635426113776
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #37",
+      "params": {
+       "yaw": 0.01376533525471113,
+       "tilt": [
+        -0.267,
+        0.05
+       ],
+       "src": [
+        -7.802551421405656,
+        -2.013392641222623,
+        -0.06291692222252498
+       ],
+       "emitter": 3.121956504686405,
+       "L2": 295.8645455196237,
+       "feature": 0.0,
+       "ambient": 0.18717223014638767,
+       "blur": 0.994457542056469,
+       "noise": 0.004435903537817248,
+       "cam": [
+        -11.86,
+        9.13,
+        8.65
+       ],
+       "module_px": 13.850299119683864
+      },
+      "cv2_aruco": true,
+      "cv2_std": false,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #38",
+      "params": {
+       "yaw": -0.8536621259923305,
+       "tilt": [
+        0.031,
+        -0.061
+       ],
+       "src": [
+        -2.9956148306846693,
+        0.7346675144068451,
+        2.084060881941819
+       ],
+       "emitter": 3.058406221665212,
+       "L2": 258.699624550481,
+       "feature": -0.05,
+       "ambient": 0.02172838243826893,
+       "blur": 0.42620603748012026,
+       "noise": 0.005743010515718828,
+       "cam": [
+        0.68,
+        -3.22,
+        6.55
+       ],
+       "module_px": 10.016375207186115
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": false,
+       "zxing": true,
+       "zbar": true
+      }
+     },
+     {
+      "case": "combined #39",
+      "params": {
+       "yaw": 0.21284358593152475,
+       "tilt": [
+        -0.181,
+        -0.303
+       ],
+       "src": [
+        1.1815975980341378,
+        2.3880336112735527,
+        0.9937454135832944
+       ],
+       "emitter": 2.5408567229549432,
+       "L2": 231.9517427761266,
+       "feature": 0.05,
+       "ambient": 0.10131435043706959,
+       "blur": 0.5186695931267825,
+       "noise": 0.005953399508537006,
+       "cam": [
+        -3.2,
+        -4.52,
+        -3.96
+       ],
+       "module_px": 9.42570319242492
+      },
+      "cv2_aruco": true,
+      "cv2_std": true,
+      "zxing": true,
+      "zbar": true,
+      "native_scale": {
+       "cv2_aruco": true,
+       "cv2_std": true,
+       "zxing": true,
+       "zbar": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "text_sensitivity": {
+  "jared": [
+   {
+    "case": "nominal",
+    "in_envelope": true,
+    "iou": 0.9695,
+    "iou_registered": 0.9695,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -1",
+    "in_envelope": true,
+    "iou": 0.8805,
+    "iou_registered": 0.8843,
+    "image_shift_mm": [
+     0.5,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -0.5",
+    "in_envelope": true,
+    "iou": 0.9289,
+    "iou_registered": 0.9339,
+    "image_shift_mm": [
+     0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +0.5",
+    "in_envelope": true,
+    "iou": 0.9306,
+    "iou_registered": 0.9306,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +1",
+    "in_envelope": true,
+    "iou": 0.8788,
+    "iou_registered": 0.88,
+    "image_shift_mm": [
+     -0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source lateral +2.5",
+    "in_envelope": true,
+    "iou": 0.7274,
+    "iou_registered": 0.9302,
+    "image_shift_mm": [
+     -2.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source lateral -2.5",
+    "in_envelope": true,
+    "iou": 0.7255,
+    "iou_registered": 0.9378,
+    "image_shift_mm": [
+     2.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height +2.5",
+    "in_envelope": true,
+    "iou": 0.794,
+    "iou_registered": 0.8918,
+    "image_shift_mm": [
+     0.0,
+     2.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height -1.5",
+    "in_envelope": true,
+    "iou": 0.8662,
+    "iou_registered": 0.9144,
+    "image_shift_mm": [
+     0.0,
+     -1.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance +8",
+    "in_envelope": true,
+    "iou": 0.891,
+    "iou_registered": 0.8966,
+    "image_shift_mm": [
+     0.25,
+     -0.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance -8",
+    "in_envelope": true,
+    "iou": 0.8859,
+    "iou_registered": 0.8881,
+    "image_shift_mm": [
+     -0.25,
+     0.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "tilt x +0.4",
+    "in_envelope": true,
+    "iou": 0.8194,
+    "iou_registered": 0.952,
+    "image_shift_mm": [
+     -1.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "tilt y +0.4",
+    "in_envelope": true,
+    "iou": 0.9459,
+    "iou_registered": 0.9459,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -2 (outside)",
+    "in_envelope": false,
+    "iou": 0.7898,
+    "iou_registered": 0.7912,
+    "image_shift_mm": [
+     0.5,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +2 (outside)",
+    "in_envelope": false,
+    "iou": 0.7827,
+    "iou_registered": 0.7841,
+    "image_shift_mm": [
+     -1.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height -3 (outside)",
+    "in_envelope": false,
+    "iou": 0.7495,
+    "iou_registered": 0.8369,
+    "image_shift_mm": [
+     0.0,
+     -2.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height +4 (outside)",
+    "in_envelope": false,
+    "iou": 0.6955,
+    "iou_registered": 0.8388,
+    "image_shift_mm": [
+     0.0,
+     3.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance +15 (outside)",
+    "in_envelope": false,
+    "iou": 0.7994,
+    "iou_registered": 0.8122,
+    "image_shift_mm": [
+     0.75,
+     -0.5
+    ],
+    "plinth_leak_px": 0
+   }
+  ],
+  "vogler": [
+   {
+    "case": "nominal",
+    "in_envelope": true,
+    "iou": 0.9664,
+    "iou_registered": 0.9664,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -1",
+    "in_envelope": true,
+    "iou": 0.8887,
+    "iou_registered": 0.8891,
+    "image_shift_mm": [
+     0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -0.5",
+    "in_envelope": true,
+    "iou": 0.9345,
+    "iou_registered": 0.9345,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +0.5",
+    "in_envelope": true,
+    "iou": 0.9318,
+    "iou_registered": 0.9318,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +1",
+    "in_envelope": true,
+    "iou": 0.8878,
+    "iou_registered": 0.8879,
+    "image_shift_mm": [
+     -0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source lateral +2.5",
+    "in_envelope": true,
+    "iou": 0.6862,
+    "iou_registered": 0.9321,
+    "image_shift_mm": [
+     -2.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source lateral -2.5",
+    "in_envelope": true,
+    "iou": 0.6821,
+    "iou_registered": 0.9371,
+    "image_shift_mm": [
+     2.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height +2.5",
+    "in_envelope": true,
+    "iou": 0.7663,
+    "iou_registered": 0.8861,
+    "image_shift_mm": [
+     0.0,
+     2.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height -1.5",
+    "in_envelope": true,
+    "iou": 0.848,
+    "iou_registered": 0.9057,
+    "image_shift_mm": [
+     0.0,
+     -1.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance +8",
+    "in_envelope": true,
+    "iou": 0.867,
+    "iou_registered": 0.869,
+    "image_shift_mm": [
+     0.0,
+     -0.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance -8",
+    "in_envelope": true,
+    "iou": 0.8671,
+    "iou_registered": 0.8743,
+    "image_shift_mm": [
+     0.25,
+     0.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "tilt x +0.4",
+    "in_envelope": true,
+    "iou": 0.9481,
+    "iou_registered": 0.9481,
+    "image_shift_mm": [
+     0.0,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "tilt y +0.4",
+    "in_envelope": true,
+    "iou": 0.7843,
+    "iou_registered": 0.9476,
+    "image_shift_mm": [
+     1.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw -2 (outside)",
+    "in_envelope": false,
+    "iou": 0.7995,
+    "iou_registered": 0.8011,
+    "image_shift_mm": [
+     0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "yaw +2 (outside)",
+    "in_envelope": false,
+    "iou": 0.8044,
+    "iou_registered": 0.8056,
+    "image_shift_mm": [
+     -0.25,
+     0.0
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height -3 (outside)",
+    "in_envelope": false,
+    "iou": 0.7177,
+    "iou_registered": 0.8274,
+    "image_shift_mm": [
+     0.0,
+     -2.5
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source height +4 (outside)",
+    "in_envelope": false,
+    "iou": 0.6553,
+    "iou_registered": 0.8305,
+    "image_shift_mm": [
+     0.0,
+     3.25
+    ],
+    "plinth_leak_px": 0
+   },
+   {
+    "case": "source distance +15 (outside)",
+    "in_envelope": false,
+    "iou": 0.7659,
+    "iou_registered": 0.7729,
+    "image_shift_mm": [
+     -0.25,
+     -0.5
+    ],
+    "plinth_leak_px": 0
+   }
+  ]
+ },
+ "fixed_part_shadows": {
+  "jared": {
+   "active_image_pixels": 124152,
+   "active_image_pixels_shadowed": 0,
+   "lowest_active_row_mm": 92.34000000000002,
+   "highest_fixed_shadow_row_mm": -27.359999999999985
+  },
+  "vogler": {
+   "active_image_pixels": 124152,
+   "active_image_pixels_shadowed": 0,
+   "lowest_active_row_mm": 92.34000000000002,
+   "highest_fixed_shadow_row_mm": -27.359999999999985
+  },
+  "qr": {
+   "active_image_pixels": 173472,
+   "active_image_pixels_shadowed": 0,
+   "lowest_active_row_mm": -44.75999999999999,
+   "highest_fixed_shadow_row_mm": -27.359999999999985
+  }
+ },
+ "meshes": {
+  "sculpture_cap": {
+   "file": "sculpture_cap.stl",
+   "group": "sculpture",
+   "triangles": 9166,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 58279.4,
+   "volume_vs_brep_rel_err": 2.83509059913568e-06,
+   "bbox_mm": [
+    119.94,
+    120.42,
+    26.62
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "sculpture_plinth": {
+   "file": "sculpture_plinth.stl",
+   "group": "sculpture",
+   "triangles": 4204,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 95960.9,
+   "volume_vs_brep_rel_err": 2.2988328190763724e-06,
+   "bbox_mm": [
+    116.09,
+    116.09,
+    88.04
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "sculpture_lattice": {
+   "file": "sculpture_lattice.stl",
+   "group": "sculpture",
+   "triangles": 2544,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 9859.6,
+   "volume_vs_brep_rel_err": 2.810489562756699e-07,
+   "bbox_mm": [
+    87.47,
+    79.41,
+    3.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_base_shell": {
+   "file": "mech_base_shell.stl",
+   "group": "mechanism",
+   "triangles": 10608,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 175325.9,
+   "volume_vs_brep_rel_err": 0.00013023724642059257,
+   "bbox_mm": [
+    170.0,
+    170.0,
+    42.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_mid_plate": {
+   "file": "mech_mid_plate.stl",
+   "group": "mechanism",
+   "triangles": 3476,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 62299.1,
+   "volume_vs_brep_rel_err": 2.728597708990475e-05,
+   "bbox_mm": [
+    163.2,
+    163.2,
+    2.5
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_deck": {
+   "file": "mech_deck.stl",
+   "group": "mechanism",
+   "triangles": 17466,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 101044.7,
+   "volume_vs_brep_rel_err": 3.255814090703691e-05,
+   "bbox_mm": [
+    170.0,
+    170.0,
+    17.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_cam": {
+   "file": "mech_cam.stl",
+   "group": "mechanism",
+   "triangles": 16980,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 142191.7,
+   "volume_vs_brep_rel_err": 0.0006841325093645859,
+   "bbox_mm": [
+    123.0,
+    123.0,
+    16.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_turntable": {
+   "file": "mech_turntable.stl",
+   "group": "mechanism",
+   "triangles": 8318,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 73375.6,
+   "volume_vs_brep_rel_err": 0.0009791173150559733,
+   "bbox_mm": [
+    119.98,
+    119.99,
+    33.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_rack_slider": {
+   "file": "mech_rack_slider.stl",
+   "group": "mechanism",
+   "triangles": 852,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 6282.5,
+   "volume_vs_brep_rel_err": 1.017219897080511e-05,
+   "bbox_mm": [
+    26.1,
+    68.63,
+    11.7
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_spacer_a": {
+   "file": "mech_spacer_a.stl",
+   "group": "mechanism",
+   "triangles": 672,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 646.3,
+   "volume_vs_brep_rel_err": 0.0009063108608088806,
+   "bbox_mm": [
+    11.5,
+    11.5,
+    13.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_spacer_b": {
+   "file": "mech_spacer_b.stl",
+   "group": "mechanism",
+   "triangles": 672,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 99.4,
+   "volume_vs_brep_rel_err": 0.0006745921853224393,
+   "bbox_mm": [
+    11.5,
+    11.5,
+    2.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_magnet_cap": {
+   "file": "mech_magnet_cap.stl",
+   "group": "mechanism",
+   "triangles": 1868,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 598.1,
+   "volume_vs_brep_rel_err": 0.00028960838173818854,
+   "bbox_mm": [
+    13.0,
+    26.0,
+    2.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_idler_gear": {
+   "file": "mech_idler_gear.stl",
+   "group": "mechanism",
+   "triangles": 3488,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 6709.2,
+   "volume_vs_brep_rel_err": 0.001561469924082393,
+   "bbox_mm": [
+    36.0,
+    35.76,
+    16.2
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_crank_shaft": {
+   "file": "mech_crank_shaft.stl",
+   "group": "mechanism",
+   "triangles": 4124,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 4603.1,
+   "volume_vs_brep_rel_err": 0.002090805558394827,
+   "bbox_mm": [
+    22.05,
+    22.05,
+    45.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_crank_knob": {
+   "file": "mech_crank_knob.stl",
+   "group": "mechanism",
+   "triangles": 8776,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 7237.3,
+   "volume_vs_brep_rel_err": 6.292326187805365e-05,
+   "bbox_mm": [
+    27.94,
+    28.0,
+    26.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_shutter_follower": {
+   "file": "mech_shutter_follower.stl",
+   "group": "mechanism",
+   "triangles": 1408,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 2824.9,
+   "volume_vs_brep_rel_err": 5.037451059027431e-05,
+   "bbox_mm": [
+    35.6,
+    16.0,
+    7.5
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_vane_shaft": {
+   "file": "mech_vane_shaft.stl",
+   "group": "mechanism",
+   "triangles": 648,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 5452.4,
+   "volume_vs_brep_rel_err": 0.0006229378639020912,
+   "bbox_mm": [
+    112.5,
+    16.15,
+    7.35
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_shutter_vane": {
+   "file": "mech_shutter_vane.stl",
+   "group": "mechanism",
+   "triangles": 1314,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 5949.3,
+   "volume_vs_brep_rel_err": 6.724015023319997e-05,
+   "bbox_mm": [
+    70.0,
+    26.0,
+    57.8
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_rod_trunnion": {
+   "file": "mech_rod_trunnion.stl",
+   "group": "mechanism",
+   "triangles": 1152,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 449.5,
+   "volume_vs_brep_rel_err": 0.0008658920665748607,
+   "bbox_mm": [
+    9.0,
+    9.0,
+    10.5
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_rail_a": {
+   "file": "mech_rail_a.stl",
+   "group": "mechanism",
+   "triangles": 3212,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 34604.1,
+   "volume_vs_brep_rel_err": 1.0944833502559153e-05,
+   "bbox_mm": [
+    173.0,
+    60.0,
+    16.5
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_rail_b": {
+   "file": "mech_rail_b.stl",
+   "group": "mechanism",
+   "triangles": 952,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 30966.8,
+   "volume_vs_brep_rel_err": 3.614439154718764e-07,
+   "bbox_mm": [
+    160.0,
+    40.0,
+    11.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_mast_sled": {
+   "file": "mech_mast_sled.stl",
+   "group": "mechanism",
+   "triangles": 2176,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 60220.3,
+   "volume_vs_brep_rel_err": 0.0001542238658776195,
+   "bbox_mm": [
+    127.81,
+    31.4,
+    102.4
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_mast_column": {
+   "file": "mech_mast_column.stl",
+   "group": "mechanism",
+   "triangles": 816,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 42906.2,
+   "volume_vs_brep_rel_err": 7.137161475767057e-07,
+   "bbox_mm": [
+    154.0,
+    20.0,
+    14.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_led_carriage": {
+   "file": "mech_led_carriage.stl",
+   "group": "mechanism",
+   "triangles": 1136,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 18674.9,
+   "volume_vs_brep_rel_err": 1.3724912833144442e-05,
+   "bbox_mm": [
+    45.5,
+    32.0,
+    24.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_led_head": {
+   "file": "mech_led_head.stl",
+   "group": "mechanism",
+   "triangles": 2224,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 9198.1,
+   "volume_vs_brep_rel_err": 2.0123616498900155e-05,
+   "bbox_mm": [
+    17.4,
+    47.0,
+    46.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_snoot": {
+   "file": "mech_snoot.stl",
+   "group": "mechanism",
+   "triangles": 1508,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 8905.4,
+   "volume_vs_brep_rel_err": 5.731461561926257e-06,
+   "bbox_mm": [
+    50.0,
+    50.0,
+    18.1
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_aperture_plate_2p0": {
+   "file": "mech_aperture_plate_2p0.stl",
+   "group": "mechanism",
+   "triangles": 692,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 777.9,
+   "volume_vs_brep_rel_err": 8.556236437133405e-06,
+   "bbox_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_aperture_plate_2p6": {
+   "file": "mech_aperture_plate_2p6.stl",
+   "group": "mechanism",
+   "triangles": 692,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 775.7,
+   "volume_vs_brep_rel_err": 5.282685038675855e-05,
+   "bbox_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_aperture_plate_3p0": {
+   "file": "mech_aperture_plate_3p0.stl",
+   "group": "mechanism",
+   "triangles": 692,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 774.0,
+   "volume_vs_brep_rel_err": 2.1542629511115935e-05,
+   "bbox_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_aperture_plate_3p6": {
+   "file": "mech_aperture_plate_3p6.stl",
+   "group": "mechanism",
+   "triangles": 692,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 770.9,
+   "volume_vs_brep_rel_err": 3.1069456591341196e-05,
+   "bbox_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_screen_foot": {
+   "file": "mech_screen_foot.stl",
+   "group": "mechanism",
+   "triangles": 28,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 58856.0,
+   "volume_vs_brep_rel_err": 5.6712316627393556e-11,
+   "bbox_mm": [
+    42.0,
+    70.0,
+    22.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_clearance_plate": {
+   "file": "mech_coupon_clearance_plate.stl",
+   "group": "mechanism",
+   "triangles": 2052,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 12283.6,
+   "volume_vs_brep_rel_err": 0.00012747494865933824,
+   "bbox_mm": [
+    79.0,
+    36.0,
+    6.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_clearance_plug": {
+   "file": "mech_coupon_clearance_plug.stl",
+   "group": "mechanism",
+   "triangles": 352,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 2168.2,
+   "volume_vs_brep_rel_err": 0.0002904682677274937,
+   "bbox_mm": [
+    8.0,
+    38.0,
+    16.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_bearing": {
+   "file": "mech_coupon_bearing.stl",
+   "group": "mechanism",
+   "triangles": 2136,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 20995.8,
+   "volume_vs_brep_rel_err": 0.00037316366263281795,
+   "bbox_mm": [
+    96.0,
+    34.0,
+    9.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_magnet": {
+   "file": "mech_coupon_magnet.stl",
+   "group": "mechanism",
+   "triangles": 3180,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 10339.0,
+   "volume_vs_brep_rel_err": 0.0001305340890513287,
+   "bbox_mm": [
+    66.0,
+    34.0,
+    6.2
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_fasteners": {
+   "file": "mech_coupon_fasteners.stl",
+   "group": "mechanism",
+   "triangles": 3180,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 12331.4,
+   "volume_vs_brep_rel_err": 3.8493700884841774e-05,
+   "bbox_mm": [
+    70.0,
+    26.0,
+    8.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_rack_bed": {
+   "file": "mech_coupon_rack_bed.stl",
+   "group": "mechanism",
+   "triangles": 356,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 10599.5,
+   "volume_vs_brep_rel_err": 3.491832587525492e-05,
+   "bbox_mm": [
+    64.0,
+    42.17,
+    10.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_rack": {
+   "file": "mech_coupon_rack.stl",
+   "group": "mechanism",
+   "triangles": 156,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 1713.0,
+   "volume_vs_brep_rel_err": 1.88137468231121e-05,
+   "bbox_mm": [
+    42.41,
+    8.38,
+    6.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  },
+  "mech_coupon_pinion": {
+   "file": "mech_coupon_pinion.stl",
+   "group": "mechanism",
+   "triangles": 3520,
+   "watertight": true,
+   "winding_consistent": true,
+   "bodies": 1,
+   "volume_mm3": 2415.9,
+   "volume_vs_brep_rel_err": 0.0021616249407789513,
+   "bbox_mm": [
+    27.6,
+    27.6,
+    6.0
+   ],
+   "degenerate_faces": 0,
+   "valid_brep": true,
+   "fits_bed": true
+  }
+ },
+ "step_roundtrip": {
+  "sculpture_plinth": {
+   "volume_rel_err": 2.1207891940140182e-07,
+   "valid": true,
+   "solids": 1
+  },
+  "sculpture_lattice": {
+   "volume_rel_err": 3.113791295888967e-07,
+   "valid": true,
+   "solids": 1
+  },
+  "sculpture_cap": {
+   "volume_rel_err": 1.5863032310822497e-07,
+   "valid": true,
+   "solids": 1
+  }
+ },
+ "runtime_s": 130.1
+}

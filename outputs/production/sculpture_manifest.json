@@ -1,0 +1,283 @@
+{
+ "units": "mm",
+ "config_hash": "06c648105a7d4994",
+ "code_revision": "bae8378",
+ "generated": "2026-11-28T03:17:00Z",
+ "parts": {
+  "sculpture_cap": {
+   "step": "step/sculpture_cap.step",
+   "stl": "stl/sculpture_cap.stl",
+   "kind": "BREP (exact, planar-faced) + mesh",
+   "bbox_print_mm": [
+    119.935,
+    120.419,
+    26.62
+   ],
+   "bbox_min": [
+    -71.251,
+    -49.167,
+    0.0
+   ],
+   "volume_mm3": 58279.2,
+   "mass_solid_g": 72.3,
+   "valid_brep": true,
+   "solids": 1,
+   "body_to_print": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -88.04
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sha256_step": "8a11295765f27fedb0f03751f0f7f9e375f16b5915341cecc1a90799e408854e",
+   "sha256_stl": "900e67596a0b6be89c89d78b1be1e3f10600e9501e5205a290bf5790f0af55e7",
+   "quantity": 1,
+   "material": "PLA+ (black)",
+   "print": {
+    "orientation": "lid slab flat on the bed, letters up",
+    "supports": "tree/organic supports under letter overhangs only (bars of E, bowls of R/G/D, arms of J); none on the bed side",
+    "perimeters": 3,
+    "infill": "15 % gyroid",
+    "layer": 0.2,
+    "brim": "none"
+   },
+   "fits_bed": true
+  },
+  "sculpture_plinth": {
+   "step": "step/sculpture_plinth.step",
+   "stl": "stl/sculpture_plinth.stl",
+   "kind": "BREP (exact, planar-faced) + mesh",
+   "bbox_print_mm": [
+    116.087,
+    116.087,
+    88.04
+   ],
+   "bbox_min": [
+    -71.251,
+    -44.836,
+    0.0
+   ],
+   "volume_mm3": 95960.7,
+   "mass_solid_g": 119.0,
+   "valid_brep": true,
+   "solids": 1,
+   "body_to_print": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sha256_step": "b20e1a37a87784f60fc097f001cd5ca3fdd245de8635b709a215c922ec40c9d5",
+   "sha256_stl": "d99ce007b72bcf5b7026c6eda48c999bc671d253e725287ff7d8c0512da4a097",
+   "quantity": 1,
+   "material": "PLA+ (black)",
+   "print": {
+    "orientation": "floor on the bed, walls vertical",
+    "supports": "none (no bridges: the entrance aperture is open to the top and closed by the lid)",
+    "perimeters": 3,
+    "infill": "20 %",
+    "layer": 0.2,
+    "brim": "optional 3 mm"
+   },
+   "fits_bed": true
+  },
+  "sculpture_lattice": {
+   "step": "step/sculpture_lattice.step",
+   "stl": "stl/sculpture_lattice.stl",
+   "kind": "BREP (exact, planar-faced) + mesh",
+   "bbox_print_mm": [
+    87.469,
+    79.408,
+    3.0
+   ],
+   "bbox_min": [
+    -46.437,
+    -39.704,
+    -0.0
+   ],
+   "volume_mm3": 9859.6,
+   "mass_solid_g": 12.2,
+   "valid_brep": true,
+   "solids": 1,
+   "body_to_print": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     -48.52
+    ],
+    [
+     -0.707106781,
+     -0.707106781,
+     0.0,
+     0.0
+    ],
+    [
+     0.707106781,
+     -0.707106781,
+     0.0,
+     -20.25
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "sha256_step": "70029a24ce4bebe4f3f9f38e47650f831dc688e917adb3ba0cc2de9455fcdc71",
+   "sha256_stl": "620f80be49a459b9a840aed5a973b3e6dfc5cc55fc72347223b9e63c54477b61",
+   "quantity": 1,
+   "material": "PLA+ (black)",
+   "print": {
+    "orientation": "flat, source-facing face on the bed (openings widen upwards)",
+    "supports": "none",
+    "perimeters": "2 + thin-wall (Arachne) for 0.45 mm ties",
+    "infill": "100 %",
+    "layer": 0.16,
+    "brim": "none; elephant-foot compensation 0.15-0.2 mm"
+   },
+   "fits_bed": true
+  }
+ },
+ "cover": {
+  "px": 0.25,
+  "candidates": 30,
+  "selected": [
+   "R-G",
+   "D-O",
+   "A-R",
+   "E-V",
+   "J-E",
+   "J-R",
+   "R-L",
+   "E-O"
+  ],
+  "dark_pixels": 127460,
+  "hull_uncovered_fraction": 0.025035305193786286,
+  "uncovered_fraction": 0.025686489879177783,
+  "uncovered_jared": 0.026232424587631278,
+  "uncovered_vogler": 0.025134508275611797,
+  "contamination_jared": 0.00021847349448354426,
+  "contamination_vogler": 4.7334290537875325e-05,
+  "iou_jared": 0.9735548794757781,
+  "iou_vogler": 0.9748193493420845
+ },
+ "qr": {
+  "ecc": "M",
+  "mask": 6,
+  "version": 2,
+  "payload": "https://jaredvogler.com",
+  "connected": true,
+  "components": 32,
+  "ties_data": 6,
+  "ties_finder": 12,
+  "ties_quiet": 8,
+  "ties_corner": 29,
+  "tie_length_modules": 50.800000000000004,
+  "max_tie_length": 4.100000000000001,
+  "dark_fraction": 0.5472
+ },
+ "layout": {
+  "L1": 300.0,
+  "L2": 250.0,
+  "h_s": 92.04,
+  "yaw": {
+   "jared": 0.0,
+   "vogler": 90.0,
+   "qr": 45.0
+  },
+  "n": 25,
+  "module": 2.2,
+  "quiet": 4.1,
+  "a_w": 36.52,
+  "d_L": 3.0,
+  "e_f": 23.25,
+  "e_L": 21.75,
+  "e_n": -52.0,
+  "w_f": 79.04,
+  "w_n": 68.2981,
+  "a_n": 31.1491,
+  "zn_lo": 27.3464,
+  "zn_hi": 87.54,
+  "z_floor": 4.0,
+  "z_wb": 12.0,
+  "z_wt": 85.04,
+  "z_slab": 88.04,
+  "z_base": 92.04,
+  "width": 104.0,
+  "cap": 21.0,
+  "o_j": -8.7577,
+  "o_v": 8.7577,
+  "u_plinth": [
+   -63.75767697972907,
+   46.24232302027093
+  ]
+ },
+ "layout_notes": {
+  "fits": true,
+  "plinth_sweep_radius": 79.49828427244873,
+  "kite_vertices": [
+   [
+    -71.25124005394059,
+    -35.25958015970697
+   ],
+   [
+    -52.582541357565944,
+    52.582541357565944
+   ],
+   [
+    35.25958015970697,
+    71.25124005394059
+   ],
+   [
+    54.6690727594794,
+    -54.6690727594794
+   ]
+  ],
+  "qr_screen_size": 94.01709401709402,
+  "qr_module_on_screen": 3.7606837606837606,
+  "text_width_on_screen": 190.66666666666666,
+  "cap_height_on_screen": 38.5,
+  "penumbra_at_lattice_object_mm": 1.245
+ }
+}
