@@ -51,6 +51,13 @@ source *larger* (bigger aperture plate / diffuser) or move the screen away.
 7. QR state: the bright window must show an unbroken light margin around the
    symbol except for the eight hair-line ties (two per side).
 
+## 3b. If the words look slightly small or soft
+
+Print shrinkage scales the sculpture down; the alignment in step 3 removes the
+height error it causes, but not the scale: 0.3 % shrinkage costs about 3 % IoU,
+0.6 % about 7 %. If your coupon shows more than 0.3 %, reprint the three
+sculpture parts scaled up by the measured amount.
+
 ## 4. Tolerances found in simulation (exported geometry)
 
 | Perturbation | JARED / VOGLER IoU | QR scan attempt |
@@ -63,6 +70,10 @@ source *larger* (bigger aperture plate / diffuser) or move the screen away.
 | LED height +2.5 / -1.5 mm | 0.89 / 0.91 registered | decodes at +/-3 mm |
 | LED distance +/-8 mm | 0.87-0.90 | decodes at +/-10 mm |
 | tilt 0.4 deg | 0.95 registered | decodes at 0.5 deg |
+| cap shifted 0.2 mm / turned 0.15 deg on its screws | >= 0.96 registered | - |
+| lattice at the limit of its groove play | - | decodes (0.25 mm, 0.36 deg) |
+| print shrinkage 0.3 / 0.6 % (LED re-aligned) | 0.93 / 0.89 | decodes |
+| camera exposure 0.5x / 1.5x | - | decodes (1.5x: zxing-cpp and ZBar only) |
 | emitter size | - | nominal camera: all primary decoders 1.0-3.6 mm, ArUco fails at 4.2 mm; over six camera conditions (Gate B) 1.0-1.6 mm is unreliable -> use 2.3-3.4 mm |
 
 The turntable detents therefore only need about +/-1 deg; the design intent of

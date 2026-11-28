@@ -15,9 +15,12 @@ is tagged `PHYSICAL_TEST_REQUIRED` in the report.
 | unit | voxel solver on known primitives; infeasible target reported | same |
 | O1/O2 | JARED / VOGLER IoU >= 0.90 from exported STLs, not mirrored, block solid | `tests/test_final_projection.py`, report |
 | O3-O5 | QR decodes to the exact URL from rendered pixels; 0 module errors; quiet zone lit; window fully open | same |
-| O6/O7 | QR stress suites: 39 one-factor cases + 40 seeded combined cases | report, `outputs/projections/qr_stress/` |
+| O6/O7 | QR stress suites: 47 one-factor cases + 40 seeded combined cases | report, `outputs/projections/qr_stress/` |
 | O8 | word IoU over the alignment envelope | report |
-| G1/G2 | STL watertight / single body / right scale; STEP round trip | report |
+| O10 | words from the cap re-sliced in 0.2 mm layers with features < 0.4 / 0.6 mm removed | report, `tests/test_final_projection.py` |
+| O11 | QR with the lattice at the limits of its groove play, 0.3 / 0.6 % shrinkage, 0.5x / 1.5x exposure | report, `tests/test_final_projection.py` |
+| G1/G1b/G2 | all 42 STL: watertight, single body, scale, mean deviation from the BREP, no self-intersecting faces (MeshLab, with a positive control); all 42 STEP files round-trip | report, `tests/test_optics_units.py` |
+| FP | module-size x emitter-size trade-off; design point on the robust plateau | `outputs/validation/feasibility_tradeoff.json` |
 | FA-FC | feasibility gates A/B/C evidence incl. the failed pure candidate | `outputs/validation/feasibility_*.json` |
 | M-* | cam/gear/shutter kinematics, dwell angles, guard intervals, pressure angle, clearances | `outputs/motion/motion_report.json`, `tests/test_mechanism.py`, `tests/test_gears.py` |
 | S1 | real PrusaSlicer toolpaths for every part; every stencil tie has a toolpath | `outputs/validation/slicing_report.json` |
@@ -29,7 +32,10 @@ Record every result in a copy of `docs/physical_test_log_template.md`.
 ### P1. Coupons (about 1.5 h of printing)
 1. Print `outputs/stl/mech_coupon_*.stl` (fits) and
    `outputs/prototypes/optical_coupon.stl` (0.16 mm layers, 100 % infill, Arachne,
-   elephant-foot compensation 0.15 mm).
+   elephant-foot compensation 0.15 mm). Measure the length of the longest coupon,
+   `mech_coupon_bearing` (96.0 mm as designed), with callipers to get your PLA's
+   shrinkage (0.1 mm = 0.1 %); above 0.3 % scale the three sculpture parts up by
+   that amount in the slicer.
 2. Fit coupon: note the tightest clearance that still runs freely, the 608 bore
    that needs a firm thumb press, the magnet pocket that takes the magnet without
    play, the 8 mm shaft fit, the M3 nut trap. Put the values into

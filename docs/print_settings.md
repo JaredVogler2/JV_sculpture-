@@ -33,7 +33,7 @@ sand the plate faces); no paint on optical edges. Keep grease away from all thre
 |---|---|---|---|---|---|---|---|---|
 | `outputs/stl/mech_base_shell.stl` | 1 | 170 x 170 x 42.0 | floor on the bed, walls up | none (dovetail lips are 45 deg; windows bridge <= 24 mm) | 3 perimeters, 15 % infill; 170 x 170 footprint fits a 180 mm bed with 5 mm margin | 179.83 g | 18h 33m 19s | - |
 | `outputs/stl/mech_mid_plate.stl` | 1 | 163 x 163 x 2.5 | flat, guide groove up | none | solid (5 perimeters); separates the rack slider from the rotating cam | 62.85 g | 7h 29m 24s | - |
-| `outputs/stl/mech_deck.stl` | 1 | 170 x 170 x 17.0 | top face on the bed (posts, pads and magnet bosses upwards) | none | 4 perimeters, 20 % infill; engraving prints in the first 3 layers | 89.46 g | 10h 42m 32s | Low bed adhesion, Long bridging extrusions |
+| `outputs/stl/mech_deck.stl` | 1 | 170 x 170 x 17.0 | top face on the bed (posts, pads and magnet bosses upwards) | none | 4 perimeters, 20 % infill; engraving prints in the first 3 layers | 90.29 g | 10h 47m 48s | Long bridging extrusions |
 | `outputs/stl/mech_cam.stl` | 1 | 123 x 123 x 16.0 | bottom (shutter-groove) face on the bed | none; 22 mm bridge over the bearing pocket, 6.3 mm bridges over the bottom groove | 5 perimeters, 25 % infill; m1.5 z80 gear rim, both grooves captured | 77.59 g | 7h 9m 20s | Floating bridge anchors, Long bridging extrusions |
 | `outputs/stl/mech_turntable.stl` | 1 | 120 x 120 x 33.0 | platter top face on the bed (hub and pinion upwards) | none; 22 mm bridge at the upper bearing-pocket shoulder | 4 perimeters, 30 % infill; pinion m1.5 z16 x+0.2 integral with the hub | 49.56 g | 5h 7m 56s | Floating bridge anchors, Long bridging extrusions |
 | `outputs/stl/mech_rack_slider.stl` | 1 | 26 x 69 x 11.7 | top face on the bed (guide rib and roller boss upwards) | none | 5 perimeters / 100 % infill; roller = 2 x MR63ZZ on an M3x16 button-head screw | 5.31 g | 31m 30s | - |
@@ -44,15 +44,15 @@ sand the plate faces); no paint on optical edges. Keep grease away from all thre
 | `outputs/stl/mech_crank_shaft.stl` | 1 | 22 x 22 x 45.0 | pinion on the bed, shaft vertical | none | 5 perimeters, 100 % infill; m1.5 z12 x+0.35 pinion | 5.41 g | 48m 46s | - |
 | `outputs/stl/mech_crank_knob.stl` | 1 | 28 x 28 x 26.0 | socket face on the bed, finger pin up | none | 3 perimeters, 20 % infill; M3 x 12 cap screw into the shaft | 5.32 g | 39m 0s | - |
 | `outputs/stl/mech_shutter_follower.stl` | 1 | 36 x 16 x 7.5 | flat face on the bed | none | 100 % infill; M3 nut captured in the end block for the push rod | 2.56 g | 18m 10s | - |
-| `outputs/stl/mech_vane_shaft.stl` | 1 | 112 x 16 x 7.3 | lying on its flat, crank arm in the bed plane | none | 100 % infill, 4 perimeters | 4.6 g | 25m 49s | Low bed adhesion |
+| `outputs/stl/mech_vane_shaft.stl` | 1 | 112 x 16 x 7.3 | lying on its flat, crank arm in the bed plane | none | 100 % infill, 4 perimeters | 4.86 g | 27m 28s | - |
 | `outputs/stl/mech_shutter_vane.stl` | 1 | 70 x 26 x 57.8 | vane plate flat on the bed, arm and hub upwards | none (hub bore is an 8 mm horizontal hole) | 3 perimeters; optional aluminium tape on the LED-facing side (labelled option) | 7.39 g | 1h 9m 23s | - |
-| `outputs/stl/mech_rod_trunnion.stl` | 1 | 9 x 9 x 10.5 | head on the bed, journal up | none | 100 % infill | 0.58 g | 6m 31s | Low bed adhesion |
-| `outputs/stl/mech_rail_a.stl` | 1 | 173 x 60 x 16.5 | channel floor on the bed | none (two 32 mm bridges) | 3 perimeters, 20 % infill | 29.82 g | 3h 11m 12s | Collapsing overhang, Long bridging extrusions |
+| `outputs/stl/mech_rod_trunnion.stl` | 1 | 9 x 9 x 10.5 | head on the bed, journal up | none | 100 % infill | 0.61 g | 6m 41s | - |
+| `outputs/stl/mech_rail_a.stl` | 1 | 173 x 60 x 34.0 | channel floor on the bed | none (finger guards are 45 deg gables) | 3 perimeters, 20 % infill | 31.15 g | 3h 33m 58s | - |
 | `outputs/stl/mech_rail_b.stl` | 1 | 160 x 40 x 11.0 | channel floor on the bed | none | 3 perimeters, 20 % infill; joins rail_a with a half lap and 2 x M3 | 27.2 g | 2h 40m 22s | Floating bridge anchors, Long bridging extrusions |
 | `outputs/stl/mech_mast_sled.stl` | 1 | 128 x 31 x 102.4 | underside on the bed, post upwards | none (5 mm rod tunnel and 25 mm crank-pocket roof are bridges) | 4 perimeters, 25 % infill | 45.99 g | 4h 54m 31s | Floating bridge anchors, Long bridging extrusions |
 | `outputs/stl/mech_mast_column.stl` | 1 | 154 x 20 x 14.0 | lying on its back face | none | 4 perimeters, 30 % infill; 154 mm long; 5 mm height scale | 22.84 g | 2h 3m 54s | - |
 | `outputs/stl/mech_led_carriage.stl` | 1 | 46 x 32 x 24.0 | as modelled, column window vertical | none | 4 perimeters, 30 % infill; M4 x 25 pinch bolt + nut sets the LED height | 13.93 g | 1h 14m 10s | - |
-| `outputs/stl/mech_led_head.stl` | 1 | 17 x 47 x 46.0 | -Y edge on the bed (hinge axis vertical) | none (45 deg wedge under the upper ear) | PETG recommended above 350 mA; touches the heat sink only along two 7 mm ribs | 10.58 g | 1h 5m 53s | Low bed adhesion |
+| `outputs/stl/mech_led_head.stl` | 1 | 17 x 47 x 46.0 | -Y edge on the bed (hinge axis vertical) | none (45 deg wedge under the upper ear) | PETG recommended above 350 mA; touches the heat sink only along two 7 mm ribs | 10.76 g | 1h 7m 2s | - |
 | `outputs/stl/mech_snoot.stl` | 1 | 50 x 50 x 18.1 | flange on the bed, field stop on top | none (26 mm bridge for the field-stop wall) | matte black; PETG recommended above 350 mA | 10.66 g | 1h 9m 22s | Floating bridge anchors, Loose extrusions, Long bridging extrusions |
 | `outputs/stl/mech_aperture_plate_2p0.stl` | 1 | 32 x 25 x 1.0 | flat | none | PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs) | 0.99 g | 7m 58s | - |
 | `outputs/stl/mech_aperture_plate_2p6.stl` | 1 | 32 x 25 x 1.0 | flat | none | PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs) | 0.98 g | 7m 56s | - |
@@ -68,7 +68,7 @@ sand the plate faces); no paint on optical edges. Keep grease away from all thre
 | `outputs/stl/mech_coupon_rack.stl` | 1 | 42 x 8 x 6.0 | flat | none | m1.5 rack sample, 9 teeth | 1.69 g | 10m 0s | - |
 | `outputs/stl/mech_coupon_pinion.stl` | 1 | 28 x 28 x 6.0 | flat | none | m1.5 z16 x+0.2 pinion sample (same profile as the turntable hub) | 2.38 g | 15m 22s | - |
 
-Total filament for one set of every file in `outputs/stl` (incl. coupons and both screen feet): **950.0 g** as sliced.
+Total filament for one set of every file in `outputs/stl` (incl. coupons and both screen feet): **952.6 g** as sliced.
 
 Slicer warnings are PrusaSlicer's own stability hints (short bearing-pocket and window bridges that were
 designed as bridges). They were left unsupported on purpose; if your printer bridges 25 mm poorly, enable

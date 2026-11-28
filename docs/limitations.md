@@ -48,7 +48,12 @@ CAD files. See `test_plan.md` for the physical tests that remain.
   Phone-native decoders (Apple Vision, Google ML Kit) are not available here;
   the three open decoders are stand-ins.
 * Print defects modelled: uniform +/-0.05 / 0.10 mm growth of the lattice
-  outline. Stringing, elephant foot, warping and layer shift are not.
+  outline, 0.3 / 0.6 % uniform shrinkage, part play within the designed
+  clearances, and the cap's 0.2 mm layer staircase with features below 0.4 /
+  0.6 mm removed. Stringing, elephant foot, warping and layer shift are not.
+* Print shrinkage above about 0.3 % lowers the word IoU below 0.93 even with
+  the LED re-aligned (0.89 at 0.6 %); scale the three sculpture parts in the
+  slicer if your coupon measures more.
 * FDM minimum-feature check of the letter cells is by slicing only; thin
   slivers where two curved strokes graze each other may print as fuzz.
 * The mechanism simulation is kinematic with analytical load bounds; friction
@@ -65,10 +70,11 @@ CAD files. See `test_plan.md` for the physical tests that remain.
    entrance aperture clears the ray bundle by only 3 mm; matte spray or flock
    paper inside the shell if contrast is low.
 4. LED height error clipping letter feet (tolerance +2.5 / -1.5 mm).
-5. PrusaSlicer prints stability hints (bridging, bed adhesion) for 10 mechanism
-   parts that are deliberately printed without supports (22-32 mm bridges over
-   bearing pockets, windows and rail arches). Untested on a real printer; enable
-   build-plate supports / a brim for those parts if bridges sag.
+5. PrusaSlicer prints stability hints (bridging) for 6 mechanism parts that are
+   deliberately printed without supports: 22-26 mm bridges over bearing pockets
+   (`cam`, `turntable`), the snoot field stop, the sled pocket, the rail clamp
+   slot and the deck. Untested on a real printer; enable build-plate supports for
+   a part whose bridge sags.
 6. PLA creep of the 0.6 mm quiet-zone ties under the lattice's own 12 g: stress
    is negligible, but heat (car, window sill) will warp a 3 mm plate.
 

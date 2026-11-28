@@ -106,13 +106,30 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
                           "failures_any_primary": g["failures_any_primary"]},
                          ["projections/qr_stress/"]))
     ts = opt["text_sensitivity"]
-    env = {s: min(r["iou_registered"] for r in rows if r["in_envelope"]) for s, rows in ts.items()}
-    yaw1 = {s: min(r["iou"] for r in rows if r["case"] in ("yaw -1", "yaw +1")) for s, rows in ts.items()}
-    reqs.append(_req("O8", "Words stay legible over the alignment envelope (yaw +/-1 deg, LED +/-2.5 mm lateral, "
-                           "+2.5/-1.5 mm height, +/-8 mm distance, 0.4 deg tilt): registered IoU >= 0.80",
+    words = {k: v for k, v in ts.items() if k in ("jared", "vogler")}
+    env = {s: min(r["iou_registered"] for r in rows if r["in_envelope"]) for s, rows in words.items()}
+    yaw1 = {s: min(r["iou"] for r in rows if r["case"] in ("yaw -1", "yaw +1")) for s, rows in words.items()}
+    reqs.append(_req("O8", "Words stay legible over the envelope (yaw +/-1 deg, LED +/-2.5 mm lateral, +2.5/-1.5 mm "
+                           "height, +/-8 mm distance, 0.4 deg tilt, cap play, 0.3-0.6 % shrinkage, as printed): "
+                           "registered IoU >= 0.80",
                      "PASS" if min(env.values()) >= 0.80 else "FAIL",
-                     {"min_registered_iou_in_envelope": env, "min_unregistered_iou_at_1deg_yaw": yaw1, "table": ts},
+                     {"min_registered_iou_in_envelope": env, "min_unregistered_iou_at_1deg_yaw": yaw1, "table": words},
                      note="registered = after the best image translation; an LED offset mainly shifts the picture"))
+    printed = {s: {r["case"]: r["iou"] for r in rows if r["case"].startswith("as printed")} for s, rows in words.items()}
+    p_ok = all(v >= 0.90 for d in printed.values() for v in d.values())
+    reqs.append(_req("O10", "As printed (cap sliced in 0.2 mm layers, features < 0.4 mm and < 0.6 mm removed, "
+                            "gaps < 0.2 mm filled): both words keep IoU >= 0.90",
+                     "PASS" if p_ok and printed else "FAIL",
+                     {"iou": printed, "slicing": ts.get("as_printed")},
+                     note="the IoU rises slightly because layer staircases enlarge the shadow of sloped cell walls"))
+    play = [r for r in groups["one_factor"]["rows"] if any(k in r["case"] for k in ("play", "shrinkage", "exposure"))]
+    pl_ok = all(any(r[d] for d in PRIMARY) for r in play) and \
+        all(all(r[d] for d in PRIMARY) for r in play if "exposure" not in r["case"])
+    reqs.append(_req("O11", "QR decodes with the lattice anywhere in its groove clearance (0.25 mm, 0.36 deg), with "
+                            "0.3 / 0.6 % print shrinkage, and at 0.5x / 1.5x camera exposure",
+                     "PASS" if play and pl_ok else "FAIL",
+                     {r["case"]: {d: r[d] for d in PRIMARY} for r in play},
+                     note="exposure cases need at least one primary decoder; play and shrinkage need all three"))
     fx = opt.get("fixed_part_shadows", {})
     fixed_ok = bool(fx) and all(v["active_image_pixels_shadowed"] == 0 for v in fx.values())
     reqs.append(_req("O9", "Base, crank, LED rail and screen feet cast no shadow into the active image "
@@ -123,17 +140,53 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
     extra: dict = {}
     meshes = opt["meshes"]
     mesh_ok = all(v["watertight"] and v["winding_consistent"] and v["bodies"] == 1 and v["degenerate_faces"] == 0
-                  for v in meshes.values())
-    reqs.append(_req("G1", "All exported STL meshes watertight, consistently oriented, single body, right scale",
-                     "PASS" if mesh_ok and meshes else "FAIL", meshes))
+                  and (v.get("volume_vs_brep_rel_err") or 0.0) < 1e-2
+                  and (v.get("mean_surface_deviation_um") or 0.0) < 10.0 for v in meshes.values())
+    reqs.append(_req("G1", "All exported STL meshes watertight, consistently oriented, single body, right scale "
+                           "(volume within 1 % of the BREP) and accurately tessellated (mean deviation < 10 um)",
+                     "PASS" if mesh_ok and meshes else "FAIL",
+                     {"files": len(meshes),
+                      "worst_volume_rel_err": max((v.get("volume_vs_brep_rel_err") or 0.0) for v in meshes.values()),
+                      "worst_mean_surface_deviation_um": max((v.get("mean_surface_deviation_um") or 0.0)
+                                                             for v in meshes.values()),
+                      "per_file": meshes}))
+    si = {k: v.get("self_intersecting_faces") for k, v in meshes.items()}
+    if any(x is None for x in si.values()):
+        reqs.append(_req("G1b", "No self-intersecting faces in any exported STL", "NOT_RUN",
+                         note="pymeshlab not available; install it to run this check"))
+    else:
+        reqs.append(_req("G1b", "No self-intersecting faces in any exported STL (MeshLab per-face test)",
+                         "PASS" if sum(si.values()) == 0 else "FAIL",
+                         {"files": len(si), "self_intersecting_faces_total": int(sum(si.values())),
+                          "files_with_self_intersections": [k for k, x in si.items() if x]}))
     rt = opt["step_roundtrip"]
-    reqs.append(_req("G2", "STEP exports round-trip (valid solids, volume preserved)",
-                     "PASS" if all(v["valid"] and v["volume_rel_err"] < 1e-4 for v in rt.values()) else "FAIL", rt))
+    reqs.append(_req("G2", "Every STEP export round-trips (re-imported solid valid, volume preserved)",
+                     "PASS" if rt and all(v["valid"] and v["within_tolerance"] for v in rt.values()) else "FAIL",
+                     {"files": len(rt), "worst_volume_rel_err": max((v["volume_rel_err"] for v in rt.values()), default=None),
+                      "tolerance": "max(1e-4 x V, 0.06 mm^3) - manifests round volumes to 0.1 mm^3",
+                      "per_file": rt}))
     for gate, stage in (("A", "name-only"), ("B", "qr-only"), ("C", "integrated")):
         f = _load(vdir / f"feasibility_{stage}.json")
         reqs.append(_req(f"F{gate}", f"Feasibility gate {gate} ({stage}) evidence recorded",
                          "PASS" if f else "NOT_RUN", {"runtime_s": f.get("runtime_s")} if f else None,
                          [f"validation/feasibility_{stage}.json"]))
+    tr = _load(vdir / "feasibility_tradeoff.json")
+    if tr:
+        sw = tr["sweep"]
+        mod = next((r for r in sw["modules"] if abs(r["module_mm"] - float(cfg.qr.module)) < 1e-6), None)
+        emi = next((r for r in sw["emitters"] if abs(r["emitter_mm"] - float(cfg.optics.emitter.size)) < 1e-6), None)
+        ok = bool(mod and emi and mod.get("qr_rate_hard", 0) >= 0.95 and mod.get("meets_brief_qr_size_80_140")
+                  and emi["qr_rate_combined"] >= 0.99 and min(emi["iou_jared"], emi["iou_vogler"]) >= 0.95)
+        reqs.append(_req("FP", "Design point lies on the robust plateau of the module-size / emitter-size trade-off",
+                         "PASS" if ok else "FAIL",
+                         {"modules": [{k: r.get(k) for k in ("module_mm", "sculpture_height_mm", "qr_on_screen_mm",
+                                                             "qr_rate_combined", "qr_rate_hard", "yaw_window_deg")}
+                                      for r in sw["modules"]],
+                          "emitters": [{k: r.get(k) for k in ("emitter_mm", "iou_jared", "iou_vogler", "qr_rate_combined")}
+                                       for r in sw["emitters"]]},
+                         ["validation/feasibility_tradeoff.json", "renders/tradeoff.png"]))
+    else:
+        reqs.append(_req("FP", "Design trade-off sweep", "NOT_RUN", note="run `python -m umbra.cli solve --stage tradeoff`"))
     motion = _load(out_root / "motion" / "motion_report.json")
     if motion:
         checks = motion.get("checks", {})

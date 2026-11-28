@@ -140,6 +140,92 @@ def main() -> None:
         for item, qty, spec, alt, price, use in HARDWARE:
             w.writerow(["hardware", item, qty, spec, alt, price, use])
     print("wrote", DOCS / "print_settings.md", "and", DOCS / "bill_of_materials.csv")
+    parts_table(cfg)
+
+
+def parts_table(cfg) -> None:
+    """docs/parts_list.md: every manufactured part with material, size, orientation, supports,
+    fasteners and mating fits (values formatted from the configuration)."""
+    from umbra.cad import M3
+
+    m, s, q = cfg.mechanism, cfg.sculpture, cfg.qr
+    tt, cam, mg, sl, ls = m.turntable, m.cam, m.magnet, m.slider, cfg.sculpture.lid_screw
+    pocket = tt.bearing_od + tt.bearing_fit
+    mate = {
+        "sculpture_cap": ("4 x M3x10 countersunk into the plinth bosses",
+                          f"clearance holes {ls.clearance} / countersink {ls.head}; lid groove captures the lattice "
+                          f"top tongue ({s.plate_tongue} mm) with {s.plate_clearance} mm per side"),
+        "sculpture_plinth": ("2 x dowel dia 4x8 (from the platter), 2 x M3x12 from inside into nuts under the platter",
+                             f"dowel sockets {m.mount.pin_diameter + 0.2:.1f} through the floor; M3 clearance {M3['clear']}; "
+                             f"boss pilot holes {ls.pilot} x {ls.depth} deep for the lid screws (thread-forming); "
+                             f"floor groove for the lattice tongue, {s.plate_clearance} mm per side"),
+        "sculpture_lattice": ("none - captured", f"tongues {s.plate_tongue} mm into floor and lid grooves, "
+                              f"{s.plate_clearance} mm per side; ties {q.tie_width_fine} / {q.tie_width} mm"),
+        "mech_base_shell": ("6 x M3 nut (posts), M8 nut (floor pocket), 2 x M3 nut (rail_a)",
+                            f"idler pin dia 8.0 (idler bore 8.3: 0.15 per side); crank journal pin dia 10.0 "
+                            f"(crank bore 10.4: 0.2 per side); follower dovetail 0.2 per side"),
+        "mech_mid_plate": ("clamped by the 6 x M3x40", f"slider rib groove {sl.rib_w} + 2 x {sl.running_clearance} "
+                           "mm; carries the idler-pin and crank-shaft tips"),
+        "mech_deck": ("6 x M3x40 countersunk + nuts; 3 magnet caps (2 x M3x6 each)",
+                      f"magnet pockets {mg.pocket_d} x {mg.pocket_depth}; slider anti-lift pads 0.5 above the "
+                      "slider; hub hole with the hard-stop relief"),
+        "mech_cam": ("none (608 press-fit, rides on the M8 dead shaft)",
+                     f"608 pocket {pocket:.2f} (OD 22.00, `turntable.bearing_fit`); grooves = roller {cam.roller_d} + "
+                     f"{cam.groove_clearance} (+{cam.dwell_relief} per side in dwells); m{m.drive.module} z{m.drive.cam_teeth}, "
+                     f"backlash {m.drive.backlash}, centre allowance {m.drive.centre_allowance}"),
+        "mech_turntable": ("2 x 608, 2 x M3 nut (traps), platter magnet + cap (2 x M3x5)",
+                           f"608 pockets {pocket:.2f}; hub bore {tt.hub_bore} over spacer {tt.spacer_od}; dowel holes "
+                           f"{m.mount.pin_diameter + 0.1:.1f} x {m.mount.pin_hole_depth}; pinion m{m.pinion.module} "
+                           f"z{m.pinion.teeth} x+{m.pinion.profile_shift}, backlash {m.pinion.backlash}; "
+                           f"magnet pocket {mg.pocket_d} x {mg.pocket_depth}"),
+        "mech_rack_slider": ("2 x MR63ZZ on M3x16 button head (self-tapped 7 mm)",
+                             f"rib {sl.rib_w} in the mid-plate groove, {sl.running_clearance} per side; rack m1.5, "
+                             f"backlash {m.pinion.backlash}"),
+        "mech_spacer_a": ("on the M8 bolt", f"OD {tt.spacer_od} in the {tt.hub_bore} hub bore; clamps the 608 inner races"),
+        "mech_spacer_b": ("on the M8 bolt", "between the cam 608 and the lower hub 608 inner races"),
+        "mech_magnet_cap": ("2 x M3x6 (deck) / 2 x M3x5 (platter)", "flush, screw-fastened; never glue-only"),
+        "mech_idler_gear": ("none", "bore 8.3 on the dia 8.0 base pin (0.15 per side); tip held by the mid plate"),
+        "mech_crank_shaft": ("knob retained by M3x12", "bore 10.4 on the dia 10.0 floor pin; square drive 7 x 7"),
+        "mech_crank_knob": ("M3x12 cap screw", "on the 7 x 7 square; finger pin dia 8"),
+        "mech_shutter_follower": ("MR63ZZ on M3x8, captured M3 nut for the push rod", "dovetail, 0.2 per side"),
+        "mech_vane_shaft": ("vane hub set screw M3x10", "torsion shaft dia 7.9 in the sled tube"),
+        "mech_shutter_vane": ("M3x10 set screw on the shaft flat", "1.2 mm minimum gap to the snoot face"),
+        "mech_rod_trunnion": ("2 x M3 nuts set the rod length", "in the vane-shaft crank arm"),
+        "mech_rail_a": ("2 x M3x10 into the base, 2 x M3x6 lap joint", "130 mm channel, rod rests, finger guards"),
+        "mech_rail_b": ("2 x M3x6 lap joint", "clamp slot for the sled, 5 mm scale"),
+        "mech_mast_sled": ("2 x M3x20 clamp from below", "slides in the 40 mm channel (+/-20 mm)"),
+        "mech_mast_column": ("2 x M3x10 into the sled socket", "5 mm height scale"),
+        "mech_led_carriage": ("M4x25 pinch clamp", "+/-15 mm on the column"),
+        "mech_led_head": ("M3x50 pitch hinge, 4 x M3x20 to the heat sink plate", "+/-10 deg pitch"),
+        "mech_snoot": ("4 x M3x20 (shared with the head)", "aperture-plate slot 5 mm ahead of the die"),
+        "mech_screen_foot": ("none", f"{m.lighting.screen_card_t} mm card slot"),
+    }
+    recs = manifest_parts(OUT, include_prototypes=True)
+    lines = ["# Parts list: fasteners and mating fits (generated by scripts/make_docs_tables.py)", "",
+             "Material: black PLA+ for every printed part. Fits are the design values; print the coupons",
+             "(`outputs/stl/mech_coupon_*`, `outputs/prototypes/optical_coupon.stl`) and update the named config keys",
+             "before printing the real parts. Print orientation, supports and slicer settings: `print_settings.md`.", "",
+             "| No. | File | Qty | Print size (mm) | Fasteners / hardware | Mating features and fits (mm) |",
+             "|---|---|---|---|---|---|"]
+    from umbra.drawings import PARTS
+
+    def number(name: str) -> str:
+        base = name.replace("mech_", "").replace("_a", "").replace("_b", "")
+        for n, _, prefixes in PARTS:
+            if any(name.replace("mech_", "").startswith(p) or base.startswith(p) for p in prefixes):
+                return str(n)
+        return "-"
+
+    for r in recs:
+        key = r["name"]
+        k2 = key if key in mate else next((k for k in mate if key.startswith(k)), None)
+        bb = r.get("bbox_print_mm") or [0, 0, 0]
+        fas, fit = mate.get(k2, ("-", "coupon / calibration part" if "coupon" in key else
+                                 ("bench prototype" if r["group"] == "prototype" else "-")))
+        lines.append(f"| {number(key)} | `{r['stl'].relative_to(OUT.parent)}` | {r['quantity']} | "
+                     f"{bb[0]:.0f} x {bb[1]:.0f} x {bb[2]:.1f} | {fas} | {fit} |")
+    (DOCS / "parts_list.md").write_text("\n".join(lines) + "\n")
+    print("wrote", DOCS / "parts_list.md")
 
 
 if __name__ == "__main__":

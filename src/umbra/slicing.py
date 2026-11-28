@@ -33,6 +33,11 @@ PROFILES = {
     "optical_coupon": {"layer": 0.16, "perimeters": 2, "infill": "100%", "supports": False, "brim": 0},
     "name_only_riser": {"layer": 0.2, "perimeters": 2, "infill": "10%", "supports": False, "brim": 3},
     "qr_coupon_stand": {"layer": 0.2, "perimeters": 2, "infill": "10%", "supports": False, "brim": 0},
+    # brims where PrusaSlicer reports low bed adhesion (large flat part / small or tall footprints)
+    "mech_deck": {"brim": 5},
+    "mech_led_head": {"brim": 5},
+    "mech_rod_trunnion": {"brim": 3},
+    "mech_vane_shaft": {"brim": 4},
 }
 
 

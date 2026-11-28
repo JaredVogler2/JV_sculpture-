@@ -177,3 +177,37 @@ def test_solver_known_primitives(lay):
     tb_bright = S.ViewTarget("b", 90.0, g, np.full_like(lab, S.BRIGHT), outside=S.BRIGHT)
     bad = S.solve(vg, [ta, tb_bright], lay, grounded_only=False, conservative=False)
     assert bad["views_hull"][0]["uncovered_dark_fraction"] == 1.0
+
+
+def test_self_intersection_detector_controls(tmp_path):
+    """The STL self-intersection check must flag interpenetrating shells that pass the watertight test."""
+    pytest.importorskip("pymeshlab")
+    from umbra.validate import self_intersections
+
+    a = trimesh.creation.box(extents=[10, 10, 10])
+    b = trimesh.creation.box(extents=[10, 10, 10])
+    b.apply_translation([5, 5, 5])
+    bad, good = trimesh.util.concatenate([a, b]), trimesh.creation.box(extents=[10, 10, 10])
+    pb, pg = tmp_path / "bad.stl", tmp_path / "good.stl"
+    bad.export(pb)
+    good.export(pg)
+    assert bad.is_watertight                       # watertight alone would miss it
+    assert self_intersections(pb) > 0
+    assert self_intersections(pg) == 0
+
+
+def test_part_play_transforms(lay):
+    from umbra.validate_optics import cap_play, lattice_play
+
+    v = np.array([[10.0, -5.0, 40.0], [0.0, 0.0, 12.0], [-3.0, 7.0, 80.0]])
+    f = np.array([[0, 1, 2]])
+    v0, _ = lattice_play((v, f), lay)
+    assert np.allclose(v0, v)                      # zero play is the identity
+    v1, _ = lattice_play((v, f), lay, dt=0.25)
+    eh, th = lay.qr_axes()
+    assert np.allclose(v1 - v, [th[0] * 0.25, th[1] * 0.25, 0.0])
+    v2, _ = lattice_play((v, f), lay, rz_deg=0.36, tilt_deg=0.36)
+    d = np.linalg.norm(v2[:, None] - v2[None], axis=-1)
+    assert np.allclose(d, np.linalg.norm(v[:, None] - v[None], axis=-1))   # rigid
+    v3, _ = cap_play((v, f), 0.2, -0.1, 0.0)
+    assert np.allclose(v3 - v, [0.2, -0.1, 0.0])

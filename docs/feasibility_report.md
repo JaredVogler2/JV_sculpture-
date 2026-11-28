@@ -1,6 +1,6 @@
 # Optical feasibility report (Gates A, B, C)
 
-Regenerate: `python -m umbra.cli solve --stage all` (about 4 min) and
+Regenerate: `python -m umbra.cli solve --stage all` (about 5 min) and
 `python -m umbra.cli validate`. Raw data: `outputs/validation/feasibility_*.json`,
 `outputs/validation/validation.json`. All results are simulations of real
 geometry (exact BREP / exported STL), none are physical measurements.
@@ -168,10 +168,73 @@ geometry in the scene, 3.0 mm emitter, L2 = 250 mm):
 | O3 QR decode, yaw 45 | exact URL with OpenCV ArUco, zxing-cpp, ZBar (scan attempt); legacy OpenCV detector fails |
 | O4 modules | 0 errors of 625; worst bright 0.934, worst dark 0.000 |
 | O5 quiet zone | 4.1 modules; mean 0.961; 1.3 % below 50 % (the eight ties); 12 % below 90 % (tie + frame penumbra) |
-| O6 one-factor stress (39) | ArUco 97.4 %, zxing 100 %, ZBar 100 %; all three 97.4 % (fails: emitter 4.2 mm); any 100 % |
-| O7 combined stress (40) | all three 100 % (native scale only: 87.5 / 100 / 92.5 %); legacy OpenCV 45 % |
+| O6 one-factor stress (47) | ArUco 95.7 %, zxing 100 %, ZBar 100 %; all three 95.7 % (misses: emitter 4.2 mm, exposure 1.5x); any 100 % |
+| O7 combined stress (40) | all three 100 % (native scale only: 95 / 100 / 100 %); legacy OpenCV 50 % |
 | O8 words over the envelope | registered IoU >= 0.88 (JARED) / 0.87 (VOGLER); unregistered at +/-1 deg yaw 0.879 / 0.888 |
 | O9 stationary parts | 0 shadowed pixels in the word band and in the QR window |
+| O10 words as printed | IoU 0.976 / 0.974 with features < 0.4 mm removed, 0.977 / 0.973 with < 0.6 mm removed |
+| O11 assembly play, shrinkage, exposure | lattice shifted 0.25 mm, lifted 0.25 mm, turned / tilted 0.36 deg; 0.3 and 0.6 % shrinkage: all decoders; exposure 0.5x all, 1.5x zxing + ZBar |
+
+### 6.1 Manufacturing realism (added after the first release)
+
+* **Part play.** The lattice can move inside its grooves by the 0.25 mm
+  clearance (sideways, upwards) and turn or tilt by 2 x 0.25 / 79 mm = 0.36 deg;
+  the cap can shift 0.2 mm / turn 0.15 deg within the lid-screw clearance. All
+  were rendered on the exported meshes: the QR decodes in every case; word IoU
+  drops by at most 0.03 (a pure picture shift; registered IoU >= 0.96).
+* **Print shrinkage** (uniform, about the platter centre). 0.3 %: QR decodes;
+  words 0.936 / 0.933 with the LED set to the printed baseline (the
+  calibration procedure does this), 0.916 / 0.911 if it is not reset. 0.6 %:
+  QR decodes; words 0.896 / 0.886 with the LED reset. The residual is the words
+  printing smaller (1 mm over 191 mm), not distortion. Recommendation: measure a
+  coupon; above 0.3 % scale the three sculpture parts in the slicer.
+* **As printed.** The cap was re-sliced into 0.2 mm layers (mid-layer
+  sections, as PrusaSlicer does), each section opened with a 0.4 mm (and a
+  pessimistic 0.6 mm) disc and closed by 0.2 mm, then re-extruded and
+  re-rendered. 99.98 % / 99.94 % of the cross-section survives, i.e. the cells
+  contain no thin slivers that carry the letters. IoU rises slightly (0.976 vs
+  0.970) because a stack of vertical-walled layers casts a slightly larger shadow
+  than the sloped cell walls it approximates (+1.2 % dark area with a point
+  source), which offsets the thinning caused by the soft 3 mm emitter.
+* **Camera exposure.** 0.5x: all three decoders. 1.5x (bright areas clip):
+  zxing-cpp and ZBar decode, OpenCV does not.
+
+## 6b. Design trade-off (Pareto) - `outputs/validation/feasibility_tradeoff.json`
+
+![trade-off](../outputs/renders/tradeoff.png)
+
+Module size (lattice and plinth rebuilt for each value; the text width did not
+have to grow: the plate fits the same block from 1.8 to 2.6 mm, so the
+sculpture's 79.5 mm sweep radius is unchanged; only its height changes):
+
+| module | sculpture height | QR on screen | inside the brief's 80-140 mm | 16 cases in the envelope | 24 deliberately harsh cases | yaw window (all decoders) |
+|---|---|---|---|---|---|---|
+| 1.8 mm | 101 mm | 75 mm | no | 16/16 | 20/24 | 6 deg |
+| 2.0 mm | 108 mm | 84 mm | yes | 16/16 | 22/24 | 7 deg |
+| **2.2 mm** | **115 mm** | **94 mm** | yes | 16/16 | **24/24** | **>= 8 deg** |
+| 2.4 mm | 121 mm | 104 mm | yes | 16/16 | 23/24 | >= 8 deg |
+| 2.6 mm | 128 mm | 114 mm | yes | 16/16 | 23/24 | >= 8 deg |
+
+The harsh set (yaw +/-1.5 deg, LED up to 15 mm off, emitter 2.2-3.8 mm, screen
+200-400 mm, lattice +/-0.1 mm, blur to 2 px, 4.5 px per module, exposure
+0.6-1.4x, part play, shrinkage) is wider than the declared envelope on purpose:
+inside the envelope every module passes. 2.2 mm is the smallest module in the
+robust group; one miss in 24 does not separate 2.4 / 2.6 from it.
+
+Emitter size (exported geometry, design module):
+
+| emitter | penumbra on the letters | JARED IoU | VOGLER IoU | QR, 16 envelope cases |
+|---|---|---|---|---|
+| 1.0 mm | 0.8 mm | 0.974 | 0.973 | 6/16 |
+| 1.6 mm | 1.3 mm | 0.974 | 0.972 | 9/16 |
+| 2.3 mm | 1.9 mm | 0.972 | 0.970 | 16/16 |
+| **3.0 mm** | **2.5 mm** | **0.969** | **0.966** | **16/16** |
+| 3.4 mm | 2.8 mm | 0.968 | 0.964 | 16/16 |
+| 4.0 mm | 3.3 mm | 0.963 | 0.958 | 16/16 |
+
+The letters lose less than 1 % IoU between the sharpest source and the chosen
+one, while the QR goes from failing most cases to passing all of them: the
+emitter size is set by the QR, and 3.0 mm is the middle of the plateau.
 
 ## 7. Conclusions
 
@@ -179,6 +242,7 @@ geometry in the scene, 3.0 mm emitter, L2 = 250 mm):
   literal "one voxel body, three yaw views" reading is infeasible (documented);
   a zoned rigid body passes all three projections and the stress suites.
 * Frozen optical values: yaw 0 / 90 / 45 deg, L1 300 mm, emitter height 92.04
-  mm, emitter 3.0 mm, module 2.2 mm, quiet zone 4.1 modules.
+  mm, emitter 3.0 mm, module 2.2 mm, quiet zone 4.1 modules - each justified by
+  a sweep (yaw: section 5; module and emitter: section 6b).
 * Not established by any of this: behaviour of a real print, a real LED and a
   real phone. See `test_plan.md`.

@@ -26,8 +26,8 @@ def lattice_variants(cfg: Cfg, built: dict, exported_mesh, offsets=(-0.10, -0.05
     return out
 
 
-def manifest_parts(out_root: Path) -> list[dict]:
-    """Normalised part records from the sculpture and mechanism manifests."""
+def manifest_parts(out_root: Path, include_prototypes: bool = False) -> list[dict]:
+    """Normalised part records from the sculpture, mechanism (and prototype) manifests."""
     from .config import REPO_ROOT
 
     out_root = Path(out_root)
@@ -54,7 +54,30 @@ def manifest_parts(out_root: Path) -> list[dict]:
                          "quantity": int(r.get("quantity", 1)), "group": "mechanism",
                          "print": {"orientation": r.get("print_orientation"), "supports": r.get("supports"),
                                    "notes": r.get("notes")}, "bbox_print_mm": r.get("bbox_print_mm")})
+    pp = out_root / "prototypes" / "prototypes_manifest.json"
+    if include_prototypes and pp.exists():
+        for name, r in json.loads(pp.read_text()).get("parts", {}).items():
+            recs.append({"name": name, "stl": out_root / "prototypes" / f"{name}.stl",
+                         "step": out_root / "prototypes" / f"{name}.step", "volume_mm3": r.get("volume_mm3"),
+                         "valid_brep": r.get("valid"), "fits_bed": True, "quantity": 1, "group": "prototype",
+                         "print": {}, "bbox_print_mm": r.get("bbox_mm")})
     return recs
+
+
+def self_intersections(stl_path: Path) -> int | None:
+    """Number of self-intersecting faces (MeshLab), or None if pymeshlab is unavailable.
+
+    A mesh can be watertight and consistently wound and still self-intersect (two
+    interpenetrating shells); the unit tests include that positive control.
+    """
+    try:
+        import pymeshlab
+    except Exception:
+        return None
+    ms = pymeshlab.MeshSet()
+    ms.load_new_mesh(str(stl_path))
+    ms.compute_selection_by_self_intersections_per_face()
+    return int(ms.current_mesh().selected_face_number())
 
 
 def mesh_checks(out_root: Path) -> dict:
@@ -62,7 +85,7 @@ def mesh_checks(out_root: Path) -> dict:
     import trimesh
 
     res = {}
-    for rec in manifest_parts(out_root):
+    for rec in manifest_parts(out_root, include_prototypes=True):
         if not rec["stl"].exists():
             res[rec["name"]] = {"file": str(rec["stl"]), "missing": True, "watertight": False,
                                 "winding_consistent": False, "bodies": 0, "degenerate_faces": 0}
@@ -74,23 +97,30 @@ def mesh_checks(out_root: Path) -> dict:
             "watertight": bool(m.is_watertight), "winding_consistent": bool(m.is_winding_consistent),
             "bodies": int(m.body_count), "volume_mm3": round(float(m.volume), 1),
             "volume_vs_brep_rel_err": (abs(float(m.volume) - vol_ref) / vol_ref) if vol_ref else None,
+            # tessellation accuracy: mean normal distance of the facets from the exact surface
+            "mean_surface_deviation_um": (1000.0 * abs(float(m.volume) - vol_ref) / float(m.area)) if vol_ref else None,
             "bbox_mm": [round(float(x), 2) for x in m.extents],
             "degenerate_faces": int((m.area_faces < 1e-10).sum()),
+            "self_intersecting_faces": self_intersections(rec["stl"]),
             "valid_brep": rec["valid_brep"], "fits_bed": rec["fits_bed"],
         }
     return res
 
 
-def step_roundtrip(out_root: Path, names=("sculpture_plinth", "sculpture_lattice", "sculpture_cap")) -> dict:
+def step_roundtrip(out_root: Path) -> dict:
+    """Re-import every exported STEP file: valid solid(s), volume equal to the manifest value."""
     import cadquery as cq
 
-    man = json.loads((out_root / "production" / "sculpture_manifest.json").read_text())
     res = {}
-    for name in names:
-        rec = man["parts"][name]
-        shp = cq.importers.importStep(str(out_root / rec["step"])).val()
-        res[name] = {"volume_rel_err": abs(shp.Volume() - rec["volume_mm3"]) / rec["volume_mm3"],
-                     "valid": bool(shp.isValid()), "solids": len(shp.Solids())}
+    for rec in manifest_parts(out_root, include_prototypes=True):
+        if not rec["step"].exists() or not rec["volume_mm3"]:
+            continue
+        shp = cq.importers.importStep(str(rec["step"])).val()
+        err = abs(shp.Volume() - rec["volume_mm3"])
+        # manifests store volumes rounded to 0.1 mm^3: allow that quantisation on tiny parts
+        res[rec["name"]] = {"volume_rel_err": err / rec["volume_mm3"], "volume_abs_err_mm3": round(err, 4),
+                            "within_tolerance": bool(err <= max(1e-4 * rec["volume_mm3"], 0.06)),
+                            "valid": bool(shp.isValid()), "solids": len(shp.Solids())}
     return res
 
 

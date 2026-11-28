@@ -176,3 +176,48 @@ Requirement O9 now checks that no stationary part shadows the active image.
 | 0.5 mm x 62 mm lintel over the entrance aperture ("collapsing overhang" from the slicer) | aperture opened to the top; the lid closes it |
 | Off-screen voxels were treated as don't-care in the hull solver and inflated the bounds | off-screen = bright for the name views; the yaw sweep became sharper (only 45 / 135 deg clean) |
 | Text IoU dropped to 0.66 for a 3 mm LED offset | it is a pure image shift: sensitivity now reports translation-registered IoU |
+
+## D15. Module 2.2 mm and emitter 3.0 mm confirmed by a trade-off sweep
+
+Hypothesis: the module and the emitter size were chosen from single-point
+checks; a sweep could show a better point. Measured
+(`feasibility_tradeoff.json`, `renders/tradeoff.png`): inside the declared
+envelope every module from 1.8 to 2.6 mm passes, so a deliberately harsh stress
+set was added to rank them. 1.8 mm passes 20/24 and puts the QR below the brief's
+80 mm; 2.0 mm 22/24; 2.2 mm 24/24 with a >= 8 deg yaw window; 2.4 / 2.6 mm 23/24
+while adding 6 / 13 mm of height. The block footprint does not change with the
+module (the text width sets it). Emitter: the QR passes 6/16 at 1.0 mm, 9/16 at
+1.6 mm and 16/16 from 2.3 mm, while word IoU only falls from 0.974 to 0.969 at
+3.0 mm. Decision: keep 2.2 mm and 3.0 mm.
+
+## D16. Manufacturing realism added to the validation
+
+The first release perturbed pose, source, camera and the lattice outline. Added:
+rigid play of the lattice in its grooves (0.25 mm, 0.36 deg) and of the cap on
+its screws (0.2 mm, 0.15 deg); uniform print shrinkage 0.3 / 0.6 %; camera
+exposure 0.5x / 1.5x; and an "as printed" cap (0.2 mm layers, features below
+0.4 / 0.6 mm removed). Results in `feasibility_report.md` section 6.1. Two
+findings changed the documentation: shrinkage above 0.3 % costs letter fidelity
+unless the parts are scaled in the slicer, and a 1.5x over-exposed photo can
+defeat OpenCV (not zxing-cpp / ZBar).
+
+## D17. Printability fixes from the slicer report
+
+* `rail_a` finger guards were flat 4 mm bars bridging the 34 mm channel; the
+  slicer flagged "collapsing overhang". They are now 45 deg gables (no bridge, no
+  support); O9 confirms they stay out of the light.
+* Brims for the parts flagged "low bed adhesion" (`deck`, `led_head`,
+  `rod_trunnion`, `vane_shaft`).
+* The remaining hints concern deliberate 22-26 mm bridges (bearing pockets,
+  snoot field stop, sled pocket, rail clamp slot); they are listed in the
+  validation report and in `limitations.md` and need the physical print test.
+
+## D18. Mesh checks measure what matters
+
+"Watertight" does not exclude interpenetrating shells, so every STL now also
+goes through MeshLab's per-face self-intersection test (0 faces in 42 files; a
+positive control in the unit tests proves the test can fail). Volume agreement
+with the exact BREP is judged as a mean surface deviation (volume difference /
+area, <= 3.2 um) plus a 1 % scale check, because a relative-volume threshold
+wrongly penalised small curved gears (0.2 % from chord sag). All 42 STEP files
+are re-imported and compared with the manifest volumes.

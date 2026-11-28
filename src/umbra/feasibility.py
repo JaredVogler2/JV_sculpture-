@@ -270,6 +270,10 @@ def run_stage(cfg: Cfg, stage: str, out_root="outputs", quick: bool = False) -> 
                                    for y in ys]
         out["zoned_selected"] = zoned_candidate(cfg, words, plan.matrix, None, pitch_vox=1.0 if quick else 0.8,
                                                 pitch_fine=0.4 if quick else 0.25)
+    elif stage == "tradeoff":
+        out["gate"] = "C (Pareto)"
+        out["sweep"] = tradeoff_sweep(cfg, n_cases=8 if quick else 16)
+        tradeoff_figure(out["sweep"], Path(out_root) / "renders" / "tradeoff.png")
     else:
         raise ValueError(f"unknown stage {stage!r}")
     out["runtime_s"] = round(time.time() - t0, 1)
@@ -277,3 +281,182 @@ def run_stage(cfg: Cfg, stage: str, out_root="outputs", quick: bool = False) -> 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1, default=lambda x: float(x)))
     return out
+
+
+# ------------------------------------------------------------ trade-offs ---
+def _yaw_window(cfg: Cfg, scene, variants: dict, steps=(0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0)) -> float:
+    """Largest |yaw error| (deg) at which all primary decoders still decode at +/- that error."""
+    from . import validate_optics as VO
+    from .decode import PRIMARY
+
+    ok = 0.0
+    for d in steps:
+        good = True
+        for sgn in (-1.0, 1.0):
+            res, _ = VO.run_case(cfg, scene, variants, {"yaw": sgn * d}, 0.25, seed=7)
+            good &= all(res["pyramid"][k] for k in PRIMARY)
+        if not good:
+            break
+        ok = d
+    return ok
+
+
+def _qr_rate(cfg: Cfg, scene, variants: dict, n: int = 16, emitter: float | None = None) -> float:
+    from . import validate_optics as VO
+    from .decode import PRIMARY
+
+    hits = 0
+    for k, (_, case) in enumerate(VO.random_cases(n, int(cfg.project.seed) + 101)):
+        case = dict(case, feature=0.0)
+        if emitter is not None:
+            case["emitter"] = float(emitter)
+        res, _ = VO.run_case(cfg, scene, variants, case, 0.25, seed=k)
+        hits += all(res["pyramid"][d] for d in PRIMARY)
+    return hits / n
+
+
+def _hard_cases(n: int, seed: int) -> list[dict]:
+    """Deliberately harsher than the declared envelope: used only to rank design variants."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(n):
+        out.append({"yaw": float(rng.uniform(-1.5, 1.5)), "tilt": tuple(float(x) for x in rng.uniform(-0.6, 0.6, 2)),
+                    "src": (float(rng.uniform(-15, 15)), float(rng.uniform(-4, 4)), float(rng.uniform(-4, 4))),
+                    "emitter": float(rng.uniform(2.2, 3.8)), "L2": float(rng.uniform(200, 400)),
+                    "feature": float(rng.choice([-0.10, 0.0, 0.10])), "ambient": float(rng.uniform(0.02, 0.35)),
+                    "blur": float(rng.uniform(0.3, 2.0)), "noise": float(rng.uniform(0.002, 0.02)),
+                    "cam": tuple(float(x) for x in rng.uniform(-15, 15, 3)), "module_px": float(rng.uniform(4.5, 14.0)),
+                    "lattice_play": (float(rng.uniform(-0.25, 0.25)), float(rng.uniform(0.0, 0.25)),
+                                     float(rng.uniform(-0.36, 0.36)), float(rng.uniform(-0.36, 0.36))),
+                    "shrink": float(rng.uniform(0.993, 1.0)), "exposure": float(rng.uniform(0.6, 1.4))})
+    return out
+
+
+def _qr_rate_hard(cfg: Cfg, scene, variants: dict, n: int) -> float:
+    from . import validate_optics as VO
+    from .decode import PRIMARY
+
+    hits = 0
+    for k, case in enumerate(_hard_cases(n, int(cfg.project.seed) + 202)):
+        res, _ = VO.run_case(cfg, scene, variants, case, 0.25, seed=k)
+        hits += all(res["pyramid"][d] for d in PRIMARY)
+    return hits / n
+
+
+def tradeoff_sweep(cfg: Cfg, modules=(1.8, 2.0, 2.2, 2.4, 2.6), emitters=(1.0, 1.6, 2.3, 3.0, 3.4, 4.0),
+                   n_cases: int = 16, n_hard: int = 24) -> dict:
+    """Pareto evidence for the frozen design point (module 2.2 mm, emitter 3.0 mm).
+
+    Module sweep: for each module the text width is grown (2 mm steps) until the
+    lattice plate fits the block; the QR is rendered from exact lattice + plinth
+    geometry and stressed.  Emitter sweep (design module): word IoU of the exported
+    cap versus QR robustness.
+    """
+    import copy
+
+    from . import metrics as M
+    from . import validate_optics as VO
+    from .build import load_exported_meshes
+    from .cad import sculpture as sc
+    from .optics import default_grid
+    from .scene import Scene, standin_fixed
+
+    out: dict = {"modules": [], "emitters": [], "n_cases": n_cases}
+    fixed = standin_fixed()
+    exported = load_exported_meshes("outputs")
+    letter_rise = float(exported["sculpture_cap"][0][:, 2].max()) - compute_layout(cfg).h_s   # same text in all variants
+    for m in modules:
+        c2 = copy.deepcopy(cfg)
+        c2.qr.module = float(m)
+        lay = compute_layout(c2, strict=False)
+        while not lay.notes.get("fits") and c2.text.width < 160:
+            c2.text.width = float(c2.text.width) + 2.0
+            lay = compute_layout(c2, strict=False)
+        row = {"module_mm": m, "text_width_axis_mm": float(c2.text.width), "fits": bool(lay.notes.get("fits"))}
+        if not row["fits"]:
+            out["modules"].append(row)
+            continue
+        plan, _ = sc.qr_plan(c2, lay)
+        body = {"sculpture_plinth": sc.tessellate(sc.build_plinth(c2, lay).val()),
+                "sculpture_lattice": sc.tessellate(sc.build_lattice(c2, lay, plan))}
+        scene = Scene(lay, body, fixed, "stand-in")
+        variants = {0.0: body["sculpture_lattice"]}
+        for off in (-0.10, 0.10):                      # print feature offset variants
+            c3 = copy.deepcopy(c2)
+            c3.qr.hole_comp = float(c2.qr.hole_comp) - off
+            variants[off] = sc.tessellate(sc.build_lattice(c3, lay, plan))
+        top = lay.h_s + letter_rise
+        row.update({
+            "baseline_height_mm": lay.h_s, "sculpture_height_mm": top,
+            "plinth_sweep_radius_mm": lay.notes["plinth_sweep_radius"],
+            "fits_mechanism_keepout": bool(lay.notes["plinth_sweep_radius"] <= 80.0),
+            "qr_on_screen_mm": lay.notes["qr_screen_size"], "word_width_on_screen_mm": lay.notes["text_width_on_screen"],
+            "module_on_screen_mm": lay.notes["qr_module_on_screen"],
+            "penumbra_over_module": float(c2.optics.emitter.size) * (lay.L2 - lay.e_L) / (lay.L1 + lay.L2) / m,
+            "qr_rate_combined": _qr_rate(c2, scene, variants, n_cases),
+            "qr_rate_hard": _qr_rate_hard(c2, scene, variants, n_hard),
+            "yaw_window_deg": _yaw_window(c2, scene, variants),
+            "meets_brief_qr_size_80_140": bool(80.0 <= lay.notes["qr_screen_size"] <= 140.0),
+        })
+        out["modules"].append(row)
+    lay = compute_layout(cfg)
+    words = sc.word_layouts(cfg, lay)
+    body = {k: (v[0], v[1]) for k, v in exported.items()}
+    scene = Scene(lay, body, fixed, "stand-in")
+    variants = {0.0: body["sculpture_lattice"]}
+    grid = default_grid(lay, 0.25)
+    for s in emitters:
+        em = dict(cfg.optics.emitter, size=float(s))
+        row = {"emitter_mm": s, "penumbra_at_letters_on_screen_mm": s * lay.L2 / lay.L1,
+               "fine_tie_contrast": min(1.0, float(cfg.qr.tie_width_fine) / (s * (lay.L2 - lay.e_L) / (lay.L1 + lay.L2)))}
+        for state in ("jared", "vogler"):
+            ill = VO.render_state(scene, state, grid, em)
+            row[f"iou_{state}"] = M.text_metrics(ill, M.word_target(words[state], lay, grid), lay, grid)["iou"]
+        row["qr_rate_combined"] = _qr_rate(cfg, scene, variants, n_cases, emitter=s)
+        out["emitters"].append(row)
+    out["notes"] = {"qr_rate_combined": f"{n_cases} seeded cases inside the declared envelope",
+                    "qr_rate_hard": f"{n_hard} seeded cases deliberately harsher than the envelope (ranking only)",
+                    "yaw_window_deg": "largest tested |yaw error| decoded by all three primary decoders (max 8)"}
+    return out
+
+
+def tradeoff_figure(res: dict, path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(1, 2, figsize=(13, 4.6))
+    mods = [r for r in res["modules"] if r.get("fits")]
+    x = [r["module_mm"] for r in mods]
+    a = ax[0]
+    a.plot(x, [r["yaw_window_deg"] for r in mods], "o-", color="0.1", label="QR yaw window (deg, all decoders)")
+    a.plot(x, [8 * r["qr_rate_combined"] for r in mods], "s--", color="0.45", label="QR pass rate, envelope (x8)")
+    a.plot(x, [8 * r["qr_rate_hard"] for r in mods], "d-", color="tab:blue", label="QR pass rate, harsh set (x8)")
+    a.set_xlabel("QR module at the lattice (mm)")
+    a.set_ylabel("deg  /  rate x 8")
+    a.set_ylim(0, 8.8)
+    b = a.twinx()
+    b.plot(x, [r["sculpture_height_mm"] for r in mods], "^:", color="tab:red", label="sculpture height (mm)")
+    b.plot(x, [r["qr_on_screen_mm"] for r in mods], "v:", color="tab:green", label="QR size on screen (mm)")
+    b.axhspan(80.0, 140.0, color="tab:green", alpha=0.08)
+    b.set_ylabel("mm", color="tab:red")
+    a.axvline(2.2, color="0.6", lw=6, alpha=0.25)
+    h1, l1 = a.get_legend_handles_labels()
+    h2, l2 = b.get_legend_handles_labels()
+    a.legend(h1 + h2, l1 + l2, fontsize=8, loc="lower right")
+    a.set_title("Module size: robustness vs sculpture height (sweep radius is 79.5 mm for all)")
+    e = res["emitters"]
+    x = [r["emitter_mm"] for r in e]
+    c = ax[1]
+    c.plot(x, [r["iou_jared"] for r in e], "o-", color="0.1", label="JARED IoU")
+    c.plot(x, [r["iou_vogler"] for r in e], "o--", color="0.4", label="VOGLER IoU")
+    c.plot(x, [r["qr_rate_combined"] for r in e], "s-", color="tab:blue", label="QR combined stress pass rate")
+    c.axvspan(2.3, 3.4, color="0.6", alpha=0.25, label="decode window (Gate B)")
+    c.axvline(3.0, color="tab:blue", lw=0.8)
+    c.set_xlabel("effective emitter size (mm)")
+    c.set_ylim(0.0, 1.05)
+    c.legend(fontsize=8, loc="lower left")
+    c.set_title("Emitter size: letter sharpness vs QR robustness")
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)

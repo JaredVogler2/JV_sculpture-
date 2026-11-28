@@ -37,7 +37,7 @@ def cmd_targets(cfg, args) -> int:
 def cmd_solve(cfg, args) -> int:
     from .feasibility import run_stage
 
-    stages = ["name-only", "qr-only", "integrated"] if args.stage == "all" else [args.stage]
+    stages = ["name-only", "qr-only", "integrated", "tradeoff"] if args.stage == "all" else [args.stage]
     for st in stages:
         res = run_stage(cfg, st, args.out, quick=args.quick)
         _p(f"stage {st} (gate {res['gate']}) done in {res['runtime_s']} s -> "
@@ -140,7 +140,7 @@ def main(argv=None) -> int:
         sp.add_argument("--config", default="configs/default.yaml")
         sp.add_argument("--out", default="outputs")
         sp.add_argument("--quick", action="store_true", help="reduced sampling (smoke test)")
-        sp.add_argument("--stage", default="all", choices=["name-only", "qr-only", "integrated", "all"])
+        sp.add_argument("--stage", default="all", choices=["name-only", "qr-only", "integrated", "tradeoff", "all"])
         sp.add_argument("--random", type=int, default=40, help="random combined QR stress cases")
         sp.add_argument("--sculpture-only", action="store_true")
     args = ap.parse_args(argv)
