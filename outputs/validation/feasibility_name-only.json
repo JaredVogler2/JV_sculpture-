@@ -1,0 +1,84 @@
+{
+ "stage": "name-only",
+ "config_hash": "06c648105a7d4994",
+ "seed": 20261127,
+ "gate": "A",
+ "hull_analysis": {
+  "screen_px_mm": 0.25,
+  "levels": [
+   {
+    "voxel_pitch_mm": 1.2,
+    "voxels": 699296,
+    "upper": {
+     "jared_uncovered": 0.0,
+     "vogler_uncovered": 0.0,
+     "jared_iou": 0.6953633772904093,
+     "vogler_iou": 0.673379377452484,
+     "bright_hit_px": 58995,
+     "components": 32,
+     "floating_volume_fraction": 5.820552370416898e-05,
+     "hull_volume_cm3": 59.37580799999999
+    },
+    "lower": {
+     "jared_uncovered": 0.2637402022657504,
+     "vogler_uncovered": 0.3196368548361763,
+     "jared_iou": 0.7362597977342497,
+     "vogler_iou": 0.6803631451638237,
+     "bright_hit_px": 0,
+     "components": 43,
+     "floating_volume_fraction": 0.02078390433709787,
+     "hull_volume_cm3": 18.207935999999997
+    }
+   },
+   {
+    "voxel_pitch_mm": 0.8,
+    "voxels": 2340975,
+    "upper": {
+     "jared_uncovered": 0.0,
+     "vogler_uncovered": 0.0007696415669274024,
+     "jared_iou": 0.759470750440844,
+     "vogler_iou": 0.7360608129215889,
+     "bright_hit_px": 43087,
+     "components": 33,
+     "floating_volume_fraction": 2.5989777354240573e-05,
+     "hull_volume_cm3": 59.10016000000001
+    },
+    "lower": {
+     "jared_uncovered": 0.1798731553768719,
+     "vogler_uncovered": 0.210850375396601,
+     "jared_iou": 0.8201268446231281,
+     "vogler_iou": 0.789149624603399,
+     "bright_hit_px": 0,
+     "components": 32,
+     "floating_volume_fraction": 3.610760064998164e-05,
+     "hull_volume_cm3": 28.359680000000008
+    }
+   },
+   {
+    "voxel_pitch_mm": 0.5,
+    "voxels": 9373504,
+    "upper": {
+     "jared_uncovered": 0.0,
+     "vogler_uncovered": 4.712091226086137e-05,
+     "jared_iou": 0.8286374670729818,
+     "vogler_iou": 0.8091691345628329,
+     "bright_hit_px": 28282,
+     "components": 35,
+     "floating_volume_fraction": 8.456427201819494e-06,
+     "hull_volume_cm3": 59.126625
+    },
+    "lower": {
+     "jared_uncovered": 0.11294469636763124,
+     "vogler_uncovered": 0.13442025570948388,
+     "jared_iou": 0.8870553036323687,
+     "vogler_iou": 0.8655797442905161,
+     "bright_hit_px": 0,
+     "components": 36,
+     "floating_volume_fraction": 1.9964596116195388e-05,
+     "hull_volume_cm3": 37.5665
+    }
+   }
+  ]
+ },
+ "runtime_s": 7.5
+}

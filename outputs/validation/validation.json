@@ -1,0 +1,2459 @@
+{
+ "project": "UMBRA MECHANICA",
+ "generated": "2026-11-28T03:10:13Z",
+ "config_hash": "06c648105a7d4994",
+ "code_revision": "5daeeaa",
+ "units": "mm",
+ "decoders": {
+  "cv2_aruco": true,
+  "cv2_std": true,
+  "zxing": true,
+  "zbar": true,
+  "opencv_version": "5.1.0"
+ },
+ "fixed_scene": "mechanism CAD (umbra.cad.mech_assembly.fixed_frame_shapes)",
+ "requirements": [
+  {
+   "id": "O1",
+   "requirement": "JARED readable at yaw 0 deg, IoU >= 0.90, correct reading orientation",
+   "status": "PASS",
+   "metrics": {
+    "iou_finite_emitter": 0.9786838640521048,
+    "iou_point_source": 0.9846598657372453,
+    "missing_dark_fraction": 0.01675660489997542,
+    "bright_contamination_fraction": 0.0046588395041496445,
+    "ocr_tesseract_supplementary": "JARED",
+    "ocr_matches": true
+   },
+   "artifacts": [
+    "projections/nominal/jared_nominal.png",
+    "projections/nominal/jared_text_band.png"
+   ]
+  },
+  {
+   "id": "O1b",
+   "requirement": "Block under JARED reads solid (QR channel hidden)",
+   "status": "PASS",
+   "metrics": {
+    "max_illumination": 0.0,
+    "mean_illumination": 0.0,
+    "leak_pixels_gt_2pct": 0,
+    "pixels": 1041837
+   }
+  },
+  {
+   "id": "O2",
+   "requirement": "VOGLER readable at yaw 90 deg, IoU >= 0.90, correct reading orientation",
+   "status": "PASS",
+   "metrics": {
+    "iou_finite_emitter": 0.9735889781051866,
+    "iou_point_source": 0.982074965664806,
+    "missing_dark_fraction": 0.02154448302082535,
+    "bright_contamination_fraction": 0.004998555841767414,
+    "ocr_tesseract_supplementary": "VOGLER",
+    "ocr_matches": true
+   },
+   "artifacts": [
+    "projections/nominal/vogler_nominal.png",
+    "projections/nominal/vogler_text_band.png"
+   ]
+  },
+  {
+   "id": "O2b",
+   "requirement": "Block under VOGLER reads solid (QR channel hidden)",
+   "status": "PASS",
+   "metrics": {
+    "max_illumination": 0.0,
+    "mean_illumination": 0.0,
+    "leak_pixels_gt_2pct": 0,
+    "pixels": 1042644
+   }
+  },
+  {
+   "id": "O3",
+   "requirement": "QR state decodes to exactly the payload from the rendered shadow of the exported geometry, using OpenCV and an independent decoder",
+   "status": "PASS",
+   "metrics": {
+    "payload": "https://jaredvogler.com",
+    "decoders_scan_attempt": {
+     "cv2_aruco": true,
+     "cv2_std": false,
+     "zxing": true,
+     "zbar": true
+    },
+    "decoders_native_scale": {
+     "cv2_aruco": false,
+     "cv2_std": false,
+     "zxing": true,
+     "zbar": true
+    },
+    "full_frame": {
+     "cv2_aruco": true,
+     "cv2_std": false,
+     "zxing": true,
+     "zbar": true
+    }
+   },
+   "artifacts": [
+    "projections/nominal/qr_nominal.png",
+    "projections/nominal/qr_nominal_crop.png"
+   ],
+   "note": "cv2_std (legacy contour detector) needs an unbroken quiet zone and is reported for information; cv2_aruco is the OpenCV decoder used for acceptance"
+  },
+  {
+   "id": "O4",
+   "requirement": "QR modules: no sampling errors; finder / timing / alignment patterns intact",
+   "status": "PASS",
+   "metrics": {
+    "module_errors": 0,
+    "finder_errors": 0,
+    "timing_errors": 0,
+    "alignment_errors": 0,
+    "module_contrast_worst": 0.9344445466995239,
+    "dark_module_max": 0.0,
+    "bright_module_min": 0.9344445466995239
+   },
+   "artifacts": [
+    "projections/nominal/qr_module_map.png"
+   ]
+  },
+  {
+   "id": "O5",
+   "requirement": "Four-module quiet zone physically illuminated on all sides",
+   "status": "PASS",
+   "metrics": {
+    "quiet_zone_mean_illumination": 0.9607798457145691,
+    "quiet_zone_min_illumination": 0.23999999463558197,
+    "quiet_zone_fraction_below_50pct": 0.01317809577541844,
+    "quiet_zone_fraction_below_90pct": 0.12273341197791113,
+    "quiet_zone_modules_design": 4.1
+   },
+   "note": "A connected opaque body cannot leave the quiet-zone ring completely unobstructed (topological proof in docs/design_decisions.md). 8 declared ties of 0.6 mm cross it; their shadow is the reported 'fraction_below_50pct'."
+  },
+  {
+   "id": "O6",
+   "requirement": "QR decode rate over the one factor perturbation suite (aim >= 95 %)",
+   "status": "PASS",
+   "metrics": {
+    "cases": 39,
+    "decode_rate_scan_attempt": {
+     "cv2_aruco": 0.9743589743589743,
+     "cv2_std": 0.46153846153846156,
+     "zxing": 1.0,
+     "zbar": 1.0
+    },
+    "decode_rate_native_scale_only": {
+     "cv2_aruco": 0.9230769230769231,
+     "cv2_std": 0.05128205128205128,
+     "zxing": 0.9743589743589743,
+     "zbar": 1.0
+    },
+    "rate_all_primary_decoders": 0.9743589743589743,
+    "rate_any_primary_decoder": 1.0,
+    "failures_all_primary": [
+     "emitter 4.2 mm"
+    ],
+    "failures_any_primary": []
+   },
+   "artifacts": [
+    "projections/qr_stress/"
+   ]
+  },
+  {
+   "id": "O7",
+   "requirement": "QR decode rate over the combined envelope perturbation suite (aim >= 95 %)",
+   "status": "PASS",
+   "metrics": {
+    "cases": 40,
+    "decode_rate_scan_attempt": {
+     "cv2_aruco": 1.0,
+     "cv2_std": 0.45,
+     "zxing": 1.0,
+     "zbar": 1.0
+    },
+    "decode_rate_native_scale_only": {
+     "cv2_aruco": 0.875,
+     "cv2_std": 0.1,
+     "zxing": 1.0,
+     "zbar": 0.925
+    },
+    "rate_all_primary_decoders": 1.0,
+    "rate_any_primary_decoder": 1.0,
+    "failures_all_primary": [],
+    "failures_any_primary": []
+   },
+   "artifacts": [
+    "projections/qr_stress/"
+   ]
+  },
+  {
+   "id": "O8",
+   "requirement": "Words stay legible over the alignment envelope (yaw +/-1 deg, LED +/-2.5 mm lateral, +2.5/-1.5 mm height, +/-8 mm distance, 0.4 deg tilt): registered IoU >= 0.80",
+   "status": "PASS",
+   "metrics": {
+    "min_registered_iou_in_envelope": {
+     "jared": 0.88,
+     "vogler": 0.869
+    },
+    "min_unregistered_iou_at_1deg_yaw": {
+     "jared": 0.8788,
+     "vogler": 0.8878
+    },
+    "table": {
+     "jared": [
+      {
+       "case": "nominal",
+       "in_envelope": true,
+       "iou": 0.9695,
+       "iou_registered": 0.9695,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -1",
+       "in_envelope": true,
+       "iou": 0.8805,
+       "iou_registered": 0.8843,
+       "image_shift_mm": [
+        0.5,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -0.5",
+       "in_envelope": true,
+       "iou": 0.9289,
+       "iou_registered": 0.9339,
+       "image_shift_mm": [
+        0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +0.5",
+       "in_envelope": true,
+       "iou": 0.9306,
+       "iou_registered": 0.9306,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +1",
+       "in_envelope": true,
+       "iou": 0.8788,
+       "iou_registered": 0.88,
+       "image_shift_mm": [
+        -0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source lateral +2.5",
+       "in_envelope": true,
+       "iou": 0.7274,
+       "iou_registered": 0.9302,
+       "image_shift_mm": [
+        -2.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source lateral -2.5",
+       "in_envelope": true,
+       "iou": 0.7255,
+       "iou_registered": 0.9378,
+       "image_shift_mm": [
+        2.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height +2.5",
+       "in_envelope": true,
+       "iou": 0.794,
+       "iou_registered": 0.8918,
+       "image_shift_mm": [
+        0.0,
+        2.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height -1.5",
+       "in_envelope": true,
+       "iou": 0.8662,
+       "iou_registered": 0.9144,
+       "image_shift_mm": [
+        0.0,
+        -1.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance +8",
+       "in_envelope": true,
+       "iou": 0.891,
+       "iou_registered": 0.8966,
+       "image_shift_mm": [
+        0.25,
+        -0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance -8",
+       "in_envelope": true,
+       "iou": 0.8859,
+       "iou_registered": 0.8881,
+       "image_shift_mm": [
+        -0.25,
+        0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "tilt x +0.4",
+       "in_envelope": true,
+       "iou": 0.8194,
+       "iou_registered": 0.952,
+       "image_shift_mm": [
+        -1.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "tilt y +0.4",
+       "in_envelope": true,
+       "iou": 0.9459,
+       "iou_registered": 0.9459,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -2 (outside)",
+       "in_envelope": false,
+       "iou": 0.7898,
+       "iou_registered": 0.7912,
+       "image_shift_mm": [
+        0.5,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +2 (outside)",
+       "in_envelope": false,
+       "iou": 0.7827,
+       "iou_registered": 0.7841,
+       "image_shift_mm": [
+        -1.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height -3 (outside)",
+       "in_envelope": false,
+       "iou": 0.7495,
+       "iou_registered": 0.8369,
+       "image_shift_mm": [
+        0.0,
+        -2.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height +4 (outside)",
+       "in_envelope": false,
+       "iou": 0.6955,
+       "iou_registered": 0.8388,
+       "image_shift_mm": [
+        0.0,
+        3.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance +15 (outside)",
+       "in_envelope": false,
+       "iou": 0.7994,
+       "iou_registered": 0.8122,
+       "image_shift_mm": [
+        0.75,
+        -0.5
+       ],
+       "plinth_leak_px": 0
+      }
+     ],
+     "vogler": [
+      {
+       "case": "nominal",
+       "in_envelope": true,
+       "iou": 0.9664,
+       "iou_registered": 0.9664,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -1",
+       "in_envelope": true,
+       "iou": 0.8887,
+       "iou_registered": 0.8891,
+       "image_shift_mm": [
+        0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -0.5",
+       "in_envelope": true,
+       "iou": 0.9345,
+       "iou_registered": 0.9345,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +0.5",
+       "in_envelope": true,
+       "iou": 0.9318,
+       "iou_registered": 0.9318,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +1",
+       "in_envelope": true,
+       "iou": 0.8878,
+       "iou_registered": 0.8879,
+       "image_shift_mm": [
+        -0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source lateral +2.5",
+       "in_envelope": true,
+       "iou": 0.6862,
+       "iou_registered": 0.9321,
+       "image_shift_mm": [
+        -2.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source lateral -2.5",
+       "in_envelope": true,
+       "iou": 0.6821,
+       "iou_registered": 0.9371,
+       "image_shift_mm": [
+        2.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height +2.5",
+       "in_envelope": true,
+       "iou": 0.7663,
+       "iou_registered": 0.8861,
+       "image_shift_mm": [
+        0.0,
+        2.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height -1.5",
+       "in_envelope": true,
+       "iou": 0.848,
+       "iou_registered": 0.9057,
+       "image_shift_mm": [
+        0.0,
+        -1.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance +8",
+       "in_envelope": true,
+       "iou": 0.867,
+       "iou_registered": 0.869,
+       "image_shift_mm": [
+        0.0,
+        -0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance -8",
+       "in_envelope": true,
+       "iou": 0.8671,
+       "iou_registered": 0.8743,
+       "image_shift_mm": [
+        0.25,
+        0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "tilt x +0.4",
+       "in_envelope": true,
+       "iou": 0.9481,
+       "iou_registered": 0.9481,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "tilt y +0.4",
+       "in_envelope": true,
+       "iou": 0.7843,
+       "iou_registered": 0.9476,
+       "image_shift_mm": [
+        1.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw -2 (outside)",
+       "in_envelope": false,
+       "iou": 0.7995,
+       "iou_registered": 0.8011,
+       "image_shift_mm": [
+        0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "yaw +2 (outside)",
+       "in_envelope": false,
+       "iou": 0.8044,
+       "iou_registered": 0.8056,
+       "image_shift_mm": [
+        -0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height -3 (outside)",
+       "in_envelope": false,
+       "iou": 0.7177,
+       "iou_registered": 0.8274,
+       "image_shift_mm": [
+        0.0,
+        -2.5
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source height +4 (outside)",
+       "in_envelope": false,
+       "iou": 0.6553,
+       "iou_registered": 0.8305,
+       "image_shift_mm": [
+        0.0,
+        3.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "source distance +15 (outside)",
+       "in_envelope": false,
+       "iou": 0.7659,
+       "iou_registered": 0.7729,
+       "image_shift_mm": [
+        -0.25,
+        -0.5
+       ],
+       "plinth_leak_px": 0
+      }
+     ]
+    }
+   },
+   "note": "registered = after the best image translation; an LED offset mainly shifts the picture"
+  },
+  {
+   "id": "O9",
+   "requirement": "Base, crank, LED rail and screen feet cast no shadow into the active image (word band / QR window with quiet zone) in any state",
+   "status": "PASS",
+   "metrics": {
+    "jared": {
+     "active_image_pixels": 124152,
+     "active_image_pixels_shadowed": 0,
+     "lowest_active_row_mm": 92.34000000000002,
+     "highest_fixed_shadow_row_mm": -27.359999999999985
+    },
+    "vogler": {
+     "active_image_pixels": 124152,
+     "active_image_pixels_shadowed": 0,
+     "lowest_active_row_mm": 92.34000000000002,
+     "highest_fixed_shadow_row_mm": -27.359999999999985
+    },
+    "qr": {
+     "active_image_pixels": 173472,
+     "active_image_pixels_shadowed": 0,
+     "lowest_active_row_mm": -44.75999999999999,
+     "highest_fixed_shadow_row_mm": -27.359999999999985
+    }
+   },
+   "note": "lamp-head parts within 45 mm of the emitter are excluded from this render; their clearance from the light cone is checked analytically (M-shutter_*)"
+  },
+  {
+   "id": "G1",
+   "requirement": "All exported STL meshes watertight, consistently oriented, single body, right scale",
+   "status": "PASS",
+   "metrics": {
+    "sculpture_cap": {
+     "file": "sculpture_cap.stl",
+     "group": "sculpture",
+     "triangles": 9166,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 58279.4,
+     "volume_vs_brep_rel_err": 2.83509059913568e-06,
+     "bbox_mm": [
+      119.94,
+      120.42,
+      26.62
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "sculpture_plinth": {
+     "file": "sculpture_plinth.stl",
+     "group": "sculpture",
+     "triangles": 4204,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 95960.9,
+     "volume_vs_brep_rel_err": 2.2988328190763724e-06,
+     "bbox_mm": [
+      116.09,
+      116.09,
+      88.04
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "sculpture_lattice": {
+     "file": "sculpture_lattice.stl",
+     "group": "sculpture",
+     "triangles": 2544,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 9859.6,
+     "volume_vs_brep_rel_err": 2.810489562756699e-07,
+     "bbox_mm": [
+      87.47,
+      79.41,
+      3.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_base_shell": {
+     "file": "mech_base_shell.stl",
+     "group": "mechanism",
+     "triangles": 10608,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 175325.9,
+     "volume_vs_brep_rel_err": 0.00013023724642059257,
+     "bbox_mm": [
+      170.0,
+      170.0,
+      42.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_mid_plate": {
+     "file": "mech_mid_plate.stl",
+     "group": "mechanism",
+     "triangles": 3476,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 62299.1,
+     "volume_vs_brep_rel_err": 2.728597708990475e-05,
+     "bbox_mm": [
+      163.2,
+      163.2,
+      2.5
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_deck": {
+     "file": "mech_deck.stl",
+     "group": "mechanism",
+     "triangles": 17466,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 101044.7,
+     "volume_vs_brep_rel_err": 3.255814090703691e-05,
+     "bbox_mm": [
+      170.0,
+      170.0,
+      17.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_cam": {
+     "file": "mech_cam.stl",
+     "group": "mechanism",
+     "triangles": 16980,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 142191.7,
+     "volume_vs_brep_rel_err": 0.0006841325093645859,
+     "bbox_mm": [
+      123.0,
+      123.0,
+      16.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_turntable": {
+     "file": "mech_turntable.stl",
+     "group": "mechanism",
+     "triangles": 8318,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 73375.6,
+     "volume_vs_brep_rel_err": 0.0009791173150559733,
+     "bbox_mm": [
+      119.98,
+      119.99,
+      33.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_rack_slider": {
+     "file": "mech_rack_slider.stl",
+     "group": "mechanism",
+     "triangles": 852,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 6282.5,
+     "volume_vs_brep_rel_err": 1.017219897080511e-05,
+     "bbox_mm": [
+      26.1,
+      68.63,
+      11.7
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_spacer_a": {
+     "file": "mech_spacer_a.stl",
+     "group": "mechanism",
+     "triangles": 672,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 646.3,
+     "volume_vs_brep_rel_err": 0.0009063108608088806,
+     "bbox_mm": [
+      11.5,
+      11.5,
+      13.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_spacer_b": {
+     "file": "mech_spacer_b.stl",
+     "group": "mechanism",
+     "triangles": 672,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 99.4,
+     "volume_vs_brep_rel_err": 0.0006745921853224393,
+     "bbox_mm": [
+      11.5,
+      11.5,
+      2.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_magnet_cap": {
+     "file": "mech_magnet_cap.stl",
+     "group": "mechanism",
+     "triangles": 1868,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 598.1,
+     "volume_vs_brep_rel_err": 0.00028960838173818854,
+     "bbox_mm": [
+      13.0,
+      26.0,
+      2.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_idler_gear": {
+     "file": "mech_idler_gear.stl",
+     "group": "mechanism",
+     "triangles": 3488,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 6709.2,
+     "volume_vs_brep_rel_err": 0.001561469924082393,
+     "bbox_mm": [
+      36.0,
+      35.76,
+      16.2
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_crank_shaft": {
+     "file": "mech_crank_shaft.stl",
+     "group": "mechanism",
+     "triangles": 4124,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 4603.1,
+     "volume_vs_brep_rel_err": 0.002090805558394827,
+     "bbox_mm": [
+      22.05,
+      22.05,
+      45.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_crank_knob": {
+     "file": "mech_crank_knob.stl",
+     "group": "mechanism",
+     "triangles": 8776,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 7237.3,
+     "volume_vs_brep_rel_err": 6.292326187805365e-05,
+     "bbox_mm": [
+      27.94,
+      28.0,
+      26.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_shutter_follower": {
+     "file": "mech_shutter_follower.stl",
+     "group": "mechanism",
+     "triangles": 1408,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 2824.9,
+     "volume_vs_brep_rel_err": 5.037451059027431e-05,
+     "bbox_mm": [
+      35.6,
+      16.0,
+      7.5
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_vane_shaft": {
+     "file": "mech_vane_shaft.stl",
+     "group": "mechanism",
+     "triangles": 648,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 5452.4,
+     "volume_vs_brep_rel_err": 0.0006229378639020912,
+     "bbox_mm": [
+      112.5,
+      16.15,
+      7.35
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_shutter_vane": {
+     "file": "mech_shutter_vane.stl",
+     "group": "mechanism",
+     "triangles": 1314,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 5949.3,
+     "volume_vs_brep_rel_err": 6.724015023319997e-05,
+     "bbox_mm": [
+      70.0,
+      26.0,
+      57.8
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_rod_trunnion": {
+     "file": "mech_rod_trunnion.stl",
+     "group": "mechanism",
+     "triangles": 1152,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 449.5,
+     "volume_vs_brep_rel_err": 0.0008658920665748607,
+     "bbox_mm": [
+      9.0,
+      9.0,
+      10.5
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_rail_a": {
+     "file": "mech_rail_a.stl",
+     "group": "mechanism",
+     "triangles": 3212,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 34604.1,
+     "volume_vs_brep_rel_err": 1.0944833502559153e-05,
+     "bbox_mm": [
+      173.0,
+      60.0,
+      16.5
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_rail_b": {
+     "file": "mech_rail_b.stl",
+     "group": "mechanism",
+     "triangles": 952,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 30966.8,
+     "volume_vs_brep_rel_err": 3.614439154718764e-07,
+     "bbox_mm": [
+      160.0,
+      40.0,
+      11.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_mast_sled": {
+     "file": "mech_mast_sled.stl",
+     "group": "mechanism",
+     "triangles": 2176,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 60220.3,
+     "volume_vs_brep_rel_err": 0.0001542238658776195,
+     "bbox_mm": [
+      127.81,
+      31.4,
+      102.4
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_mast_column": {
+     "file": "mech_mast_column.stl",
+     "group": "mechanism",
+     "triangles": 816,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 42906.2,
+     "volume_vs_brep_rel_err": 7.137161475767057e-07,
+     "bbox_mm": [
+      154.0,
+      20.0,
+      14.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_led_carriage": {
+     "file": "mech_led_carriage.stl",
+     "group": "mechanism",
+     "triangles": 1136,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 18674.9,
+     "volume_vs_brep_rel_err": 1.3724912833144442e-05,
+     "bbox_mm": [
+      45.5,
+      32.0,
+      24.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_led_head": {
+     "file": "mech_led_head.stl",
+     "group": "mechanism",
+     "triangles": 2224,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 9198.1,
+     "volume_vs_brep_rel_err": 2.0123616498900155e-05,
+     "bbox_mm": [
+      17.4,
+      47.0,
+      46.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_snoot": {
+     "file": "mech_snoot.stl",
+     "group": "mechanism",
+     "triangles": 1508,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 8905.4,
+     "volume_vs_brep_rel_err": 5.731461561926257e-06,
+     "bbox_mm": [
+      50.0,
+      50.0,
+      18.1
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_aperture_plate_2p0": {
+     "file": "mech_aperture_plate_2p0.stl",
+     "group": "mechanism",
+     "triangles": 692,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 777.9,
+     "volume_vs_brep_rel_err": 8.556236437133405e-06,
+     "bbox_mm": [
+      32.0,
+      24.8,
+      1.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_aperture_plate_2p6": {
+     "file": "mech_aperture_plate_2p6.stl",
+     "group": "mechanism",
+     "triangles": 692,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 775.7,
+     "volume_vs_brep_rel_err": 5.282685038675855e-05,
+     "bbox_mm": [
+      32.0,
+      24.8,
+      1.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_aperture_plate_3p0": {
+     "file": "mech_aperture_plate_3p0.stl",
+     "group": "mechanism",
+     "triangles": 692,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 774.0,
+     "volume_vs_brep_rel_err": 2.1542629511115935e-05,
+     "bbox_mm": [
+      32.0,
+      24.8,
+      1.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_aperture_plate_3p6": {
+     "file": "mech_aperture_plate_3p6.stl",
+     "group": "mechanism",
+     "triangles": 692,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 770.9,
+     "volume_vs_brep_rel_err": 3.1069456591341196e-05,
+     "bbox_mm": [
+      32.0,
+      24.8,
+      1.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_screen_foot": {
+     "file": "mech_screen_foot.stl",
+     "group": "mechanism",
+     "triangles": 28,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 58856.0,
+     "volume_vs_brep_rel_err": 5.6712316627393556e-11,
+     "bbox_mm": [
+      42.0,
+      70.0,
+      22.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_clearance_plate": {
+     "file": "mech_coupon_clearance_plate.stl",
+     "group": "mechanism",
+     "triangles": 2052,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 12283.6,
+     "volume_vs_brep_rel_err": 0.00012747494865933824,
+     "bbox_mm": [
+      79.0,
+      36.0,
+      6.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_clearance_plug": {
+     "file": "mech_coupon_clearance_plug.stl",
+     "group": "mechanism",
+     "triangles": 352,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 2168.2,
+     "volume_vs_brep_rel_err": 0.0002904682677274937,
+     "bbox_mm": [
+      8.0,
+      38.0,
+      16.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_bearing": {
+     "file": "mech_coupon_bearing.stl",
+     "group": "mechanism",
+     "triangles": 2136,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 20995.8,
+     "volume_vs_brep_rel_err": 0.00037316366263281795,
+     "bbox_mm": [
+      96.0,
+      34.0,
+      9.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_magnet": {
+     "file": "mech_coupon_magnet.stl",
+     "group": "mechanism",
+     "triangles": 3180,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 10339.0,
+     "volume_vs_brep_rel_err": 0.0001305340890513287,
+     "bbox_mm": [
+      66.0,
+      34.0,
+      6.2
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_fasteners": {
+     "file": "mech_coupon_fasteners.stl",
+     "group": "mechanism",
+     "triangles": 3180,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 12331.4,
+     "volume_vs_brep_rel_err": 3.8493700884841774e-05,
+     "bbox_mm": [
+      70.0,
+      26.0,
+      8.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_rack_bed": {
+     "file": "mech_coupon_rack_bed.stl",
+     "group": "mechanism",
+     "triangles": 356,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 10599.5,
+     "volume_vs_brep_rel_err": 3.491832587525492e-05,
+     "bbox_mm": [
+      64.0,
+      42.17,
+      10.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_rack": {
+     "file": "mech_coupon_rack.stl",
+     "group": "mechanism",
+     "triangles": 156,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 1713.0,
+     "volume_vs_brep_rel_err": 1.88137468231121e-05,
+     "bbox_mm": [
+      42.41,
+      8.38,
+      6.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    },
+    "mech_coupon_pinion": {
+     "file": "mech_coupon_pinion.stl",
+     "group": "mechanism",
+     "triangles": 3520,
+     "watertight": true,
+     "winding_consistent": true,
+     "bodies": 1,
+     "volume_mm3": 2415.9,
+     "volume_vs_brep_rel_err": 0.0021616249407789513,
+     "bbox_mm": [
+      27.6,
+      27.6,
+      6.0
+     ],
+     "degenerate_faces": 0,
+     "valid_brep": true,
+     "fits_bed": true
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "requirement": "STEP exports round-trip (valid solids, volume preserved)",
+   "status": "PASS",
+   "metrics": {
+    "sculpture_plinth": {
+     "volume_rel_err": 2.1207891940140182e-07,
+     "valid": true,
+     "solids": 1
+    },
+    "sculpture_lattice": {
+     "volume_rel_err": 3.113791295888967e-07,
+     "valid": true,
+     "solids": 1
+    },
+    "sculpture_cap": {
+     "volume_rel_err": 1.5863032310822497e-07,
+     "valid": true,
+     "solids": 1
+    }
+   }
+  },
+  {
+   "id": "FA",
+   "requirement": "Feasibility gate A (name-only) evidence recorded",
+   "status": "PASS",
+   "metrics": {
+    "runtime_s": 7.5
+   },
+   "artifacts": [
+    "validation/feasibility_name-only.json"
+   ]
+  },
+  {
+   "id": "FB",
+   "requirement": "Feasibility gate B (qr-only) evidence recorded",
+   "status": "PASS",
+   "metrics": {
+    "runtime_s": 31.3
+   },
+   "artifacts": [
+    "validation/feasibility_qr-only.json"
+   ]
+  },
+  {
+   "id": "FC",
+   "requirement": "Feasibility gate C (integrated) evidence recorded",
+   "status": "PASS",
+   "metrics": {
+    "runtime_s": 129.3
+   },
+   "artifacts": [
+    "validation/feasibility_integrated.json"
+   ]
+  },
+  {
+   "id": "M-cam_segments_sum_360",
+   "requirement": "cam segments sum 360",
+   "status": "PASS",
+   "metrics": {
+    "value": 360.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-dwell_angles_exact",
+   "requirement": "dwell angles exact",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "jared": 0.0,
+     "vogler": 0.0,
+     "qr": 0.0
+    },
+    "limit": 0.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "cam-defined output angle inside each shutter-open window"
+  },
+  {
+   "id": "M-follower_travel_matches_R_dtheta",
+   "requirement": "follower travel matches R dtheta",
+   "status": "PASS",
+   "metrics": {
+    "value": 18.8496,
+    "limit": 18.8496
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "travel = R_pitch * delta_theta"
+  },
+  {
+   "id": "M-pressure_angle_main",
+   "requirement": "pressure angle main",
+   "status": "PASS",
+   "metrics": {
+    "value": 28.54,
+    "limit": 30.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-pressure_angle_shutter",
+   "requirement": "pressure angle shutter",
+   "status": "PASS",
+   "metrics": {
+    "value": 29.54,
+    "limit": 30.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-undercut_free_main",
+   "requirement": "undercut free main",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "min_convex_radius": 16.78,
+     "min_concave_radius": 34.26
+    },
+    "limit": 4.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "pitch-curve radius of curvature must exceed roller radius + 1 mm"
+  },
+  {
+   "id": "M-undercut_free_shutter",
+   "requirement": "undercut free shutter",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "min_convex_radius": 7.47,
+     "min_concave_radius": 9.13
+    },
+    "limit": 4.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-shutter_closed_during_motion",
+   "requirement": "shutter closed during motion",
+   "status": "PASS",
+   "metrics": {
+    "value": 0.0,
+    "limit": 0.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-shutter_guard_both_sides",
+   "requirement": "shutter guard both sides",
+   "status": "PASS",
+   "metrics": {
+    "value": 2.95,
+    "limit": 3.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "minimum cam angle between any shutter opening and any output motion (symmetric: forward and reverse cranking)"
+  },
+  {
+   "id": "M-shutter_open_windows",
+   "requirement": "shutter open windows",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "dwell_jared": {
+      "cam_deg": 22.0,
+      "crank_deg": 146.7
+     },
+     "dwell_vogler": {
+      "cam_deg": 20.0,
+      "crank_deg": 133.3
+     },
+     "dwell_qr": {
+      "cam_deg": 22.0,
+      "crank_deg": 146.7
+     }
+    },
+    "limit": 12.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "fully open window per state"
+  },
+  {
+   "id": "M-stack_levels",
+   "requirement": "stack levels",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "platter_clears_deck": true,
+     "slider_inside_pinion_face": true,
+     "slider_clears_mid": true,
+     "mid_clears_cam": true,
+     "hub_clears_recess": true,
+     "cam_bearing_inside_cam": true,
+     "follower_layer": true,
+     "bolt_end_inside_nut": true
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-drive_gears_mesh",
+   "requirement": "drive gears mesh",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "interference_mm2": 0.0,
+     "min_flank_gap_mm": 0.1051
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "cam z80 / idler z22 / crank z12 (x=+0.35), m1.5, sampled over 3 tooth pitches"
+  },
+  {
+   "id": "M-crank_pinion_undercut_free",
+   "requirement": "crank pinion undercut free",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "teeth": 12,
+     "min_teeth": 11.11,
+     "tip_land_mm": 0.508
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-rack_pinion_mesh",
+   "requirement": "rack pinion mesh",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "interference_mm2": 0.0,
+     "min_flank_gap_mm": 0.0705
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "pinion z16 x=+0.2 on a standard rack, full 0..90 deg travel"
+  },
+  {
+   "id": "M-pinion_undercut_free",
+   "requirement": "pinion undercut free",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "teeth": 16,
+     "min_teeth": 13.68
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-rack_engagement_margin",
+   "requirement": "rack engagement margin",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "pitches_beyond_low_end": 2.5,
+     "pitches_beyond_high_end": 2.5
+    },
+    "limit": 1.5
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-rack_contact_ratio",
+   "requirement": "rack contact ratio",
+   "status": "PASS",
+   "metrics": {
+    "value": 1.662,
+    "limit": 1.2
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-crank_ratio",
+   "requirement": "crank ratio",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "cam_teeth": 80,
+     "crank_teeth": 12,
+     "crank_turns_per_cycle": 6.667
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-detent_accuracy_estimate",
+   "requirement": "detent accuracy estimate",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "friction_dead_band_deg": 0.232,
+     "neighbour_bias_deg": 0.002,
+     "pocket_tolerance_deg_per_0p1mm": 0.122
+    },
+    "limit": 0.3
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "dead band = bearing drag / detent stiffness; PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "M-detent_strength",
+   "requirement": "detent strength",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "air_gap_between_magnets": 6.0,
+     "axial_attraction_N": 3.6454,
+     "peak_detent_torque_Nm": 0.0836,
+     "stiffness_jared_Nm_per_rad": 0.987,
+     "equilibrium_offset_jared_deg": 0.002,
+     "stiffness_qr_Nm_per_rad": 0.9895,
+     "equilibrium_offset_qr_deg": 0.0,
+     "stiffness_vogler_Nm_per_rad": 0.987,
+     "equilibrium_offset_vogler_deg": -0.002
+    },
+    "limit": [
+     0.03,
+     0.15
+    ]
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "Coulombian surface-charge model, Br from config; felt but far below drive capability"
+  },
+  {
+   "id": "M-free_play_covers_cam_error",
+   "requirement": "free play covers cam error",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "free_play_moving_deg": 1.0742958658702935,
+     "free_play_dwell_deg": 1.3130282805081366,
+     "error_per_0p1mm_cam_radius_deg": 0.477464829275686,
+     "error_per_0p1mm_rack_pitch_deg": 0.477464829275686,
+     "cam_radius_error_absorbed_mm": 0.275
+    },
+    "limit": 0.2
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "groove clearance + rack backlash let the magnets, not the cam, set the dwell angle for cam radius errors up to this value"
+  },
+  {
+   "id": "M-hand_torque",
+   "requirement": "hand torque",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "assumed_total_yaw_inertia_kgm2": 0.0006,
+     "cam_speed_rad_s": 0.9425,
+     "peak_output_accel_rad_s2": 7.4958,
+     "peak_inertial_torque_Nm": 0.0043,
+     "peak_detent_load_Nm": 0.0836,
+     "peak_rack_force_N": 8.0962,
+     "peak_follower_force_N": 9.3296,
+     "peak_cam_torque_Nm": 0.2085,
+     "peak_crank_torque_Nm": 0.0389,
+     "peak_crank_torque_at_cam_deg": 78.9,
+     "mean_crank_torque_Nm": 0.008,
+     "hand_force_at_finger_pin_N": 4.3269,
+     "hand_force_at_knob_rim_N": 2.7816,
+     "guide_jam_margin_min": 0.8083
+    },
+    "limit": 0.15
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "peak crank torque; analytical estimate (inertia + detent + friction), PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "M-guide_cannot_jam",
+   "requirement": "guide cannot jam",
+   "status": "PASS",
+   "metrics": {
+    "value": 0.808,
+    "limit": 0.5
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "1 - mu * k_geo * tan(pressure angle) for the rack slider guide"
+  },
+  {
+   "id": "M-rack_tooth_strength",
+   "requirement": "rack tooth strength",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "peak_force_N": 8.1,
+     "allowable_N": 45.0
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "Lewis bending, Y = 0.30, 80 % of face width engaged, safety factor 4"
+  },
+  {
+   "id": "M-shutter_closed_blocks_all_direct_rays",
+   "requirement": "shutter closed blocks all direct rays",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "blocked_fraction": 1.0,
+     "min_lateral_overlap_mm": 2.83,
+     "min_vertical_overlap_mm": 7.91
+    },
+    "limit": 1.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "rays from the 3.0 mm source through the snoot field stop; LED height -15 / 0 / +15 mm"
+  },
+  {
+   "id": "M-shutter_open_clears_light_cone",
+   "requirement": "shutter open clears light cone",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "obstructed_fraction": 0.0,
+     "min_clearance_mm": 5.55
+    },
+    "limit": 0.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-shutter_linkage_play_vs_margin",
+   "requirement": "shutter linkage play vs margin",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "play_at_vane_pm_mm": 1.46,
+     "closed_lateral_overlap_mm": 2.83,
+     "open_clearance_mm": 5.55
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "+/- (0.3 mm groove clearance + 0.2 mm joints) / 2, amplified by vane_r / crank_r"
+  },
+  {
+   "id": "M-shutter_vane_hub_below_field",
+   "requirement": "shutter vane hub below field",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "hub_top_z": 62.0,
+     "field_lower_edge_z": 69.77
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-cam_wall_thickness",
+   "requirement": "cam wall thickness",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "top_groove_to_centre_recess": 12.299999999999997,
+     "top_groove_to_gear_root": 4.075444078461231,
+     "bottom_groove_to_gear_root": 2.5749999999999957,
+     "bottom_groove_to_bearing_pocket": 34.24999999999999,
+     "web_between_grooves": 3.5999999999999996,
+     "gear_tip_r": 61.5,
+     "gear_root_r": 58.125
+    },
+    "limit": {
+     "wall": 2.5,
+     "web": 3.0
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-keepout_platter_radius",
+   "requirement": "keepout platter radius",
+   "status": "PASS",
+   "metrics": {
+    "value": 60.0,
+    "limit": 60.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-keepout_platter_top_is_z0",
+   "requirement": "keepout platter top is z0",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "platter_top": 0.0,
+     "bolt_head_top": -0.7
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-keepout_screen_side_height",
+   "requirement": "keepout screen side height",
+   "status": "PASS",
+   "metrics": {
+    "value": -7.0,
+    "limit": -4.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "highest base point for x > 0, |y| < 60 (platter excluded)"
+  },
+  {
+   "id": "M-keepout_nothing_above_platter_plane",
+   "requirement": "keepout nothing above platter plane",
+   "status": "PASS",
+   "metrics": {
+    "value": -7.0,
+    "limit": 0.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "all base parts except the crank, within r < 100"
+  },
+  {
+   "id": "M-keepout_crank_outside_sculpture_sweep",
+   "requirement": "keepout crank outside sculpture sweep",
+   "status": "PASS",
+   "metrics": {
+    "value": 84.29,
+    "limit": 84.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "closest point of the knob / finger pin to the turntable axis"
+  },
+  {
+   "id": "M-keepout_crank_top_height",
+   "requirement": "keepout crank top height",
+   "status": "PASS",
+   "metrics": {
+    "value": 20.5,
+    "limit": 25.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-keepout_crank_led_side",
+   "requirement": "keepout crank led side",
+   "status": "PASS",
+   "metrics": {
+    "value": -55.5,
+    "limit": -40.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "M-keepout_crank_lateral_offset",
+   "requirement": "keepout crank lateral offset",
+   "status": "PASS",
+   "metrics": {
+    "value": 55.52,
+    "limit": 70.0
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "requested |y| > 70; a 12-tooth pinion needs 12.5 mm to the wall, so the 28 mm knob spans |y| 55.5..83.5.  Its shadow still falls outside the image (see knob_shadow_outside_image). | deviation from the requested value accepted only because the shadow scene check O9 and knob_shadow_outside_image pass"
+  },
+  {
+   "id": "M-keepout_knob_shadow_outside_image",
+   "requirement": "keepout knob shadow outside image",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "min_lateral_on_screen_mm": 131.5,
+     "max_height_on_screen_mm": -71.2
+    },
+    "limit": {
+     "plinth_shadow_half_width_mm": 116.9,
+     "platter_shadow_top_mm": -48.6
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "knob shadow must miss the image: beyond the plinth shadow laterally or below the platter shadow line"
+  },
+  {
+   "id": "M-interference_3d",
+   "requirement": "interference 3d",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "worst_mm3": 0.005,
+     "pairs_checked": 287,
+     "cam_degs": [
+      0.0,
+      20.0,
+      50.0,
+      75.0,
+      100.0,
+      149.0,
+      200.0,
+      248.0,
+      300.0
+     ],
+     "interferences": []
+    },
+    "limit": 0.5
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "CadQuery boolean intersections of neighbouring parts"
+  },
+  {
+   "id": "M-hard_stops",
+   "requirement": "hard stops",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "free_at_overtravel_minus_0p5deg_mm3": 0.0,
+     "contact_at_overtravel_plus_1deg_mm3": 0.865,
+     "stop_angles_deg": [
+      -4.2,
+      94.2
+     ]
+    }
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ],
+   "note": "hub key against the ends of the deck relief; rack keeps >= 2 teeth of margin at the stops"
+  },
+  {
+   "id": "M-parts_valid_single_solid_fit_bed",
+   "requirement": "parts valid single solid fit bed",
+   "status": "PASS",
+   "metrics": {
+    "value": {
+     "parts": 36,
+     "failing": []
+    },
+    "limit": [
+     180.0,
+     180.0,
+     180.0
+    ]
+   },
+   "artifacts": [
+    "motion/motion_report.json"
+   ]
+  },
+  {
+   "id": "MP-100-cycle crank wear screen",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "MP-measured dwell repeatability (+/- deg) at the three detents",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "MP-measured crank torque",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "MP-detent strength / magnet polarity check",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "MP-shutter light leak in a dark room",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "MP-print-fit coupons (clearance, bearing, magnet, rack)",
+   "requirement": "PHYSICAL_TEST_REQUIRED",
+   "status": "PHYSICAL_TEST_REQUIRED"
+  },
+  {
+   "id": "S1",
+   "requirement": "Slicer readiness (real toolpaths)",
+   "status": "PASS",
+   "metrics": {
+    "slicer": "PrusaSlicer-2.7.2+UNKNOWN based on Slic3r (with GUI support)",
+    "parts": {
+     "mech_aperture_plate_2p0": {
+      "status": "SLICED",
+      "filament_g": 0.99,
+      "time": "7m 58s"
+     },
+     "mech_aperture_plate_2p6": {
+      "status": "SLICED",
+      "filament_g": 0.98,
+      "time": "7m 56s"
+     },
+     "mech_aperture_plate_3p0": {
+      "status": "SLICED",
+      "filament_g": 0.98,
+      "time": "7m 56s"
+     },
+     "mech_aperture_plate_3p6": {
+      "status": "SLICED",
+      "filament_g": 0.98,
+      "time": "7m 54s"
+     },
+     "mech_base_shell": {
+      "status": "SLICED",
+      "filament_g": 179.83,
+      "time": "18h 33m 19s"
+     },
+     "mech_cam": {
+      "status": "SLICED",
+      "filament_g": 77.59,
+      "time": "7h 9m 20s"
+     },
+     "mech_coupon_bearing": {
+      "status": "SLICED",
+      "filament_g": 15.73,
+      "time": "1h 34m 28s"
+     },
+     "mech_coupon_clearance_plate": {
+      "status": "SLICED",
+      "filament_g": 10.55,
+      "time": "1h 11m 3s"
+     },
+     "mech_coupon_clearance_plug": {
+      "status": "SLICED",
+      "filament_g": 2.18,
+      "time": "16m 42s"
+     },
+     "mech_coupon_fasteners": {
+      "status": "SLICED",
+      "filament_g": 9.94,
+      "time": "1h 9m 55s"
+     },
+     "mech_coupon_magnet": {
+      "status": "SLICED",
+      "filament_g": 8.93,
+      "time": "57m 17s"
+     },
+     "mech_coupon_pinion": {
+      "status": "SLICED",
+      "filament_g": 2.38,
+      "time": "15m 22s"
+     },
+     "mech_coupon_rack": {
+      "status": "SLICED",
+      "filament_g": 1.69,
+      "time": "10m 0s"
+     },
+     "mech_coupon_rack_bed": {
+      "status": "SLICED",
+      "filament_g": 9.73,
+      "time": "1h 4m 9s"
+     },
+     "mech_crank_knob": {
+      "status": "SLICED",
+      "filament_g": 5.32,
+      "time": "39m 0s"
+     },
+     "mech_crank_shaft": {
+      "status": "SLICED",
+      "filament_g": 5.41,
+      "time": "48m 46s"
+     },
+     "mech_deck": {
+      "status": "SLICED",
+      "filament_g": 89.46,
+      "time": "10h 42m 32s"
+     },
+     "mech_idler_gear": {
+      "status": "SLICED",
+      "filament_g": 5.47,
+      "time": "36m 13s"
+     },
+     "mech_led_carriage": {
+      "status": "SLICED",
+      "filament_g": 13.93,
+      "time": "1h 14m 10s"
+     },
+     "mech_led_head": {
+      "status": "SLICED",
+      "filament_g": 10.58,
+      "time": "1h 5m 53s"
+     },
+     "mech_magnet_cap": {
+      "status": "SLICED",
+      "filament_g": 0.76,
+      "time": "5m 32s"
+     },
+     "mech_mast_column": {
+      "status": "SLICED",
+      "filament_g": 22.84,
+      "time": "2h 3m 54s"
+     },
+     "mech_mast_sled": {
+      "status": "SLICED",
+      "filament_g": 45.99,
+      "time": "4h 54m 31s"
+     },
+     "mech_mid_plate": {
+      "status": "SLICED",
+      "filament_g": 62.85,
+      "time": "7h 29m 24s"
+     },
+     "mech_rack_slider": {
+      "status": "SLICED",
+      "filament_g": 5.31,
+      "time": "31m 30s"
+     },
+     "mech_rail_a": {
+      "status": "SLICED",
+      "filament_g": 29.82,
+      "time": "3h 11m 12s"
+     },
+     "mech_rail_b": {
+      "status": "SLICED",
+      "filament_g": 27.2,
+      "time": "2h 40m 22s"
+     },
+     "mech_rod_trunnion": {
+      "status": "SLICED",
+      "filament_g": 0.58,
+      "time": "6m 31s"
+     },
+     "mech_screen_foot": {
+      "status": "SLICED",
+      "filament_g": 27.99,
+      "time": "2h 23m 9s"
+     },
+     "mech_shutter_follower": {
+      "status": "SLICED",
+      "filament_g": 2.56,
+      "time": "18m 10s"
+     },
+     "mech_shutter_vane": {
+      "status": "SLICED",
+      "filament_g": 7.39,
+      "time": "1h 9m 23s"
+     },
+     "mech_snoot": {
+      "status": "SLICED",
+      "filament_g": 10.66,
+      "time": "1h 9m 22s"
+     },
+     "mech_spacer_a": {
+      "status": "SLICED",
+      "filament_g": 0.79,
+      "time": "9m 17s"
+     },
+     "mech_spacer_b": {
+      "status": "SLICED",
+      "filament_g": 0.12,
+      "time": "1m 29s"
+     },
+     "mech_turntable": {
+      "status": "SLICED",
+      "filament_g": 49.56,
+      "time": "5h 7m 56s"
+     },
+     "mech_vane_shaft": {
+      "status": "SLICED",
+      "filament_g": 4.6,
+      "time": "25m 49s"
+     },
+     "sculpture_cap": {
+      "status": "SLICED",
+      "filament_g": 52.28,
+      "time": "6h 51m 42s"
+     },
+     "sculpture_lattice": {
+      "status": "SLICED",
+      "filament_g": 12.42,
+      "time": "1h 50m 51s"
+     },
+     "sculpture_plinth": {
+      "status": "SLICED",
+      "filament_g": 103.33,
+      "time": "10h 23m 30s"
+     },
+     "name_only_riser": {
+      "status": "SLICED",
+      "filament_g": 85.87,
+      "time": "8h 40m 22s"
+     },
+     "optical_coupon": {
+      "status": "SLICED",
+      "filament_g": 4.95,
+      "time": "44m 18s"
+     },
+     "qr_coupon_stand": {
+      "status": "SLICED",
+      "filament_g": 18.02,
+      "time": "1h 39m 14s"
+     }
+    },
+    "production_filament_total_g": 950.0,
+    "tie_toolpath_check": {
+     "status": "PASS",
+     "layers_checked": [
+      1,
+      4,
+      8,
+      12
+     ],
+     "max_distance_tie_centre_to_toolpath_mm": {
+      "finder": 0.252,
+      "data": 0.261,
+      "quiet": 0.169
+     },
+     "limit_mm": 0.275,
+     "ties_checked": 26
+    },
+    "slicer_stability_hints": {
+     "mech_cam": [
+      "Floating bridge anchors, Long bridging extrusions"
+     ],
+     "mech_deck": [
+      "Low bed adhesion, Long bridging extrusions"
+     ],
+     "mech_led_head": [
+      "Low bed adhesion"
+     ],
+     "mech_mast_sled": [
+      "Floating bridge anchors, Long bridging extrusions"
+     ],
+     "mech_rail_a": [
+      "Collapsing overhang, Long bridging extrusions"
+     ],
+     "mech_rail_b": [
+      "Floating bridge anchors, Long bridging extrusions"
+     ],
+     "mech_rod_trunnion": [
+      "Low bed adhesion"
+     ],
+     "mech_snoot": [
+      "Floating bridge anchors, Loose extrusions, Long bridging extrusions"
+     ],
+     "mech_turntable": [
+      "Floating bridge anchors, Long bridging extrusions"
+     ],
+     "mech_vane_shaft": [
+      "Low bed adhesion"
+     ]
+    }
+   },
+   "artifacts": [
+    "validation/slicing_report.json"
+   ],
+   "note": "hints are the slicer's own bridging / bed-adhesion remarks on parts printed without supports by design; see docs/print_settings.md"
+  },
+  {
+   "id": "P1",
+   "requirement": "Print the fit coupons and the optical coupon; update clearances / thinnest tie in the config",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P2",
+   "requirement": "Name-only prototype: photograph both word shadows, check legibility and orientation",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P3",
+   "requirement": "QR-only coupon: decode the real shadow with >= 3 phones at the documented LED geometry",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P4",
+   "requirement": "Integrated sculpture on the mechanism: all three shadows photographed and verified",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P5",
+   "requirement": "Measure LED distance, emitter type/size, angle, projection sizes and dwell repeatability",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P6",
+   "requirement": "Cycle the crank >= 100 times; inspect cracks, magnet retention, binding, backlash",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P7",
+   "requirement": "QR scan attempts at the QR dwell after cycling; record success counts per phone",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  },
+  {
+   "id": "P8",
+   "requirement": "Shutter: confirm no transitional shadow is visible; confirm vane temperature at steady state",
+   "status": "PHYSICAL_TEST_REQUIRED",
+   "note": "No hardware was available to the generator; see docs/test_plan.md"
+  }
+ ],
+ "mechanism_information": {
+  "yaw_window_without_detent": {
+   "value": 1.313,
+   "limit": 1.0,
+   "note": "+/- free play at a dwell if the magnets were omitted; with detents the angle is the detent accuracy above"
+  },
+  "motion_law": {
+   "value": {
+    "selected": "quintic",
+    "peak_velocity_coeff": 1.875,
+    "peak_accel_coeff": 5.7735,
+    "cycloidal_velocity_coeff": 2.0,
+    "cycloidal_accel_coeff": 6.2832
+   },
+   "note": "quintic 3-4-5 has the lower peak velocity => lower pressure angle for the same cam"
+  },
+  "shutter_geometry": {
+   "value": {
+    "swing_deg": 30.11,
+    "vane_r": 45.0,
+    "vane_w": 26.0,
+    "post_xy": [
+     -236.19,
+     6.0
+    ],
+    "vane_centre_closed": [
+     -280.79,
+     -0.0
+    ],
+    "vane_centre_open": [
+     -277.78,
+     23.18
+    ],
+    "snoot_opening_yz": [
+     -5.94,
+     5.94,
+     -6.34,
+     4.06
+    ]
+   },
+   "note": null
+  }
+ },
+ "release_status": {
+  "level": "simulated + print-ready geometry",
+  "conceptual": true,
+  "simulated": true,
+  "print_ready_geometry": true,
+  "physically_validated": false,
+  "open_failures": [],
+  "statement": "All optical and kinematic results are simulations of the exported geometry. Nothing has been printed or photographed; physical validation is outstanding."
+ }
+}

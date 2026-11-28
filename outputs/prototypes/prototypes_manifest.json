@@ -1,0 +1,80 @@
+{
+ "parts": {
+  "name_only_riser": {
+   "bbox_mm": [
+    115.71,
+    115.71,
+    88.04
+   ],
+   "volume_mm3": 69183.5,
+   "valid": true,
+   "solids": 1,
+   "sha256_stl": "f82ed7b541c909b0b3007d33853412331864732dc1ec94fedb216f50375bc164"
+  },
+  "qr_coupon_stand": {
+   "bbox_mm": [
+    95.04,
+    36.0,
+    14.0
+   ],
+   "volume_mm3": 45673.0,
+   "valid": true,
+   "solids": 1,
+   "sha256_stl": "d1857c5af1f036d9d34ff046607872352aa00889e60f88d48bbf579e53c23d2f"
+  },
+  "optical_coupon": {
+   "bbox_mm": [
+    66.0,
+    43.8,
+    3.0
+   ],
+   "volume_mm3": 3897.2,
+   "valid": true,
+   "solids": 1,
+   "sha256_stl": "25695758054ea5a986807649f76065b914a903c4caa073034d9323bbec8449e8",
+   "legend": {
+    "tie_0": {
+     "width_mm": 0.35,
+     "x_mm": 2.2
+    },
+    "tie_1": {
+     "width_mm": 0.4,
+     "x_mm": 8.8
+    },
+    "tie_2": {
+     "width_mm": 0.45,
+     "x_mm": 15.400000000000002
+    },
+    "tie_3": {
+     "width_mm": 0.5,
+     "x_mm": 22.0
+    },
+    "tie_4": {
+     "width_mm": 0.6,
+     "x_mm": 28.6
+    },
+    "tie_5": {
+     "width_mm": 0.8,
+     "x_mm": 35.2
+    },
+    "gusset_0": {
+     "neck_mm": 0.6
+    },
+    "gusset_1": {
+     "neck_mm": 0.9
+    },
+    "gusset_2": {
+     "neck_mm": 1.2
+    },
+    "module_mm": 2.2,
+    "thickness_mm": 3.0
+   }
+  }
+ },
+ "notes": {
+  "name_only": "Gate A bench prototype = outputs/stl/sculpture_cap.stl screwed onto name_only_riser.stl (4 x M3x10 countersunk); LED at the baseline height, rotate by hand between 0 and 90 deg.",
+  "qr_only": "Gate B bench coupon = outputs/stl/sculpture_lattice.stl held upright in qr_coupon_stand.stl; LED 322 mm in front of the plate, 89.5 mm above its bottom edge.",
+  "optical_coupon": "print first: thinnest surviving tie, gusset necks, module openings, one finder pattern."
+ },
+ "config_hash": "06c648105a7d4994"
+}

@@ -1,0 +1,1131 @@
+{
+ "config_hash": "06c648105a7d4994",
+ "units": "mm",
+ "density_g_cm3": 1.24,
+ "mass_note": "mass = volume x density x assumed solid fraction (perimeters + infill)",
+ "parts": [
+  {
+   "name": "base_shell",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    170.0,
+    170.0,
+    42.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 175348.7,
+   "mass_g_est": 76.1,
+   "solid_fraction_assumed": 0.35,
+   "quantity": 1,
+   "print_orientation": "floor on the bed, walls up",
+   "supports": "none (dovetail lips are 45 deg; windows bridge <= 24 mm)",
+   "notes": "3 perimeters, 15 % infill; 170 x 170 footprint fits a 180 mm bed with 5 mm margin",
+   "files": {
+    "step": "outputs/step/mech_base_shell.step",
+    "stl": "outputs/stl/mech_base_shell.stl"
+   },
+   "checksum": {
+    "step": "be093162fa644cdc",
+    "stl": "054ab8765bf0bc2c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 10608,
+   "stl_volume_mm3": 175325.9,
+   "stl_bodies": 1
+  },
+  {
+   "name": "mid_plate",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    163.2,
+    163.2,
+    2.5
+   ],
+   "fits_bed": true,
+   "volume_mm3": 62297.4,
+   "mass_g_est": 77.2,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat, guide groove up",
+   "supports": "none",
+   "notes": "solid (5 perimeters); separates the rack slider from the rotating cam",
+   "files": {
+    "step": "outputs/step/mech_mid_plate.step",
+    "stl": "outputs/stl/mech_mid_plate.stl"
+   },
+   "checksum": {
+    "step": "2253746bea3f451c",
+    "stl": "0eafcd12bbeb3816"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3476,
+   "stl_volume_mm3": 62299.1,
+   "stl_bodies": 1
+  },
+  {
+   "name": "deck",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    170.0,
+    170.0,
+    17.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 101048.0,
+   "mass_g_est": 62.6,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "top face on the bed (posts, pads and magnet bosses upwards)",
+   "supports": "none",
+   "notes": "4 perimeters, 20 % infill; engraving prints in the first 3 layers",
+   "files": {
+    "step": "outputs/step/mech_deck.step",
+    "stl": "outputs/stl/mech_deck.stl"
+   },
+   "checksum": {
+    "step": "5be1ee2bec5549b3",
+    "stl": "dc671595be104a7c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 17466,
+   "stl_volume_mm3": 101044.7,
+   "stl_bodies": 1
+  },
+  {
+   "name": "cam",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    123.0,
+    123.0,
+    16.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 142094.5,
+   "mass_g_est": 88.1,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "bottom (shutter-groove) face on the bed",
+   "supports": "none; 22 mm bridge over the bearing pocket, 6.3 mm bridges over the bottom groove",
+   "notes": "5 perimeters, 25 % infill; m1.5 z80 gear rim, both grooves captured",
+   "files": {
+    "step": "outputs/step/mech_cam.step",
+    "stl": "outputs/stl/mech_cam.stl"
+   },
+   "checksum": {
+    "step": "6493f951c3961425",
+    "stl": "6523f48d378ad3f2"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 16980,
+   "stl_volume_mm3": 142191.7,
+   "stl_bodies": 1
+  },
+  {
+   "name": "turntable",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    119.98,
+    120.0,
+    33.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 73447.5,
+   "mass_g_est": 41.0,
+   "solid_fraction_assumed": 0.45,
+   "quantity": 1,
+   "print_orientation": "platter top face on the bed (hub and pinion upwards)",
+   "supports": "none; 22 mm bridge at the upper bearing-pocket shoulder",
+   "notes": "4 perimeters, 30 % infill; pinion m1.5 z16 x+0.2 integral with the hub",
+   "files": {
+    "step": "outputs/step/mech_turntable.step",
+    "stl": "outputs/stl/mech_turntable.stl"
+   },
+   "checksum": {
+    "step": "f72410ac71b5f452",
+    "stl": "174b8880ab9972a1"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 8318,
+   "stl_volume_mm3": 73375.6,
+   "stl_bodies": 1
+  },
+  {
+   "name": "rack_slider",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    26.1,
+    68.63,
+    11.7
+   ],
+   "fits_bed": true,
+   "volume_mm3": 6282.6,
+   "mass_g_est": 7.8,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "top face on the bed (guide rib and roller boss upwards)",
+   "supports": "none",
+   "notes": "5 perimeters / 100 % infill; roller = 2 x MR63ZZ on an M3x16 button-head screw",
+   "files": {
+    "step": "outputs/step/mech_rack_slider.step",
+    "stl": "outputs/stl/mech_rack_slider.stl"
+   },
+   "checksum": {
+    "step": "a4431f071907bf57",
+    "stl": "7dea378b0793765c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 852,
+   "stl_volume_mm3": 6282.5,
+   "stl_bodies": 1
+  },
+  {
+   "name": "spacer_a",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    11.5,
+    11.5,
+    13.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 646.9,
+   "mass_g_est": 0.8,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "axis vertical",
+   "supports": "none",
+   "notes": "100 % infill; clamps between the 608 inner races on the M8 dead shaft",
+   "files": {
+    "step": "outputs/step/mech_spacer_a.step",
+    "stl": "outputs/stl/mech_spacer_a.stl"
+   },
+   "checksum": {
+    "step": "75f18a89061421ae",
+    "stl": "76076ca78455508f"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 672,
+   "stl_volume_mm3": 646.3,
+   "stl_bodies": 1
+  },
+  {
+   "name": "spacer_b",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    11.5,
+    11.5,
+    2.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 99.5,
+   "mass_g_est": 0.1,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "axis vertical",
+   "supports": "none",
+   "notes": "100 % infill; clamps between the 608 inner races on the M8 dead shaft",
+   "files": {
+    "step": "outputs/step/mech_spacer_b.step",
+    "stl": "outputs/stl/mech_spacer_b.stl"
+   },
+   "checksum": {
+    "step": "b13fff81638aa86f",
+    "stl": "43eeb2e5655ed585"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 672,
+   "stl_volume_mm3": 99.4,
+   "stl_bodies": 1
+  },
+  {
+   "name": "magnet_cap",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    13.0,
+    26.0,
+    2.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 597.9,
+   "mass_g_est": 0.7,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 4,
+   "print_orientation": "countersunk face on the bed",
+   "supports": "none",
+   "notes": "100 % infill",
+   "files": {
+    "step": "outputs/step/mech_magnet_cap.step",
+    "stl": "outputs/stl/mech_magnet_cap.stl"
+   },
+   "checksum": {
+    "step": "f2339e0ff6834620",
+    "stl": "d5d791773716d3a8"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1868,
+   "stl_volume_mm3": 598.1,
+   "stl_bodies": 1
+  },
+  {
+   "name": "idler_gear",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    36.0,
+    35.76,
+    16.2
+   ],
+   "fits_bed": true,
+   "volume_mm3": 6719.7,
+   "mass_g_est": 5.8,
+   "solid_fraction_assumed": 0.7,
+   "quantity": 1,
+   "print_orientation": "gear face on the bed, hub up",
+   "supports": "none",
+   "notes": "5 perimeters, 40 % infill; runs on the printed 8 mm pin of the base",
+   "files": {
+    "step": "outputs/step/mech_idler_gear.step",
+    "stl": "outputs/stl/mech_idler_gear.stl"
+   },
+   "checksum": {
+    "step": "a929f6c6832d6566",
+    "stl": "13c2fdb4305d77dd"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3488,
+   "stl_volume_mm3": 6709.2,
+   "stl_bodies": 1
+  },
+  {
+   "name": "crank_shaft",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    22.05,
+    22.05,
+    45.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 4612.7,
+   "mass_g_est": 5.7,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "pinion on the bed, shaft vertical",
+   "supports": "none",
+   "notes": "5 perimeters, 100 % infill; m1.5 z12 x+0.35 pinion",
+   "files": {
+    "step": "outputs/step/mech_crank_shaft.step",
+    "stl": "outputs/stl/mech_crank_shaft.stl"
+   },
+   "checksum": {
+    "step": "1342cf6ed2f3505d",
+    "stl": "e3e9b9d6696ff36c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 4124,
+   "stl_volume_mm3": 4603.1,
+   "stl_bodies": 1
+  },
+  {
+   "name": "crank_knob",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    27.94,
+    28.0,
+    26.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 7237.8,
+   "mass_g_est": 4.5,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "socket face on the bed, finger pin up",
+   "supports": "none",
+   "notes": "3 perimeters, 20 % infill; M3 x 12 cap screw into the shaft",
+   "files": {
+    "step": "outputs/step/mech_crank_knob.step",
+    "stl": "outputs/stl/mech_crank_knob.stl"
+   },
+   "checksum": {
+    "step": "8ec3ff256ac1b63b",
+    "stl": "2cfe7df81e5c77cf"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 8776,
+   "stl_volume_mm3": 7237.3,
+   "stl_bodies": 1
+  },
+  {
+   "name": "shutter_follower",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    35.6,
+    16.0,
+    7.5
+   ],
+   "fits_bed": true,
+   "volume_mm3": 2824.8,
+   "mass_g_est": 3.5,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat face on the bed",
+   "supports": "none",
+   "notes": "100 % infill; M3 nut captured in the end block for the push rod",
+   "files": {
+    "step": "outputs/step/mech_shutter_follower.step",
+    "stl": "outputs/stl/mech_shutter_follower.stl"
+   },
+   "checksum": {
+    "step": "1ad3021c7b63301d",
+    "stl": "06c04e3f6a51a639"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1408,
+   "stl_volume_mm3": 2824.9,
+   "stl_bodies": 1
+  },
+  {
+   "name": "vane_shaft",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    112.5,
+    16.15,
+    7.35
+   ],
+   "fits_bed": true,
+   "volume_mm3": 5455.8,
+   "mass_g_est": 6.8,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "lying on its flat, crank arm in the bed plane",
+   "supports": "none",
+   "notes": "100 % infill, 4 perimeters",
+   "files": {
+    "step": "outputs/step/mech_vane_shaft.step",
+    "stl": "outputs/stl/mech_vane_shaft.stl"
+   },
+   "checksum": {
+    "step": "591df65b2fa1d35f",
+    "stl": "60468faf8332d61f"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 648,
+   "stl_volume_mm3": 5452.4,
+   "stl_bodies": 1
+  },
+  {
+   "name": "shutter_vane",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    70.0,
+    26.0,
+    57.8
+   ],
+   "fits_bed": true,
+   "volume_mm3": 5949.7,
+   "mass_g_est": 4.4,
+   "solid_fraction_assumed": 0.6,
+   "quantity": 1,
+   "print_orientation": "vane plate flat on the bed, arm and hub upwards",
+   "supports": "none (hub bore is an 8 mm horizontal hole)",
+   "notes": "3 perimeters; optional aluminium tape on the LED-facing side (labelled option)",
+   "files": {
+    "step": "outputs/step/mech_shutter_vane.step",
+    "stl": "outputs/stl/mech_shutter_vane.stl"
+   },
+   "checksum": {
+    "step": "37ba7cfd2ee8c897",
+    "stl": "57fa41862ba68ae0"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1314,
+   "stl_volume_mm3": 5949.3,
+   "stl_bodies": 1
+  },
+  {
+   "name": "rod_trunnion",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    9.0,
+    9.0,
+    10.5
+   ],
+   "fits_bed": true,
+   "volume_mm3": 449.9,
+   "mass_g_est": 0.6,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "head on the bed, journal up",
+   "supports": "none",
+   "notes": "100 % infill",
+   "files": {
+    "step": "outputs/step/mech_rod_trunnion.step",
+    "stl": "outputs/stl/mech_rod_trunnion.stl"
+   },
+   "checksum": {
+    "step": "a8f2d83587c256c7",
+    "stl": "14b3fb8a6157bbc5"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1152,
+   "stl_volume_mm3": 449.5,
+   "stl_bodies": 1
+  },
+  {
+   "name": "rail_a",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    173.0,
+    60.0,
+    16.5
+   ],
+   "fits_bed": true,
+   "volume_mm3": 34603.7,
+   "mass_g_est": 21.5,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "channel floor on the bed",
+   "supports": "none (two 32 mm bridges)",
+   "notes": "3 perimeters, 20 % infill",
+   "files": {
+    "step": "outputs/step/mech_rail_a.step",
+    "stl": "outputs/stl/mech_rail_a.stl"
+   },
+   "checksum": {
+    "step": "61a882dd2f84e4e5",
+    "stl": "1a04041c437c32d9"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3212,
+   "stl_volume_mm3": 34604.1,
+   "stl_bodies": 1
+  },
+  {
+   "name": "rail_b",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    160.0,
+    40.0,
+    11.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 30966.8,
+   "mass_g_est": 19.2,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "channel floor on the bed",
+   "supports": "none",
+   "notes": "3 perimeters, 20 % infill; joins rail_a with a half lap and 2 x M3",
+   "files": {
+    "step": "outputs/step/mech_rail_b.step",
+    "stl": "outputs/stl/mech_rail_b.stl"
+   },
+   "checksum": {
+    "step": "0d9bd7467f91d168",
+    "stl": "bcc62a4a1b6fab04"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 952,
+   "stl_volume_mm3": 30966.8,
+   "stl_bodies": 1
+  },
+  {
+   "name": "mast_sled",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    127.81,
+    31.4,
+    102.4
+   ],
+   "fits_bed": true,
+   "volume_mm3": 60229.6,
+   "mass_g_est": 41.1,
+   "solid_fraction_assumed": 0.55,
+   "quantity": 1,
+   "print_orientation": "underside on the bed, post upwards",
+   "supports": "none (5 mm rod tunnel and 25 mm crank-pocket roof are bridges)",
+   "notes": "4 perimeters, 25 % infill",
+   "files": {
+    "step": "outputs/step/mech_mast_sled.step",
+    "stl": "outputs/stl/mech_mast_sled.stl"
+   },
+   "checksum": {
+    "step": "d429f5c4a357ee42",
+    "stl": "d442d1c1a29adabe"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 2176,
+   "stl_volume_mm3": 60220.3,
+   "stl_bodies": 1
+  },
+  {
+   "name": "mast_column",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    154.0,
+    20.0,
+    14.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 42906.2,
+   "mass_g_est": 31.9,
+   "solid_fraction_assumed": 0.6,
+   "quantity": 1,
+   "print_orientation": "lying on its back face",
+   "supports": "none",
+   "notes": "4 perimeters, 30 % infill; 154 mm long; 5 mm height scale",
+   "files": {
+    "step": "outputs/step/mech_mast_column.step",
+    "stl": "outputs/stl/mech_mast_column.stl"
+   },
+   "checksum": {
+    "step": "f7657f63c559a479",
+    "stl": "9f81f4d23365c632"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 816,
+   "stl_volume_mm3": 42906.2,
+   "stl_bodies": 1
+  },
+  {
+   "name": "led_carriage",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    45.5,
+    32.0,
+    24.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 18674.6,
+   "mass_g_est": 13.9,
+   "solid_fraction_assumed": 0.6,
+   "quantity": 1,
+   "print_orientation": "as modelled, column window vertical",
+   "supports": "none",
+   "notes": "4 perimeters, 30 % infill; M4 x 25 pinch bolt + nut sets the LED height",
+   "files": {
+    "step": "outputs/step/mech_led_carriage.step",
+    "stl": "outputs/stl/mech_led_carriage.stl"
+   },
+   "checksum": {
+    "step": "6c30e9f1fc19e3e5",
+    "stl": "e246f6e8db1633a3"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1136,
+   "stl_volume_mm3": 18674.9,
+   "stl_bodies": 1
+  },
+  {
+   "name": "led_head",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    17.4,
+    47.0,
+    46.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 9197.9,
+   "mass_g_est": 6.8,
+   "solid_fraction_assumed": 0.6,
+   "quantity": 1,
+   "print_orientation": "-Y edge on the bed (hinge axis vertical)",
+   "supports": "none (45 deg wedge under the upper ear)",
+   "notes": "PETG recommended above 350 mA; touches the heat sink only along two 7 mm ribs",
+   "files": {
+    "step": "outputs/step/mech_led_head.step",
+    "stl": "outputs/stl/mech_led_head.stl"
+   },
+   "checksum": {
+    "step": "20a016ed6ae74abb",
+    "stl": "8296ff567ebaf5d4"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 2224,
+   "stl_volume_mm3": 9198.1,
+   "stl_bodies": 1
+  },
+  {
+   "name": "snoot",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    50.0,
+    50.0,
+    18.1
+   ],
+   "fits_bed": true,
+   "volume_mm3": 8905.3,
+   "mass_g_est": 6.6,
+   "solid_fraction_assumed": 0.6,
+   "quantity": 1,
+   "print_orientation": "flange on the bed, field stop on top",
+   "supports": "none (26 mm bridge for the field-stop wall)",
+   "notes": "matte black; PETG recommended above 350 mA",
+   "files": {
+    "step": "outputs/step/mech_snoot.step",
+    "stl": "outputs/stl/mech_snoot.stl"
+   },
+   "checksum": {
+    "step": "afe56682b8d0a6f9",
+    "stl": "533556b8c7c3c71d"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 1508,
+   "stl_volume_mm3": 8905.4,
+   "stl_bodies": 1
+  },
+  {
+   "name": "aperture_plate_2p0",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 777.9,
+   "mass_g_est": 1.0,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs)",
+   "files": {
+    "step": "outputs/step/mech_aperture_plate_2p0.step",
+    "stl": "outputs/stl/mech_aperture_plate_2p0.stl"
+   },
+   "checksum": {
+    "step": "b5425d92b8430e3f",
+    "stl": "2650e3c8c9dfb648"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 692,
+   "stl_volume_mm3": 777.9,
+   "stl_bodies": 1
+  },
+  {
+   "name": "aperture_plate_2p6",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 775.7,
+   "mass_g_est": 1.0,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs)",
+   "files": {
+    "step": "outputs/step/mech_aperture_plate_2p6.step",
+    "stl": "outputs/stl/mech_aperture_plate_2p6.stl"
+   },
+   "checksum": {
+    "step": "7d495596fa837a8e",
+    "stl": "02dda8c248f36277"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 692,
+   "stl_volume_mm3": 775.7,
+   "stl_bodies": 1
+  },
+  {
+   "name": "aperture_plate_3p0",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 774.0,
+   "mass_g_est": 1.0,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs)",
+   "files": {
+    "step": "outputs/step/mech_aperture_plate_3p0.step",
+    "stl": "outputs/stl/mech_aperture_plate_3p0.stl"
+   },
+   "checksum": {
+    "step": "ca5713e51423ac7f",
+    "stl": "efd479ca80a1a08d"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 692,
+   "stl_volume_mm3": 774.0,
+   "stl_bodies": 1
+  },
+  {
+   "name": "aperture_plate_3p6",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    32.0,
+    24.8,
+    1.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 770.9,
+   "mass_g_est": 1.0,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "PRINTED PLATE: tests at <= 100 mA only; metal sheet for operation (see docs)",
+   "files": {
+    "step": "outputs/step/mech_aperture_plate_3p6.step",
+    "stl": "outputs/stl/mech_aperture_plate_3p6.stl"
+   },
+   "checksum": {
+    "step": "bbe3e452e520f96f",
+    "stl": "c93ccb7171ec9680"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 692,
+   "stl_volume_mm3": 770.9,
+   "stl_bodies": 1
+  },
+  {
+   "name": "screen_foot",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    42.0,
+    70.0,
+    22.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 58856.0,
+   "mass_g_est": 21.9,
+   "solid_fraction_assumed": 0.3,
+   "quantity": 2,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "2 perimeters, 10 % infill; optional (a wall works as the screen)",
+   "files": {
+    "step": "outputs/step/mech_screen_foot.step",
+    "stl": "outputs/stl/mech_screen_foot.stl"
+   },
+   "checksum": {
+    "step": "cb793091ab77fb65",
+    "stl": "2e2b23a5d59b0be2"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 28,
+   "stl_volume_mm3": 58856.0,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_clearance_plate",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    79.0,
+    36.0,
+    6.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 12282.0,
+   "mass_g_est": 7.6,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "sets slider.running_clearance and the bushing fits; notches 1..5 = 0.15..0.35 mm per side",
+   "files": {
+    "step": "outputs/step/mech_coupon_clearance_plate.step",
+    "stl": "outputs/stl/mech_coupon_clearance_plate.stl"
+   },
+   "checksum": {
+    "step": "cf3b7a6f4bcdb87e",
+    "stl": "017464501ba32110"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 2052,
+   "stl_volume_mm3": 12283.6,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_clearance_plug",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    8.0,
+    38.0,
+    16.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 2168.8,
+   "mass_g_est": 2.7,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat, pin vertical",
+   "supports": "none",
+   "notes": "slide the tongue through the slots and the pin through the holes",
+   "files": {
+    "step": "outputs/step/mech_coupon_clearance_plug.step",
+    "stl": "outputs/stl/mech_coupon_clearance_plug.stl"
+   },
+   "checksum": {
+    "step": "22f418762ce4d4df",
+    "stl": "6fb665aca5aeaa88"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 352,
+   "stl_volume_mm3": 2168.2,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_bearing",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    96.0,
+    34.0,
+    9.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 20988.0,
+   "mass_g_est": 10.4,
+   "solid_fraction_assumed": 0.4,
+   "quantity": 1,
+   "print_orientation": "flat, pockets up",
+   "supports": "none",
+   "notes": "sets turntable.bearing_fit (0.0/0.1/0.2) and the M8 shaft hole (8.2/8.3/8.4)",
+   "files": {
+    "step": "outputs/step/mech_coupon_bearing.step",
+    "stl": "outputs/stl/mech_coupon_bearing.stl"
+   },
+   "checksum": {
+    "step": "d7551c938d9ead03",
+    "stl": "c0725c67685c0e0b"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 2136,
+   "stl_volume_mm3": 20995.8,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_magnet",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    66.0,
+    34.0,
+    6.2
+   ],
+   "fits_bed": true,
+   "volume_mm3": 10337.7,
+   "mass_g_est": 6.4,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "flat, cavities up",
+   "supports": "none",
+   "notes": "sets magnet.pocket_d; also checks the 0.8 mm skin and the cap seat / screws",
+   "files": {
+    "step": "outputs/step/mech_coupon_magnet.step",
+    "stl": "outputs/stl/mech_coupon_magnet.stl"
+   },
+   "checksum": {
+    "step": "0b343fd9f28cdd37",
+    "stl": "edc6e9e91ab3626c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3180,
+   "stl_volume_mm3": 10339.0,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_fasteners",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    70.0,
+    26.0,
+    8.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 12330.9,
+   "mass_g_est": 7.6,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "M3 clearance 3.2/3.4/3.6, pilots 2.4/2.6/2.8, nut traps 5.5/5.7/5.9 AF, M8 nut 13.2/13.4 AF",
+   "files": {
+    "step": "outputs/step/mech_coupon_fasteners.step",
+    "stl": "outputs/stl/mech_coupon_fasteners.stl"
+   },
+   "checksum": {
+    "step": "bede46c8fa5ce862",
+    "stl": "3ec0195d8ad5b025"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3180,
+   "stl_volume_mm3": 12331.4,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_rack_bed",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    64.0,
+    42.17,
+    10.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 10599.9,
+   "mass_g_est": 6.6,
+   "solid_fraction_assumed": 0.5,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "pinion on the pin, rack between pinion and wall: must roll freely with ~0.1 mm backlash",
+   "files": {
+    "step": "outputs/step/mech_coupon_rack_bed.step",
+    "stl": "outputs/stl/mech_coupon_rack_bed.stl"
+   },
+   "checksum": {
+    "step": "1539e3ed8e505034",
+    "stl": "074c9f5d9f3d984c"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 356,
+   "stl_volume_mm3": 10599.5,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_rack",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    42.41,
+    8.38,
+    6.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 1713.0,
+   "mass_g_est": 2.1,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "m1.5 rack sample, 9 teeth",
+   "files": {
+    "step": "outputs/step/mech_coupon_rack.step",
+    "stl": "outputs/stl/mech_coupon_rack.stl"
+   },
+   "checksum": {
+    "step": "6f721e9d94908308",
+    "stl": "52f146871b099ba6"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 156,
+   "stl_volume_mm3": 1713.0,
+   "stl_bodies": 1
+  },
+  {
+   "name": "coupon_pinion",
+   "valid": true,
+   "solids": 1,
+   "bbox_print_mm": [
+    27.6,
+    27.6,
+    6.0
+   ],
+   "fits_bed": true,
+   "volume_mm3": 2421.1,
+   "mass_g_est": 3.0,
+   "solid_fraction_assumed": 1.0,
+   "quantity": 1,
+   "print_orientation": "flat",
+   "supports": "none",
+   "notes": "m1.5 z16 x+0.2 pinion sample (same profile as the turntable hub)",
+   "files": {
+    "step": "outputs/step/mech_coupon_pinion.step",
+    "stl": "outputs/stl/mech_coupon_pinion.stl"
+   },
+   "checksum": {
+    "step": "8ba7c1dcad387940",
+    "stl": "e0937690f64fe5c2"
+   },
+   "stl_watertight": true,
+   "stl_winding_consistent": true,
+   "stl_triangles": 3520,
+   "stl_volume_mm3": 2415.9,
+   "stl_bodies": 1
+  }
+ ],
+ "assembly_step": {
+  "file": "outputs/step/mech_assembly.step",
+  "checksum": "d461c2f4a221f5da",
+  "cam_deg": 0.0
+ },
+ "all_parts_ok": true,
+ "total_printed_mass_g_est": 623.0
+}

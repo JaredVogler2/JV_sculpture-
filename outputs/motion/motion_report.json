@@ -1,0 +1,571 @@
+{
+ "config_hash": "06c648105a7d4994",
+ "units": "mm, deg, N, N m",
+ "states_deg": {
+  "jared": 0.0,
+  "vogler": 90.0,
+  "qr": 45.0
+ },
+ "segments": [
+  {
+   "name": "dwell_jared",
+   "kind": "dwell",
+   "cam_start": -29.0,
+   "cam_end": 29.0,
+   "cam_span": 58.0,
+   "crank_span": 386.6666666666667,
+   "yaw_start": 0.0,
+   "yaw_end": 0.0,
+   "shutter_open_cam": [
+    -11.0,
+    11.0
+   ],
+   "shutter_open_cam_span": 22.0,
+   "shutter_open_crank_span": 146.66666666666669
+  },
+  {
+   "name": "move_jared_vogler",
+   "kind": "move",
+   "cam_start": 29.0,
+   "cam_end": 121.0,
+   "cam_span": 92.0,
+   "crank_span": 613.3333333333334,
+   "yaw_start": 0.0,
+   "yaw_end": 90.0
+  },
+  {
+   "name": "dwell_vogler",
+   "kind": "dwell",
+   "cam_start": 121.0,
+   "cam_end": 177.0,
+   "cam_span": 56.0,
+   "crank_span": 373.33333333333337,
+   "yaw_start": 90.0,
+   "yaw_end": 90.0,
+   "shutter_open_cam": [
+    139.0,
+    159.0
+   ],
+   "shutter_open_cam_span": 20.0,
+   "shutter_open_crank_span": 133.33333333333334
+  },
+  {
+   "name": "move_vogler_qr",
+   "kind": "move",
+   "cam_start": 177.0,
+   "cam_end": 219.0,
+   "cam_span": 42.0,
+   "crank_span": 280.0,
+   "yaw_start": 90.0,
+   "yaw_end": 45.0
+  },
+  {
+   "name": "dwell_qr",
+   "kind": "dwell",
+   "cam_start": 219.0,
+   "cam_end": 277.0,
+   "cam_span": 58.0,
+   "crank_span": 386.6666666666667,
+   "yaw_start": 45.0,
+   "yaw_end": 45.0,
+   "shutter_open_cam": [
+    237.0,
+    259.0
+   ],
+   "shutter_open_cam_span": 22.0,
+   "shutter_open_crank_span": 146.66666666666669
+  },
+  {
+   "name": "move_qr_jared",
+   "kind": "move",
+   "cam_start": 277.0,
+   "cam_end": 331.0,
+   "cam_span": 54.0,
+   "crank_span": 360.0,
+   "yaw_start": 45.0,
+   "yaw_end": 0.0
+  }
+ ],
+ "crank_turns_per_cycle": 6.6667,
+ "mass_estimate_g": {
+  "base_shell": 76.1,
+  "mid_plate": 77.2,
+  "deck": 62.6,
+  "cam": 88.1,
+  "turntable": 41.0,
+  "rack_slider": 7.8,
+  "spacer_a": 0.8,
+  "spacer_b": 0.1,
+  "magnet_cap": 0.7,
+  "idler_gear": 5.8,
+  "crank_shaft": 5.7,
+  "crank_knob": 4.5,
+  "shutter_follower": 3.5,
+  "vane_shaft": 6.8,
+  "shutter_vane": 4.4,
+  "rod_trunnion": 0.6,
+  "rail_a": 21.5,
+  "rail_b": 19.2,
+  "mast_sled": 41.1,
+  "mast_column": 31.9,
+  "led_carriage": 13.9,
+  "led_head": 6.8,
+  "snoot": 6.6,
+  "aperture_plate_2p0": 1.0,
+  "aperture_plate_2p6": 1.0,
+  "aperture_plate_3p0": 1.0,
+  "aperture_plate_3p6": 1.0,
+  "screen_foot": 21.9,
+  "coupon_clearance_plate": 7.6,
+  "coupon_clearance_plug": 2.7,
+  "coupon_bearing": 10.4,
+  "coupon_magnet": 6.4,
+  "coupon_fasteners": 7.6,
+  "coupon_rack_bed": 6.6,
+  "coupon_rack": 2.1,
+  "coupon_pinion": 3.0
+ },
+ "physical_tests": {
+  "100-cycle crank wear screen": "PHYSICAL_TEST_REQUIRED",
+  "measured dwell repeatability (+/- deg) at the three detents": "PHYSICAL_TEST_REQUIRED",
+  "measured crank torque": "PHYSICAL_TEST_REQUIRED",
+  "detent strength / magnet polarity check": "PHYSICAL_TEST_REQUIRED",
+  "shutter light leak in a dark room": "PHYSICAL_TEST_REQUIRED",
+  "print-fit coupons (clearance, bearing, magnet, rack)": "PHYSICAL_TEST_REQUIRED"
+ },
+ "checks": {
+  "cam_segments_sum_360": {
+   "status": "PASS",
+   "value": 360.0
+  },
+  "dwell_angles_exact": {
+   "status": "PASS",
+   "value": {
+    "jared": 0.0,
+    "vogler": 0.0,
+    "qr": 0.0
+   },
+   "limit": 0.0,
+   "note": "cam-defined output angle inside each shutter-open window"
+  },
+  "follower_travel_matches_R_dtheta": {
+   "status": "PASS",
+   "value": 18.8496,
+   "limit": 18.8496,
+   "note": "travel = R_pitch * delta_theta"
+  },
+  "pressure_angle_main": {
+   "status": "PASS",
+   "value": 28.54,
+   "limit": 30.0
+  },
+  "pressure_angle_shutter": {
+   "status": "PASS",
+   "value": 29.54,
+   "limit": 30.0
+  },
+  "undercut_free_main": {
+   "status": "PASS",
+   "value": {
+    "min_convex_radius": 16.78,
+    "min_concave_radius": 34.26
+   },
+   "limit": 4.0,
+   "note": "pitch-curve radius of curvature must exceed roller radius + 1 mm"
+  },
+  "undercut_free_shutter": {
+   "status": "PASS",
+   "value": {
+    "min_convex_radius": 7.47,
+    "min_concave_radius": 9.13
+   },
+   "limit": 4.0
+  },
+  "shutter_closed_during_motion": {
+   "status": "PASS",
+   "value": 0.0,
+   "limit": 0.0
+  },
+  "shutter_guard_both_sides": {
+   "status": "PASS",
+   "value": 2.95,
+   "limit": 3.0,
+   "note": "minimum cam angle between any shutter opening and any output motion (symmetric: forward and reverse cranking)"
+  },
+  "shutter_open_windows": {
+   "status": "PASS",
+   "value": {
+    "dwell_jared": {
+     "cam_deg": 22.0,
+     "crank_deg": 146.7
+    },
+    "dwell_vogler": {
+     "cam_deg": 20.0,
+     "crank_deg": 133.3
+    },
+    "dwell_qr": {
+     "cam_deg": 22.0,
+     "crank_deg": 146.7
+    }
+   },
+   "limit": 12.0,
+   "note": "fully open window per state"
+  },
+  "stack_levels": {
+   "status": "PASS",
+   "value": {
+    "platter_clears_deck": true,
+    "slider_inside_pinion_face": true,
+    "slider_clears_mid": true,
+    "mid_clears_cam": true,
+    "hub_clears_recess": true,
+    "cam_bearing_inside_cam": true,
+    "follower_layer": true,
+    "bolt_end_inside_nut": true
+   }
+  },
+  "drive_gears_mesh": {
+   "status": "PASS",
+   "value": {
+    "interference_mm2": 0.0,
+    "min_flank_gap_mm": 0.1051
+   },
+   "note": "cam z80 / idler z22 / crank z12 (x=+0.35), m1.5, sampled over 3 tooth pitches"
+  },
+  "crank_pinion_undercut_free": {
+   "status": "PASS",
+   "value": {
+    "teeth": 12,
+    "min_teeth": 11.11,
+    "tip_land_mm": 0.508
+   }
+  },
+  "rack_pinion_mesh": {
+   "status": "PASS",
+   "value": {
+    "interference_mm2": 0.0,
+    "min_flank_gap_mm": 0.0705
+   },
+   "note": "pinion z16 x=+0.2 on a standard rack, full 0..90 deg travel"
+  },
+  "pinion_undercut_free": {
+   "status": "PASS",
+   "value": {
+    "teeth": 16,
+    "min_teeth": 13.68
+   }
+  },
+  "rack_engagement_margin": {
+   "status": "PASS",
+   "value": {
+    "pitches_beyond_low_end": 2.5,
+    "pitches_beyond_high_end": 2.5
+   },
+   "limit": 1.5
+  },
+  "rack_contact_ratio": {
+   "status": "PASS",
+   "value": 1.662,
+   "limit": 1.2
+  },
+  "crank_ratio": {
+   "status": "PASS",
+   "value": {
+    "cam_teeth": 80,
+    "crank_teeth": 12,
+    "crank_turns_per_cycle": 6.667
+   }
+  },
+  "detent_accuracy_estimate": {
+   "status": "PASS",
+   "value": {
+    "friction_dead_band_deg": 0.232,
+    "neighbour_bias_deg": 0.002,
+    "pocket_tolerance_deg_per_0p1mm": 0.122
+   },
+   "limit": 0.3,
+   "note": "dead band = bearing drag / detent stiffness; PHYSICAL_TEST_REQUIRED"
+  },
+  "detent_strength": {
+   "status": "PASS",
+   "value": {
+    "air_gap_between_magnets": 6.0,
+    "axial_attraction_N": 3.6454,
+    "peak_detent_torque_Nm": 0.0836,
+    "stiffness_jared_Nm_per_rad": 0.987,
+    "equilibrium_offset_jared_deg": 0.002,
+    "stiffness_qr_Nm_per_rad": 0.9895,
+    "equilibrium_offset_qr_deg": 0.0,
+    "stiffness_vogler_Nm_per_rad": 0.987,
+    "equilibrium_offset_vogler_deg": -0.002
+   },
+   "limit": [
+    0.03,
+    0.15
+   ],
+   "note": "Coulombian surface-charge model, Br from config; felt but far below drive capability"
+  },
+  "free_play_covers_cam_error": {
+   "status": "PASS",
+   "value": {
+    "free_play_moving_deg": 1.0742958658702935,
+    "free_play_dwell_deg": 1.3130282805081366,
+    "error_per_0p1mm_cam_radius_deg": 0.477464829275686,
+    "error_per_0p1mm_rack_pitch_deg": 0.477464829275686,
+    "cam_radius_error_absorbed_mm": 0.275
+   },
+   "limit": 0.2,
+   "note": "groove clearance + rack backlash let the magnets, not the cam, set the dwell angle for cam radius errors up to this value"
+  },
+  "yaw_window_without_detent": {
+   "status": "INFO",
+   "value": 1.313,
+   "limit": 1.0,
+   "note": "+/- free play at a dwell if the magnets were omitted; with detents the angle is the detent accuracy above"
+  },
+  "hand_torque": {
+   "status": "PASS",
+   "value": {
+    "assumed_total_yaw_inertia_kgm2": 0.0006,
+    "cam_speed_rad_s": 0.9425,
+    "peak_output_accel_rad_s2": 7.4958,
+    "peak_inertial_torque_Nm": 0.0043,
+    "peak_detent_load_Nm": 0.0836,
+    "peak_rack_force_N": 8.0962,
+    "peak_follower_force_N": 9.3296,
+    "peak_cam_torque_Nm": 0.2085,
+    "peak_crank_torque_Nm": 0.0389,
+    "peak_crank_torque_at_cam_deg": 78.9,
+    "mean_crank_torque_Nm": 0.008,
+    "hand_force_at_finger_pin_N": 4.3269,
+    "hand_force_at_knob_rim_N": 2.7816,
+    "guide_jam_margin_min": 0.8083
+   },
+   "limit": 0.15,
+   "note": "peak crank torque; analytical estimate (inertia + detent + friction), PHYSICAL_TEST_REQUIRED"
+  },
+  "guide_cannot_jam": {
+   "status": "PASS",
+   "value": 0.808,
+   "limit": 0.5,
+   "note": "1 - mu * k_geo * tan(pressure angle) for the rack slider guide"
+  },
+  "rack_tooth_strength": {
+   "status": "PASS",
+   "value": {
+    "peak_force_N": 8.1,
+    "allowable_N": 45.0
+   },
+   "note": "Lewis bending, Y = 0.30, 80 % of face width engaged, safety factor 4"
+  },
+  "motion_law": {
+   "status": "INFO",
+   "value": {
+    "selected": "quintic",
+    "peak_velocity_coeff": 1.875,
+    "peak_accel_coeff": 5.7735,
+    "cycloidal_velocity_coeff": 2.0,
+    "cycloidal_accel_coeff": 6.2832
+   },
+   "note": "quintic 3-4-5 has the lower peak velocity => lower pressure angle for the same cam"
+  },
+  "shutter_closed_blocks_all_direct_rays": {
+   "status": "PASS",
+   "value": {
+    "blocked_fraction": 1.0,
+    "min_lateral_overlap_mm": 2.83,
+    "min_vertical_overlap_mm": 7.91
+   },
+   "limit": 1.0,
+   "note": "rays from the 3.0 mm source through the snoot field stop; LED height -15 / 0 / +15 mm"
+  },
+  "shutter_open_clears_light_cone": {
+   "status": "PASS",
+   "value": {
+    "obstructed_fraction": 0.0,
+    "min_clearance_mm": 5.55
+   },
+   "limit": 0.0
+  },
+  "shutter_linkage_play_vs_margin": {
+   "status": "PASS",
+   "value": {
+    "play_at_vane_pm_mm": 1.46,
+    "closed_lateral_overlap_mm": 2.83,
+    "open_clearance_mm": 5.55
+   },
+   "note": "+/- (0.3 mm groove clearance + 0.2 mm joints) / 2, amplified by vane_r / crank_r"
+  },
+  "shutter_vane_hub_below_field": {
+   "status": "PASS",
+   "value": {
+    "hub_top_z": 62.0,
+    "field_lower_edge_z": 69.77
+   }
+  },
+  "shutter_geometry": {
+   "status": "INFO",
+   "value": {
+    "swing_deg": 30.11,
+    "vane_r": 45.0,
+    "vane_w": 26.0,
+    "post_xy": [
+     -236.19,
+     6.0
+    ],
+    "vane_centre_closed": [
+     -280.79,
+     -0.0
+    ],
+    "vane_centre_open": [
+     -277.78,
+     23.18
+    ],
+    "snoot_opening_yz": [
+     -5.94,
+     5.94,
+     -6.34,
+     4.06
+    ]
+   }
+  },
+  "cam_wall_thickness": {
+   "status": "PASS",
+   "value": {
+    "top_groove_to_centre_recess": 12.299999999999997,
+    "top_groove_to_gear_root": 4.075444078461231,
+    "bottom_groove_to_gear_root": 2.5749999999999957,
+    "bottom_groove_to_bearing_pocket": 34.24999999999999,
+    "web_between_grooves": 3.5999999999999996,
+    "gear_tip_r": 61.5,
+    "gear_root_r": 58.125
+   },
+   "limit": {
+    "wall": 2.5,
+    "web": 3.0
+   }
+  },
+  "keepout_platter_radius": {
+   "status": "PASS",
+   "value": 60.0,
+   "limit": 60.0
+  },
+  "keepout_platter_top_is_z0": {
+   "status": "PASS",
+   "value": {
+    "platter_top": 0.0,
+    "bolt_head_top": -0.7
+   }
+  },
+  "keepout_screen_side_height": {
+   "status": "PASS",
+   "value": -7.0,
+   "limit": -4.0,
+   "note": "highest base point for x > 0, |y| < 60 (platter excluded)"
+  },
+  "keepout_nothing_above_platter_plane": {
+   "status": "PASS",
+   "value": -7.0,
+   "limit": 0.0,
+   "note": "all base parts except the crank, within r < 100"
+  },
+  "keepout_crank_outside_sculpture_sweep": {
+   "status": "PASS",
+   "value": 84.29,
+   "limit": 84.0,
+   "note": "closest point of the knob / finger pin to the turntable axis"
+  },
+  "keepout_crank_top_height": {
+   "status": "PASS",
+   "value": 20.5,
+   "limit": 25.0
+  },
+  "keepout_crank_led_side": {
+   "status": "PASS",
+   "value": -55.5,
+   "limit": -40.0
+  },
+  "keepout_crank_lateral_offset": {
+   "status": "DEVIATION",
+   "value": 55.52,
+   "limit": 70.0,
+   "note": "requested |y| > 70; a 12-tooth pinion needs 12.5 mm to the wall, so the 28 mm knob spans |y| 55.5..83.5.  Its shadow still falls outside the image (see knob_shadow_outside_image)."
+  },
+  "keepout_knob_shadow_outside_image": {
+   "status": "PASS",
+   "value": {
+    "min_lateral_on_screen_mm": 131.5,
+    "max_height_on_screen_mm": -71.2
+   },
+   "limit": {
+    "plinth_shadow_half_width_mm": 116.9,
+    "platter_shadow_top_mm": -48.6
+   },
+   "note": "knob shadow must miss the image: beyond the plinth shadow laterally or below the platter shadow line"
+  },
+  "interference_3d": {
+   "status": "PASS",
+   "value": {
+    "worst_mm3": 0.005,
+    "pairs_checked": 287,
+    "cam_degs": [
+     0.0,
+     20.0,
+     50.0,
+     75.0,
+     100.0,
+     149.0,
+     200.0,
+     248.0,
+     300.0
+    ],
+    "interferences": []
+   },
+   "limit": 0.5,
+   "note": "CadQuery boolean intersections of neighbouring parts"
+  },
+  "hard_stops": {
+   "status": "PASS",
+   "value": {
+    "free_at_overtravel_minus_0p5deg_mm3": 0.0,
+    "contact_at_overtravel_plus_1deg_mm3": 0.865,
+    "stop_angles_deg": [
+     -4.2,
+     94.2
+    ]
+   },
+   "note": "hub key against the ends of the deck relief; rack keeps >= 2 teeth of margin at the stops"
+  },
+  "parts_valid_single_solid_fit_bed": {
+   "status": "PASS",
+   "value": {
+    "parts": 36,
+    "failing": []
+   },
+   "limit": [
+    180.0,
+    180.0,
+    180.0
+   ]
+  }
+ },
+ "summary": {
+  "pass": 40,
+  "fail": 0,
+  "info": 4,
+  "failed_checks": [],
+  "status": "PASS",
+  "release": "simulated (kinematics + CAD); not physically validated"
+ },
+ "files": {
+  "motion_table": "outputs/motion/motion_table.csv",
+  "plots": [
+   "outputs/motion/timing_chart.png",
+   "outputs/motion/pressure_angle.png",
+   "outputs/motion/cam_profiles.png",
+   "outputs/motion/crank_torque.png",
+   "outputs/motion/detent_torque.png"
+  ],
+  "gif": "outputs/motion/motion_preview.gif"
+ }
+}

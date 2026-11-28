@@ -1,0 +1,428 @@
+{
+ "bed_mm": [
+  180.0,
+  180.0,
+  180.0
+ ],
+ "plates": [
+  [
+   {
+    "name": "mech_rail_a",
+    "w": 173.0,
+    "d": 60.0,
+    "h": 16.5,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_rail_b",
+    "w": 160.0,
+    "d": 40.0,
+    "h": 11.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 68.0
+   },
+   {
+    "name": "mech_mast_column",
+    "w": 154.0,
+    "d": 20.0,
+    "h": 14.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 113.0
+   },
+   {
+    "name": "mech_mast_sled",
+    "w": 127.8,
+    "d": 31.4,
+    "h": 102.4,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 138.0
+   },
+   {
+    "name": "mech_coupon_clearance_plug",
+    "w": 8.0,
+    "d": 38.0,
+    "h": 16.0,
+    "group": "calibration / small",
+    "x": 168.0,
+    "y": 68.0
+   },
+   {
+    "name": "mech_shutter_follower",
+    "w": 35.6,
+    "d": 16.0,
+    "h": 7.5,
+    "group": "mechanism",
+    "x": 135.8,
+    "y": 138.0
+   },
+   {
+    "name": "mech_spacer_a",
+    "w": 11.5,
+    "d": 11.5,
+    "h": 13.0,
+    "group": "mechanism",
+    "x": 162.0,
+    "y": 113.0
+   }
+  ],
+  [
+   {
+    "name": "mech_base_shell",
+    "w": 170.0,
+    "d": 170.0,
+    "h": 42.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   }
+  ],
+  [
+   {
+    "name": "mech_deck",
+    "w": 170.0,
+    "d": 170.0,
+    "h": 17.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   }
+  ],
+  [
+   {
+    "name": "mech_mid_plate",
+    "w": 163.2,
+    "d": 163.2,
+    "h": 2.5,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   }
+  ],
+  [
+   {
+    "name": "mech_cam",
+    "w": 123.0,
+    "d": 123.0,
+    "h": 16.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_vane_shaft",
+    "w": 112.5,
+    "d": 16.1,
+    "h": 7.3,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 131.0
+   },
+   {
+    "name": "mech_screen_foot #1",
+    "w": 42.0,
+    "d": 70.0,
+    "h": 22.0,
+    "group": "mechanism",
+    "x": 131.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_coupon_rack",
+    "w": 42.4,
+    "d": 8.4,
+    "h": 6.0,
+    "group": "calibration / small",
+    "x": 120.5,
+    "y": 131.0
+   },
+   {
+    "name": "mech_aperture_plate_2p0",
+    "w": 32.0,
+    "d": 24.8,
+    "h": 1.0,
+    "group": "calibration / small",
+    "x": 3.0,
+    "y": 152.2
+   },
+   {
+    "name": "mech_aperture_plate_2p6",
+    "w": 32.0,
+    "d": 24.8,
+    "h": 1.0,
+    "group": "calibration / small",
+    "x": 40.0,
+    "y": 152.2
+   },
+   {
+    "name": "mech_aperture_plate_3p0",
+    "w": 32.0,
+    "d": 24.8,
+    "h": 1.0,
+    "group": "calibration / small",
+    "x": 77.0,
+    "y": 152.2
+   },
+   {
+    "name": "mech_aperture_plate_3p6",
+    "w": 32.0,
+    "d": 24.8,
+    "h": 1.0,
+    "group": "calibration / small",
+    "x": 114.0,
+    "y": 152.2
+   },
+   {
+    "name": "mech_crank_shaft",
+    "w": 22.1,
+    "d": 22.1,
+    "h": 45.0,
+    "group": "mechanism",
+    "x": 151.0,
+    "y": 152.2
+   },
+   {
+    "name": "mech_rod_trunnion",
+    "w": 9.0,
+    "d": 9.0,
+    "h": 10.5,
+    "group": "mechanism",
+    "x": 167.9,
+    "y": 131.0
+   }
+  ],
+  [
+   {
+    "name": "sculpture_cap",
+    "w": 119.9,
+    "d": 120.4,
+    "h": 26.6,
+    "group": "sculpture",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_coupon_bearing",
+    "w": 96.0,
+    "d": 34.0,
+    "h": 9.0,
+    "group": "calibration / small",
+    "x": 3.0,
+    "y": 128.4
+   },
+   {
+    "name": "mech_shutter_vane",
+    "w": 70.0,
+    "d": 26.0,
+    "h": 57.8,
+    "group": "mechanism",
+    "x": 104.0,
+    "y": 128.4
+   },
+   {
+    "name": "mech_screen_foot #2",
+    "w": 42.0,
+    "d": 70.0,
+    "h": 22.0,
+    "group": "mechanism",
+    "x": 127.9,
+    "y": 3.0
+   }
+  ],
+  [
+   {
+    "name": "mech_turntable",
+    "w": 120.0,
+    "d": 120.0,
+    "h": 33.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_coupon_clearance_plate",
+    "w": 79.0,
+    "d": 36.0,
+    "h": 6.0,
+    "group": "calibration / small",
+    "x": 3.0,
+    "y": 128.0
+   },
+   {
+    "name": "mech_coupon_fasteners",
+    "w": 70.0,
+    "d": 26.0,
+    "h": 8.0,
+    "group": "calibration / small",
+    "x": 87.0,
+    "y": 128.0
+   },
+   {
+    "name": "mech_rack_slider",
+    "w": 26.1,
+    "d": 68.6,
+    "h": 11.7,
+    "group": "mechanism",
+    "x": 128.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_led_head",
+    "w": 17.4,
+    "d": 47.0,
+    "h": 46.0,
+    "group": "mechanism",
+    "x": 159.1,
+    "y": 3.0
+   },
+   {
+    "name": "mech_magnet_cap #1",
+    "w": 13.0,
+    "d": 26.0,
+    "h": 2.0,
+    "group": "mechanism",
+    "x": 162.0,
+    "y": 128.0
+   }
+  ],
+  [
+   {
+    "name": "sculpture_plinth",
+    "w": 116.1,
+    "d": 116.1,
+    "h": 88.0,
+    "group": "sculpture",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_coupon_magnet",
+    "w": 66.0,
+    "d": 34.0,
+    "h": 6.2,
+    "group": "calibration / small",
+    "x": 3.0,
+    "y": 124.1
+   },
+   {
+    "name": "mech_snoot",
+    "w": 50.0,
+    "d": 50.0,
+    "h": 18.1,
+    "group": "mechanism",
+    "x": 124.1,
+    "y": 3.0
+   },
+   {
+    "name": "mech_led_carriage",
+    "w": 45.5,
+    "d": 32.0,
+    "h": 24.0,
+    "group": "mechanism",
+    "x": 74.0,
+    "y": 124.1
+   },
+   {
+    "name": "mech_crank_knob",
+    "w": 27.9,
+    "d": 28.0,
+    "h": 26.0,
+    "group": "mechanism",
+    "x": 124.5,
+    "y": 124.1
+   },
+   {
+    "name": "mech_magnet_cap #2",
+    "w": 13.0,
+    "d": 26.0,
+    "h": 2.0,
+    "group": "mechanism",
+    "x": 157.4,
+    "y": 124.1
+   },
+   {
+    "name": "mech_spacer_b",
+    "w": 11.5,
+    "d": 11.5,
+    "h": 2.0,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 163.1
+   }
+  ],
+  [
+   {
+    "name": "sculpture_lattice",
+    "w": 87.5,
+    "d": 79.4,
+    "h": 3.0,
+    "group": "sculpture",
+    "x": 3.0,
+    "y": 3.0
+   },
+   {
+    "name": "mech_coupon_rack_bed",
+    "w": 64.0,
+    "d": 42.2,
+    "h": 10.0,
+    "group": "calibration / small",
+    "x": 95.5,
+    "y": 3.0
+   },
+   {
+    "name": "mech_idler_gear",
+    "w": 36.0,
+    "d": 35.8,
+    "h": 16.2,
+    "group": "mechanism",
+    "x": 3.0,
+    "y": 87.4
+   },
+   {
+    "name": "mech_coupon_pinion",
+    "w": 27.6,
+    "d": 27.6,
+    "h": 6.0,
+    "group": "calibration / small",
+    "x": 44.0,
+    "y": 87.4
+   },
+   {
+    "name": "mech_magnet_cap #3",
+    "w": 13.0,
+    "d": 26.0,
+    "h": 2.0,
+    "group": "mechanism",
+    "x": 76.6,
+    "y": 87.4
+   },
+   {
+    "name": "mech_magnet_cap #4",
+    "w": 13.0,
+    "d": 26.0,
+    "h": 2.0,
+    "group": "mechanism",
+    "x": 94.6,
+    "y": 87.4
+   }
+  ]
+ ],
+ "plate_count": 9,
+ "largest_footprint": {
+  "part": "mech_rail_a",
+  "mm": [
+   173.0,
+   60.0
+  ]
+ },
+ "tallest_part": {
+  "part": "mech_mast_sled",
+  "mm": 102.4
+ },
+ "all_parts_fit_bed": true,
+ "note": "bounding-box shelf packing in the documented print orientations; plates can be merged or split freely - every part is an independent print"
+}
