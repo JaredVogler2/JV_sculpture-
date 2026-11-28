@@ -1,6 +1,6 @@
 {
  "units": "mm",
- "config_hash": "aed3aaafc1744733",
+ "config_hash": "c61b52c4aa2bf315",
  "decoders": {
   "cv2_aruco": true,
   "cv2_std": true,
@@ -46,7 +46,7 @@
    "image_offset_axis_plane_mm": -8.75767697972907,
    "stroke_width_axis_plane_mm": {
     "min": 0.7000000000000001,
-    "median": 4.7397254663223665,
+    "median": 4.738143096192854,
     "max": 6.191122676865643
    },
    "mask_shape": [
@@ -778,6 +778,187 @@
    "cv2_std": false,
    "zxing": false,
    "zbar": true
+  },
+  "capacity_table": [
+   {
+    "version": 1,
+    "ecc": "L",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"1\"Proposal: version 2"
+   },
+   {
+    "version": 1,
+    "ecc": "M",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"1\"Proposal: version 2"
+   },
+   {
+    "version": 1,
+    "ecc": "Q",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"1\"Proposal: version 3"
+   },
+   {
+    "version": 1,
+    "ecc": "H",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"1\"Proposal: version 3"
+   },
+   {
+    "version": 2,
+    "ecc": "L",
+    "fits": true,
+    "mode": "byte",
+    "modules": 25
+   },
+   {
+    "version": 2,
+    "ecc": "M",
+    "fits": true,
+    "mode": "byte",
+    "modules": 25
+   },
+   {
+    "version": 2,
+    "ecc": "Q",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"2\"Proposal: version 3"
+   },
+   {
+    "version": 2,
+    "ecc": "H",
+    "fits": false,
+    "reason": "The provided data does not fit into version \"2\"Proposal: version 3"
+   },
+   {
+    "version": 3,
+    "ecc": "L",
+    "fits": true,
+    "mode": "byte",
+    "modules": 29
+   },
+   {
+    "version": 3,
+    "ecc": "M",
+    "fits": true,
+    "mode": "byte",
+    "modules": 29
+   },
+   {
+    "version": 3,
+    "ecc": "Q",
+    "fits": true,
+    "mode": "byte",
+    "modules": 29
+   },
+   {
+    "version": 3,
+    "ecc": "H",
+    "fits": true,
+    "mode": "byte",
+    "modules": 29
+   },
+   {
+    "version": 1,
+    "ecc": "L",
+    "fits": true,
+    "mode": "alphanumeric",
+    "modules": 21,
+    "payload": "HTTPS://JAREDVOGLER.COM",
+    "rejected": "upper-case alphanumeric payload is not the exact required string"
+   }
+  ]
+ },
+ "font_comparison": [
+  {
+   "font": "DejaVu Sans Bold",
+   "file": "assets/fonts/DejaVuSans-Bold.ttf",
+   "JARED": {
+    "natural_width_mm": 98.9,
+    "x_scale": 1.052,
+    "tracking_mm": -0.0,
+    "min_gap_mm": 2.93,
+    "median_stroke_mm": 4.94
+   },
+   "VOGLER": {
+    "natural_width_mm": 129.9,
+    "x_scale": 0.86,
+    "tracking_mm": -1.55,
+    "min_gap_mm": 0.93,
+    "median_stroke_mm": 4.38
+   }
+  },
+  {
+   "font": "Inter Black",
+   "file": "assets/fonts/Inter-Black.otf",
+   "JARED": {
+    "natural_width_mm": 96.4,
+    "x_scale": 1.06,
+    "tracking_mm": 0.45,
+    "min_gap_mm": 2.27,
+    "median_stroke_mm": 5.34
+   },
+   "VOGLER": {
+    "natural_width_mm": 119.4,
+    "x_scale": 0.871,
+    "tracking_mm": 0.0,
+    "min_gap_mm": 1.72,
+    "median_stroke_mm": 5.0
+   }
+  },
+  {
+   "font": "Inter Bold",
+   "file": "assets/fonts/Inter-Bold.otf",
+   "JARED": {
+    "natural_width_mm": 93.5,
+    "x_scale": 1.06,
+    "tracking_mm": 1.23,
+    "min_gap_mm": 3.89,
+    "median_stroke_mm": 4.16
+   },
+   "VOGLER": {
+    "natural_width_mm": 117.0,
+    "x_scale": 0.889,
+    "tracking_mm": -0.0,
+    "min_gap_mm": 2.36,
+    "median_stroke_mm": 3.86
+   }
+  },
+  {
+   "font": "Inter ExtraBold",
+   "file": "assets/fonts/Inter-ExtraBold.otf",
+   "JARED": {
+    "natural_width_mm": 94.9,
+    "x_scale": 1.06,
+    "tracking_mm": 0.86,
+    "min_gap_mm": 3.11,
+    "median_stroke_mm": 4.74
+   },
+   "VOGLER": {
+    "natural_width_mm": 118.1,
+    "x_scale": 0.88,
+    "tracking_mm": 0.0,
+    "min_gap_mm": 2.05,
+    "median_stroke_mm": 4.42
+   }
+  },
+  {
+   "font": "Liberation Sans Bold",
+   "file": "assets/fonts/LiberationSans-Bold.ttf",
+   "JARED": {
+    "natural_width_mm": 101.7,
+    "x_scale": 1.022,
+    "tracking_mm": 0.0,
+    "min_gap_mm": 2.73,
+    "median_stroke_mm": 3.79
+   },
+   "VOGLER": {
+    "natural_width_mm": 128.1,
+    "x_scale": 0.86,
+    "tracking_mm": -1.23,
+    "min_gap_mm": 0.95,
+    "median_stroke_mm": 3.57
+   }
   }
- }
+ ]
 }

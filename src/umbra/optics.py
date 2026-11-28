@@ -64,7 +64,8 @@ def project(points: np.ndarray, yaw_deg: float, lay: Layout, src_offset=(0.0, 0.
         p = p @ pose[:3, :3].T + pose[:3, 3]
     pf = p @ rz(yaw_deg).T
     s = lay.source + np.asarray(src_offset, dtype=np.float64)
-    lam = (lay.L2 - s[0]) / (pf[:, 0] - s[0])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lam = (lay.L2 - s[0]) / (pf[:, 0] - s[0])
     ys = s[1] + (pf[:, 1] - s[1]) * lam
     zs = s[2] + (pf[:, 2] - s[2]) * lam
     return -ys, zs

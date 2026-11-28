@@ -178,6 +178,15 @@ def boss_centres(cfg, lay: Layout) -> list[np.ndarray]:
     return out
 
 
+def boss_polys(cfg, lay: Layout) -> list[Polygon]:
+    """Boss outlines as squares aligned with the QR frame (so the two far bosses keep
+    their full clearance from the QR ray bundle)."""
+    b = float(cfg.sculpture.boss) / 2.0
+    eh, th = lay.qr_axes()
+    return [Polygon([c + b * (sa * eh + sb * th) for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            for c in boss_centres(cfg, lay)]
+
+
 def build_plinth(cfg, lay: Layout, mount: dict | None = None) -> cq.Workplane:
     from ..layout import _halfplane
     s = cfg.sculpture
@@ -189,8 +198,7 @@ def build_plinth(cfg, lay: Layout, mount: dict | None = None) -> cq.Workplane:
     e_cut = lay.e_f - lay.d_L - c
     shell_region = k_n.intersection(_halfplane(eh[0], eh[1], -e_cut))    # e <= e_cut
     ring = k_n.difference(k_n.buffer(-wall, join_style=2)).intersection(shell_region)
-    bosses = [Polygon(ctr + np.array([[-b, -b], [b, -b], [b, b], [-b, b]]) / 2.0) for ctr in boss_centres(cfg, lay)]
-    walls2d = unary_union([ring] + [bp.intersection(shell_region) for bp in bosses])
+    walls2d = unary_union([ring] + [bp.intersection(shell_region) for bp in boss_polys(cfg, lay)])
     floor2d = k_n.intersection(_halfplane(eh[0], eh[1], -(lay.e_f + lip)))
     body = _extrude(floor2d, 0.0, lay.z_floor)
     body = body.union(_extrude(walls2d, lay.z_floor - 0.01, lay.z_slab), clean=False)

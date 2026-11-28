@@ -18,7 +18,9 @@ project:
 # Positive yaw = counter-clockwise seen from above; p_fixed = Rz(yaw) p_body.
 optics:
   source_distance: 300.0       # L1, emitter to turntable axis
-  screen_distance: 300.0       # L2, axis to screen (free: only scales/blur)
+  screen_distance: 250.0       # L2, axis to screen.  Free parameter (only scales the picture and
+                               # its penumbra); 250 keeps the whole QR quiet zone above the
+                               # table top on a card standing next to the base
   source_height: auto          # auto = text baseline height (slab top)
   emitter:
     shape: square              # square | disc

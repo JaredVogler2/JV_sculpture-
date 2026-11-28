@@ -102,5 +102,48 @@ def export_targets(cfg: Cfg, outdir: str | Path = "assets/targets", px: float = 
         "baseline_decode_stencil_unblurred": decode_flags(cv2.resize(padded, None, fx=0.25, fy=0.25,
                                                                      interpolation=cv2.INTER_AREA), q.payload),
     }
+    meta["qr"]["capacity_table"] = qr_capacity_table(q.payload)
+    meta["font_comparison"] = font_comparison(cfg)
     (out / "metadata.json").write_text(json.dumps(meta, indent=1, default=lambda x: float(x)))
     return meta
+
+
+def qr_capacity_table(payload: str) -> list[dict]:
+    """Which (version, ECC) pairs can hold the exact payload (byte mode)."""
+    rows = []
+    for version in (1, 2, 3):
+        for ecc in "LMQH":
+            try:
+                s = segno.make(payload, version=version, error=ecc.lower(), micro=False, boost_error=False)
+                rows.append({"version": version, "ecc": ecc, "fits": True, "mode": s.mode,
+                             "modules": 17 + 4 * version})
+            except Exception as exc:
+                rows.append({"version": version, "ecc": ecc, "fits": False, "reason": str(exc)[:80]})
+    up = payload.upper()
+    try:
+        s = segno.make(up, version=1, error="l", micro=False, boost_error=False)
+        rows.append({"version": 1, "ecc": "L", "fits": True, "mode": s.mode, "modules": 21,
+                     "payload": up, "rejected": "upper-case alphanumeric payload is not the exact required string"})
+    except Exception:
+        pass
+    return rows
+
+
+def font_comparison(cfg: Cfg) -> list[dict]:
+    """Fit both words with every vendored font at the configured box (evidence for the font choice)."""
+    from .glyphs import font_info, layout_word
+
+    lay = compute_layout(cfg)
+    rows = []
+    for f in sorted(resolve_path("assets/fonts").glob("*.[ot]tf")):
+        rel = f"assets/fonts/{f.name}"
+        row = {"font": font_info(rel)["full_name"], "file": rel}
+        for word in (cfg.text.jared, cfg.text.vogler):
+            nat = layout_word(word, rel, lay.cap, None)
+            fit = layout_word(word, rel, lay.cap, lay.width, tuple(cfg.text.x_scale_limits), float(cfg.text.flatten_tol))
+            st = stroke_stats(fit.union)
+            row[word] = {"natural_width_mm": round(nat.width, 1), "x_scale": round(fit.x_scale, 3),
+                         "tracking_mm": round(fit.tracking, 2), "min_gap_mm": round(fit.min_gap, 2),
+                         "median_stroke_mm": round(st["median"], 2)}
+        rows.append(row)
+    return rows

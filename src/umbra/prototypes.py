@@ -27,9 +27,7 @@ def build_riser(cfg: Cfg, lay: Layout) -> cq.Workplane:
     """Thin-walled tube with the plinth outline; carries the cap at the design height."""
     wall = 1.6
     ring = lay.plinth.difference(lay.plinth.buffer(-wall, join_style=2))
-    b = float(cfg.sculpture.boss)
-    bosses = [Polygon(c + np.array([[-b, -b], [b, -b], [b, b], [-b, b]]) / 2.0).intersection(lay.plinth)
-              for c in sc.boss_centres(cfg, lay)]
+    bosses = [bp.intersection(lay.plinth) for bp in sc.boss_polys(cfg, lay)]
     body = sc._extrude(unary_union([ring] + bosses), 0.0, lay.z_slab)
     pilot, depth = float(cfg.sculpture.lid_screw.pilot), float(cfg.sculpture.lid_screw.depth)
     for c in sc.boss_centres(cfg, lay):

@@ -139,3 +139,26 @@ def crop_text_band(img8: np.ndarray, lay: Layout, grid: ScreenGrid, pad: float =
     rows = np.nonzero((v > lay.h_s + 0.5) & (v < lay.h_s + lay.cap * lay.M0 + pad))[0]
     band = img8[rows.min():rows.max() + 1]
     return cv2.copyMakeBorder(band, 30, 30, 30, 30, cv2.BORDER_CONSTANT, value=int(band.max()))
+
+
+def registered_iou(dark: np.ndarray, tgt: np.ndarray, max_shift_px: int = 40) -> tuple[float, tuple[int, int]]:
+    """IoU after the best rigid image translation (separates "image moved" from "image degraded").
+
+    A lateral LED offset mostly translates the whole picture on the screen; that is
+    not a legibility loss.  Returns (best IoU, (dy, dx) shift of ``dark`` in pixels).
+    """
+    a = dark.astype(np.float32)
+    b = tgt.astype(np.float32)
+    f = np.fft.irfft2(np.fft.rfft2(b) * np.conj(np.fft.rfft2(a)), s=a.shape)
+    h, w = a.shape
+    best, arg = -1.0, (0, 0)
+    ys = list(range(0, max_shift_px + 1)) + list(range(h - max_shift_px, h))
+    xs = list(range(0, max_shift_px + 1)) + list(range(w - max_shift_px, w))
+    sub = f[np.ix_(ys, xs)]
+    k = int(np.argmax(sub))
+    dy, dx = ys[k // len(xs)], xs[k % len(xs)]
+    dy = dy - h if dy > h // 2 else dy
+    dx = dx - w if dx > w // 2 else dx
+    shifted = np.roll(np.roll(dark, dy, axis=0), dx, axis=1)
+    inter, union = (shifted & tgt).sum(), (shifted | tgt).sum()
+    return float(inter / max(union, 1)), (int(dy), int(dx))

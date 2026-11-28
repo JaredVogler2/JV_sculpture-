@@ -111,3 +111,24 @@ def test_qr_state_is_not_a_name_state(ctx):
     for state in ("jared", "vogler"):
         tgt = M.word_target(ctx["built"]["words"][state], lay, grid)
         assert M.text_metrics(illum, tgt, lay, grid)["iou"] < 0.5
+
+
+def test_quiet_zone_window_is_fully_open(ctx):
+    """Point-source check: the bright window spans the full designed quiet zone on all four
+    sides - no wall, boss, lid or floor edge intrudes (regression: bosses once clipped 0.2 mm)."""
+    lay, scene = ctx["lay"], ctx["scene"]
+    grid = VO.qr_grid(lay, 0.1)
+    ill = VO.render_state(scene, "qr", grid, None)
+    g = M.qr_geometry(lay)
+    half = (g["n"] / 2 + g["quiet"]) * g["pitch"]
+    u, v = grid.centres()
+    for frac in (0.04, 0.5, 0.96):                              # three heights
+        row = ill[np.argmin(np.abs(v - (g["v"] - half + frac * 2 * half)))]
+        lit = np.nonzero(row > 0.5)[0]
+        c = len(row) // 2
+        assert abs(u[lit[lit < c].min()] + half) < 0.3 and abs(u[lit[lit > c].max()] - half) < 0.3
+    col = ill[:, np.argmin(np.abs(u - 30.0))]                    # a column that misses the quiet-zone ties
+    lit = np.nonzero(col > 0.5)[0]
+    assert abs(v[lit.max()] - (g["v"] - half)) < 0.3 and abs(v[lit.min()] - (g["v"] + half)) < 0.3
+    # and the standard 4-module zone is at least 4 modules wide by design
+    assert g["quiet"] * g["pitch"] >= 4.0 * g["pitch"]

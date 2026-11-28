@@ -23,12 +23,34 @@ class Scene:
     body: dict[str, Mesh]                      # rotate with yaw
     fixed: dict[str, Mesh] = field(default_factory=dict)
     fixed_source: str = "none"
+    _cull_cache: dict = field(default_factory=dict, repr=False)
 
     def body_meshes(self) -> list[Mesh]:
         return list(self.body.values())
 
-    def fixed_meshes(self) -> list[Mesh]:
-        return list(self.fixed.values())
+    def fixed_meshes(self, grid=None, margin: float = 20.0) -> list[Mesh]:
+        """Fixed-frame meshes; with ``grid`` only the triangles that can reach that raster.
+
+        The cull uses the nominal point source and a generous margin so that the
+        perturbed / finite-emitter renders see the same triangles.
+        """
+        if grid is None:
+            return list(self.fixed.values())
+        key = (grid.u_min, grid.v_max, grid.px, grid.width, grid.height, self.lay.L2)
+        if key not in self._cull_cache:
+            from .optics import project
+
+            out = []
+            u0, u1 = grid.u_min - margin, grid.u_min + grid.width * grid.px + margin
+            v1, v0 = grid.v_max + margin, grid.v_max - grid.height * grid.px - margin
+            for v, f in self.fixed.values():
+                u, w = project(v, 0.0, self.lay)
+                tu, tv = u[f], w[f]
+                keep = (tu.max(1) >= u0) & (tu.min(1) <= u1) & (tv.max(1) >= v0) & (tv.min(1) <= v1)
+                if keep.any():
+                    out.append((v, f[keep]))
+            self._cull_cache[key] = out
+        return self._cull_cache[key]
 
 
 def standin_fixed(platter_radius: float = 60.0, platter_thickness: float = 6.0,
@@ -43,9 +65,18 @@ def standin_fixed(platter_radius: float = 60.0, platter_thickness: float = 6.0,
             "standin_base": (np.asarray(block.vertices), np.asarray(block.faces))}
 
 
-def mechanism_fixed(cfg: Cfg, cam_deg: float = 0.0, tol: float = 0.05,
+LED_HEAD_KEEPOUT = 45.0   # mm in front of the emitter: lamp head geometry is not shadow-cast here
+
+
+def mechanism_fixed(cfg: Cfg, cam_deg: float = 0.0, tol: float = 0.15,
                     exclude=("sculpture",)) -> dict[str, Mesh] | None:
-    """Tessellated mechanism parts in the fixed frame (None if the CAD is unavailable)."""
+    """Tessellated mechanism parts in the fixed frame (None if the CAD is unavailable).
+
+    Triangles within LED_HEAD_KEEPOUT of the emitter plane (mast head, heat sink,
+    aperture holder, shutter vane) are dropped: the emitter model *is* the lamp
+    head's opening, and the vane / baffle clearance from the light cone is
+    verified analytically in the motion report instead.
+    """
     try:
         from .cad import mech_assembly
         from .cad.sculpture import tessellate
@@ -58,6 +89,9 @@ def mechanism_fixed(cfg: Cfg, cam_deg: float = 0.0, tol: float = 0.05,
             continue
         shape = wp.val() if hasattr(wp, "val") else wp
         v, f = tessellate(shape, tol)
+        if len(f):
+            near = -float(cfg.optics.source_distance) + LED_HEAD_KEEPOUT
+            f = f[(v[f][:, :, 0] > near).all(axis=1)]
         if len(f):
             out[name] = (v, f)
     return out
