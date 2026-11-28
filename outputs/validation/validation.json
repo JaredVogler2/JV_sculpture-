@@ -1,8 +1,8 @@
 {
  "project": "UMBRA MECHANICA",
- "generated": "2026-11-28T06:46:54Z",
+ "generated": "2026-11-28T06:55:36Z",
  "config_hash": "06c648105a7d4994",
- "code_revision": "c51467c",
+ "code_revision": "1110416",
  "units": "mm",
  "decoders": {
   "cv2_aruco": true,
