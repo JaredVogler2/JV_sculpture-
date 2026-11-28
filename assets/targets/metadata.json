@@ -1,0 +1,783 @@
+{
+ "units": "mm",
+ "config_hash": "aed3aaafc1744733",
+ "decoders": {
+  "cv2_aruco": true,
+  "cv2_std": true,
+  "zxing": true,
+  "zbar": true,
+  "opencv_version": "5.1.0"
+ },
+ "optics": {
+  "L1": 300.0,
+  "L2": 300.0,
+  "M0_axis_plane_to_screen": 2.0,
+  "source_height_body_mm": 92.04,
+  "image_axes": "u = -y_fixed (reading direction), v = z_fixed; viewer on the LED side"
+ },
+ "states_yaw_deg": {
+  "jared": 0.0,
+  "vogler": 90.0,
+  "qr": 45.0
+ },
+ "words": {
+  "jared": {
+   "text": "JARED",
+   "file": "jared.png",
+   "font": {
+    "file": "assets/fonts/Inter-ExtraBold.otf",
+    "family": "Inter ExtraBold",
+    "subfamily": "Regular",
+    "full_name": "Inter ExtraBold",
+    "version": "Version 4.000;git-a52131595",
+    "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+    "license_url": "http://scripts.sil.org/OFL",
+    "units_per_em": 2048,
+    "cap_height_units": 1490,
+    "weight_class": 800
+   },
+   "cap_height_axis_plane_mm": 21.0,
+   "ink_width_axis_plane_mm": 104.0,
+   "cap_height_screen_mm": 42.0,
+   "ink_width_screen_mm": 208.0,
+   "x_scale": 1.06,
+   "tracking_mm": 0.8566577181208039,
+   "min_letter_gap_mm": 3.112536912751679,
+   "image_offset_axis_plane_mm": -8.75767697972907,
+   "stroke_width_axis_plane_mm": {
+    "min": 0.7000000000000001,
+    "median": 4.7397254663223665,
+    "max": 6.191122676865643
+   },
+   "mask_shape": [
+    626,
+    2280
+   ],
+   "mapping": {
+    "px_mm": 0.1,
+    "origin_u_mm": -131.51535395945814,
+    "origin_v_above_baseline_mm": -10.563758389261745,
+    "row0": "top",
+    "u_of_column": "origin_u + (col + 0.5) * px",
+    "v_of_row": "origin_v + (rows - row - 0.5) * px (mm above the baseline on the screen)"
+   },
+   "baseline": "v = 0 at the emitter height (slab top); screen v = h_s + M0 * v_axis_plane"
+  },
+  "vogler": {
+   "text": "VOGLER",
+   "file": "vogler.png",
+   "font": {
+    "file": "assets/fonts/Inter-ExtraBold.otf",
+    "family": "Inter ExtraBold",
+    "subfamily": "Regular",
+    "full_name": "Inter ExtraBold",
+    "version": "Version 4.000;git-a52131595",
+    "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+    "license_url": "http://scripts.sil.org/OFL",
+    "units_per_em": 2048,
+    "cap_height_units": 1490,
+    "weight_class": 800
+   },
+   "cap_height_axis_plane_mm": 21.0,
+   "ink_width_axis_plane_mm": 104.0,
+   "cap_height_screen_mm": 42.0,
+   "ink_width_screen_mm": 208.0,
+   "x_scale": 0.8804495429003244,
+   "tracking_mm": 0.0,
+   "min_letter_gap_mm": 2.047682389906726,
+   "image_offset_axis_plane_mm": 8.75767697972907,
+   "stroke_width_axis_plane_mm": {
+    "min": 0.6000000000000001,
+    "median": 4.4147480109288235,
+    "max": 5.3814496188294845
+   },
+   "mask_shape": [
+    632,
+    2280
+   ],
+   "mapping": {
+    "px_mm": 0.1,
+    "origin_u_mm": -96.48464604054186,
+    "origin_v_above_baseline_mm": -10.563758389261745,
+    "row0": "top",
+    "u_of_column": "origin_u + (col + 0.5) * px",
+    "v_of_row": "origin_v + (rows - row - 0.5) * px (mm above the baseline on the screen)"
+   },
+   "baseline": "v = 0 at the emitter height (slab top); screen v = h_s + M0 * v_axis_plane"
+  }
+ },
+ "qr": {
+  "payload": "https://jaredvogler.com",
+  "version": 2,
+  "modules": 25,
+  "mode": "byte",
+  "ecc": "M",
+  "mask_pattern": 6,
+  "selection": "minimum stencil-tie cost over ECC in {M, L} and mask 0..7 (M preferred)",
+  "selection_table": [
+   {
+    "ecc": "M",
+    "mask": 0,
+    "cost": 108.89130758706861,
+    "connected": true,
+    "components": 46,
+    "ties_data": 11,
+    "ties_finder": 13,
+    "ties_quiet": 8,
+    "ties_corner": 41,
+    "tie_length_modules": 56.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5152
+   },
+   {
+    "ecc": "M",
+    "mask": 1,
+    "cost": 109.30826545042804,
+    "connected": true,
+    "components": 44,
+    "ties_data": 14,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 34,
+    "tie_length_modules": 59.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5056
+   },
+   {
+    "ecc": "M",
+    "mask": 2,
+    "cost": 103.03912650629235,
+    "connected": true,
+    "components": 39,
+    "ties_data": 10,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 31,
+    "tie_length_modules": 54.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5344
+   },
+   {
+    "ecc": "M",
+    "mask": 3,
+    "cost": 107.13912650629234,
+    "connected": true,
+    "components": 47,
+    "ties_data": 12,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 37,
+    "tie_length_modules": 56.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5152
+   },
+   {
+    "ecc": "M",
+    "mask": 4,
+    "cost": 102.64130758706861,
+    "connected": true,
+    "components": 34,
+    "ties_data": 10,
+    "ties_finder": 13,
+    "ties_quiet": 8,
+    "ties_corner": 26,
+    "tie_length_modules": 55.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5312
+   },
+   {
+    "ecc": "M",
+    "mask": 5,
+    "cost": 107.97731877693587,
+    "connected": true,
+    "components": 39,
+    "ties_data": 12,
+    "ties_finder": 13,
+    "ties_quiet": 8,
+    "ties_corner": 30,
+    "tie_length_modules": 58.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5104
+   },
+   {
+    "ecc": "M",
+    "mask": 6,
+    "cost": 98.33912650629235,
+    "connected": true,
+    "components": 32,
+    "ties_data": 6,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 29,
+    "tie_length_modules": 50.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5472
+   },
+   {
+    "ecc": "M",
+    "mask": 7,
+    "cost": 114.58912650629235,
+    "connected": true,
+    "components": 54,
+    "ties_data": 17,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 44,
+    "tie_length_modules": 61.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.4928
+   },
+   {
+    "ecc": "L",
+    "mask": 0,
+    "cost": 104.0413075870686,
+    "connected": true,
+    "components": 38,
+    "ties_data": 10,
+    "ties_finder": 13,
+    "ties_quiet": 8,
+    "ties_corner": 30,
+    "tie_length_modules": 55.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5248
+   },
+   {
+    "ecc": "L",
+    "mask": 1,
+    "cost": 108.85826545042804,
+    "connected": true,
+    "components": 38,
+    "ties_data": 16,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 27,
+    "tie_length_modules": 61.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5216
+   },
+   {
+    "ecc": "L",
+    "mask": 2,
+    "cost": 102.03912650629235,
+    "connected": true,
+    "components": 34,
+    "ties_data": 9,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 31,
+    "tie_length_modules": 53.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5472
+   },
+   {
+    "ecc": "L",
+    "mask": 3,
+    "cost": 102.83912650629235,
+    "connected": true,
+    "components": 42,
+    "ties_data": 7,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 39,
+    "tie_length_modules": 51.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5056
+   },
+   {
+    "ecc": "L",
+    "mask": 4,
+    "cost": 102.0413075870686,
+    "connected": true,
+    "components": 35,
+    "ties_data": 8,
+    "ties_finder": 13,
+    "ties_quiet": 8,
+    "ties_corner": 30,
+    "tie_length_modules": 53.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5216
+   },
+   {
+    "ecc": "L",
+    "mask": 5,
+    "cost": 100.50826545042804,
+    "connected": true,
+    "components": 33,
+    "ties_data": 8,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 26,
+    "tie_length_modules": 53.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5232
+   },
+   {
+    "ecc": "L",
+    "mask": 6,
+    "cost": 105.48912650629235,
+    "connected": true,
+    "components": 40,
+    "ties_data": 10,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 38,
+    "tie_length_modules": 54.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5216
+   },
+   {
+    "ecc": "L",
+    "mask": 7,
+    "cost": 108.68912650629234,
+    "connected": true,
+    "components": 40,
+    "ties_data": 16,
+    "ties_finder": 12,
+    "ties_quiet": 8,
+    "ties_corner": 30,
+    "tie_length_modules": 60.800000000000004,
+    "max_tie_length": 4.100000000000001,
+    "dark_fraction": 0.5216
+   }
+  ],
+  "tie_plan": {
+   "connected": true,
+   "components": 32,
+   "ties_data": 6,
+   "ties_finder": 12,
+   "ties_quiet": 8,
+   "ties_corner": 29,
+   "tie_length_modules": 50.800000000000004,
+   "max_tie_length": 4.100000000000001,
+   "dark_fraction": 0.5472
+  },
+  "ties": [
+   {
+    "kind": "h",
+    "line": 2,
+    "a": 1.0,
+    "b": 2.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 5,
+    "a": 5.0,
+    "b": 6.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 2,
+    "a": 19.0,
+    "b": 20.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 5,
+    "a": 23.0,
+    "b": 24.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 20,
+    "a": 1.0,
+    "b": 2.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 23,
+    "a": 5.0,
+    "b": 6.0,
+    "class": "finder"
+   },
+   {
+    "kind": "corner",
+    "line": 1,
+    "a": 11,
+    "b": 11,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 5,
+    "a": 9,
+    "b": 9,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 6,
+    "a": 9,
+    "b": 9,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 6,
+    "a": 10,
+    "b": 10,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 6,
+    "a": 11,
+    "b": 11,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 6,
+    "a": 14,
+    "b": 14,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 9,
+    "a": 3,
+    "b": 3,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 10,
+    "a": 19,
+    "b": 19,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 11,
+    "a": 4,
+    "b": 4,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 11,
+    "a": 10,
+    "b": 10,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 12,
+    "a": 6,
+    "b": 6,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 12,
+    "a": 16,
+    "b": 16,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 13,
+    "a": 20,
+    "b": 20,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 14,
+    "a": 18,
+    "b": 18,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 15,
+    "a": 4,
+    "b": 4,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 18,
+    "a": 12,
+    "b": 12,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 18,
+    "a": 24,
+    "b": 24,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 19,
+    "a": 13,
+    "b": 13,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 19,
+    "a": 24,
+    "b": 24,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 21,
+    "a": 11,
+    "b": 11,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 22,
+    "a": 9,
+    "b": 9,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 24,
+    "a": 9,
+    "b": 9,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 24,
+    "a": 21,
+    "b": 21,
+    "class": "corner"
+   },
+   {
+    "kind": "h",
+    "line": 24,
+    "a": 15.0,
+    "b": 16.0,
+    "class": "data"
+   },
+   {
+    "kind": "h",
+    "line": 18,
+    "a": 17.0,
+    "b": 18.0,
+    "class": "data"
+   },
+   {
+    "kind": "h",
+    "line": 1,
+    "a": 7.0,
+    "b": 8.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 3,
+    "a": 17.0,
+    "b": 18.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 18,
+    "a": 7.0,
+    "b": 8.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 9,
+    "a": -4.1,
+    "b": 0.0,
+    "class": "quiet"
+   },
+   {
+    "kind": "h",
+    "line": 13,
+    "a": -4.1,
+    "b": 0.0,
+    "class": "quiet"
+   },
+   {
+    "kind": "h",
+    "line": 9,
+    "a": 25.0,
+    "b": 29.1,
+    "class": "quiet"
+   },
+   {
+    "kind": "h",
+    "line": 13,
+    "a": 25.0,
+    "b": 29.1,
+    "class": "quiet"
+   },
+   {
+    "kind": "v",
+    "line": 9,
+    "a": -4.1,
+    "b": 0.0,
+    "class": "quiet"
+   },
+   {
+    "kind": "v",
+    "line": 13,
+    "a": -4.1,
+    "b": 0.0,
+    "class": "quiet"
+   },
+   {
+    "kind": "v",
+    "line": 9,
+    "a": 25.0,
+    "b": 29.1,
+    "class": "quiet"
+   },
+   {
+    "kind": "v",
+    "line": 13,
+    "a": 25.0,
+    "b": 29.1,
+    "class": "quiet"
+   },
+   {
+    "kind": "h",
+    "line": 4,
+    "a": 7.0,
+    "b": 8.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 6,
+    "a": 17.0,
+    "b": 18.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 21,
+    "a": 7.0,
+    "b": 8.0,
+    "class": "finder"
+   },
+   {
+    "kind": "h",
+    "line": 1,
+    "a": 12.0,
+    "b": 13.0,
+    "class": "data"
+   },
+   {
+    "kind": "v",
+    "line": 9,
+    "a": 7.0,
+    "b": 8.0,
+    "class": "data"
+   },
+   {
+    "kind": "corner",
+    "line": 12,
+    "a": 8,
+    "b": 8,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 15,
+    "a": 19,
+    "b": 19,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 17,
+    "a": 8,
+    "b": 8,
+    "class": "corner"
+   },
+   {
+    "kind": "v",
+    "line": 18,
+    "a": 17.0,
+    "b": 18.0,
+    "class": "data"
+   },
+   {
+    "kind": "corner",
+    "line": 20,
+    "a": 13,
+    "b": 13,
+    "class": "corner"
+   },
+   {
+    "kind": "corner",
+    "line": 22,
+    "a": 10,
+    "b": 10,
+    "class": "corner"
+   },
+   {
+    "kind": "v",
+    "line": 17,
+    "a": 23.0,
+    "b": 24.0,
+    "class": "data"
+   },
+   {
+    "kind": "corner",
+    "line": 24,
+    "a": 22,
+    "b": 22,
+    "class": "corner"
+   }
+  ],
+  "tie_widths_mm": {
+   "data": 0.6,
+   "quiet": 0.6,
+   "finder": 0.45
+  },
+  "corner_gusset_neck_mm": 0.9,
+  "quiet_zone_modules_standard": 4,
+  "quiet_zone_modules_design": 4.1,
+  "module_pitch_lattice_mm": 2.2,
+  "module_pitch_screen_mm": 4.102564102564103,
+  "symbol_size_screen_mm": 102.56410256410257,
+  "screen_centre_uv_mm": [
+   0.0,
+   10.883822843822841
+  ],
+  "lattice_plane_depth_mm": 21.75,
+  "files": {
+   "canonical_png": "qr.png (10 px/module, 4-module quiet zone)",
+   "canonical_svg": "qr.svg",
+   "stencil_png": "qr_lattice.png (0.05 mm/px at the lattice plane, ties + frame rail)"
+  },
+  "orientation": "row 0 = top, column 0 = left as seen on the screen by a viewer on the LED side",
+  "intrusion": {
+   "bright_modules": 283,
+   "worst_bright_module_obscured": 0.25413223140495966,
+   "mean_bright_module_obscured": 0.03149001255731103,
+   "bright_modules_with_core_hit": 0,
+   "quiet_zone_obscured": 0.018744142455482674
+  },
+  "baseline_decode_canonical": {
+   "cv2_aruco": true,
+   "cv2_std": true,
+   "zxing": true,
+   "zbar": true
+  },
+  "baseline_decode_stencil_unblurred": {
+   "cv2_aruco": false,
+   "cv2_std": false,
+   "zxing": false,
+   "zbar": true
+  }
+ }
+}

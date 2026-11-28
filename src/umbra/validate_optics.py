@@ -95,7 +95,7 @@ def one_factor_cases(cfg: Cfg) -> list[tuple[str, dict]]:
     cases += [(f"source lateral {d:+.0f} mm", {"src": (0.0, d, 0.0)}) for d in (-3, 3)]
     cases += [(f"source height {d:+.0f} mm", {"src": (0.0, 0.0, d)}) for d in (-3, 3)]
     cases += [(f"source distance {d:+.0f} mm", {"src": (d, 0.0, 0.0)}) for d in (-10, 10)]
-    cases += [(f"emitter {s:.1f} mm", {"emitter": s}) for s in (1.0, 2.0, 3.2, 3.8)]
+    cases += [(f"emitter {s:.1f} mm", {"emitter": s}) for s in (1.0, 2.0, 2.4, 3.6, 4.2)]
     cases += [(f"screen distance {d:.0f} mm", {"L2": d}) for d in (250.0, 400.0)]
     cases += [(f"print feature offset {d:+.2f} mm", {"feature": d}) for d in (-0.10, -0.05, 0.05, 0.10)]
     cases += [(f"ambient ratio {a:.2f}", {"ambient": a}) for a in (0.15, 0.40)]
@@ -115,7 +115,7 @@ def random_cases(n: int, seed: int) -> list[tuple[str, dict]]:
         out.append((f"combined #{k:02d}", {
             "yaw": float(rng.uniform(-1.0, 1.0)), "tilt": tuple(float(x) for x in rng.uniform(-0.4, 0.4, 2).round(3)),
             "src": (float(rng.uniform(-8, 8)), float(rng.uniform(-2.5, 2.5)), float(rng.uniform(-2.5, 2.5))),
-            "emitter": float(rng.uniform(2.3, 3.0)), "L2": float(rng.uniform(270, 360)),
+            "emitter": float(rng.uniform(2.4, 3.6)), "L2": float(rng.uniform(270, 360)),
             "feature": float(rng.choice([-0.05, 0.0, 0.05])), "ambient": float(rng.uniform(0.02, 0.25)),
             "blur": float(rng.uniform(0.3, 1.2)), "noise": float(rng.uniform(0.002, 0.015)),
             "cam": tuple(float(x) for x in rng.uniform(-12, 12, 3).round(2)),

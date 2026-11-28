@@ -22,7 +22,7 @@ optics:
   source_height: auto          # auto = text baseline height (slab top)
   emitter:
     shape: square              # square | disc
-    size: 2.6                  # effective source edge: 2x2 mm-die domed LED (XM-L2/XP-L
+    size: 3.0                  # effective source edge: 2x2 mm-die domed LED (XM-L2/XP-L
                                # class) or diffuser + 3 mm aperture.  Deliberately not
                                # smaller: the penumbra must wash out the 0.45 mm finder
                                # ties (see docs/feasibility_report.md, Gate B)
