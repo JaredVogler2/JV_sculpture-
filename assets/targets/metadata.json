@@ -896,7 +896,7 @@
     "x_scale": 1.06,
     "tracking_mm": 0.45,
     "min_gap_mm": 2.27,
-    "median_stroke_mm": 5.33
+    "median_stroke_mm": 5.34
    },
    "VOGLER": {
     "natural_width_mm": 119.4,
@@ -950,7 +950,7 @@
     "x_scale": 1.022,
     "tracking_mm": 0.0,
     "min_gap_mm": 2.73,
-    "median_stroke_mm": 3.8
+    "median_stroke_mm": 3.79
    },
    "VOGLER": {
     "natural_width_mm": 128.1,

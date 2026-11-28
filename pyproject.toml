@@ -32,6 +32,10 @@ dependencies = [
   "pytest==9.2.0",
 ]
 
+[project.optional-dependencies]
+# MeshLab self-intersection test in `umbra.cli validate` (needs the system library libopengl0)
+validation = ["pymeshlab==2025.7.post1"]
+
 [project.scripts]
 umbra = "umbra.cli:main"
 

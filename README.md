@@ -24,7 +24,7 @@ exported STEP/STL files; `docs/test_plan.md` lists the physical tests that are
 still required and `docs/limitations.md` the caveats.
 
 Results of `python -m umbra.cli validate` on the exported files
-(`outputs/validation/validation.json`: 58 PASS, 0 FAIL, 14
+(`outputs/validation/validation.json`: 62 PASS, 0 FAIL, 14
 PHYSICAL_TEST_REQUIRED):
 
 | Requirement | Result (simulation) |
@@ -34,12 +34,15 @@ PHYSICAL_TEST_REQUIRED):
 | Block hides the QR channel in both name states | 0 leaking pixels |
 | QR at +45 deg | rendered shadow decodes to exactly `https://jaredvogler.com` with OpenCV (ArUco detector), zxing-cpp and ZBar; 0 module errors; worst module contrast 0.93 |
 | Quiet zone | 4.1 modules, mean illumination 0.96; 1.3 % of it is shadowed by the eight declared 0.6 mm support ties |
-| QR stress, 39 one-factor cases | OpenCV 97 %, zxing-cpp 100 %, ZBar 100 % of scan attempts; only failure: emitter enlarged to 4.2 mm (OpenCV) |
-| QR stress, 40 combined cases inside the envelope | 100 % for all three decoders (single-scale only: 88 / 100 / 93 %) |
-| Words over the alignment envelope | IoU >= 0.88 at +/-1 deg yaw; >= 0.87 (after image registration) for every LED offset in the envelope |
+| QR stress, 47 one-factor cases | OpenCV 95.7 %, zxing-cpp 100 %, ZBar 100 % of scan attempts; OpenCV's two misses: emitter enlarged to 4.2 mm, photo over-exposed 1.5x |
+| QR stress, 40 combined cases inside the envelope | 100 % for all three decoders (single-scale only: 95 / 100 / 100 %) |
+| QR with the lattice anywhere in its groove play, 0.3-0.6 % print shrinkage | decodes with all three decoders |
+| Words over the envelope | IoU >= 0.88 at +/-1 deg yaw; >= 0.87 (after image registration) for every LED offset, cap play, 0.6 % shrinkage |
+| Words "as printed" | cap re-sliced in 0.2 mm layers, features < 0.4 / 0.6 mm removed: IoU 0.976 / 0.974 (99.98 % of the cross-section survives) |
+| Design trade-off | module 2.2 mm is the smallest that passes a deliberately harsh stress set 24/24 with a >= 8 deg yaw window; emitter 3.0 mm sits mid-plateau (QR 100 %, letters within 1 % of the sharpest) |
 | Mechanism | 40 kinematic / CAD checks pass: dwell angles exact, shutter closed >= 20 deg of crank before and after every move, pressure angles 28.5 / 29.5 deg, no interference in 287 pair checks |
-| Meshes | 39 STL files watertight, single body, STEP round trip exact; all fit a 180 mm bed |
-| Slicing | all 42 files sliced with PrusaSlicer 2.7.2; 950 g of filament for one set; every stencil tie has a toolpath |
+| Meshes | 42 STL files watertight, single body, no self-intersecting faces (MeshLab), mean deviation from the exact CAD <= 3.2 um; all 42 STEP files round-trip; all fit a 180 mm bed |
+| Slicing | all 42 files sliced with PrusaSlicer 2.7.2; 953 g of filament for one set; every stencil tie has a toolpath |
 
 Honest caveats that matter most:
 
@@ -62,7 +65,7 @@ turntable platter (level with the lid the letters stand on), aimed horizontally.
 The screen is a matte card or wall 250 mm beyond the turntable (200-400 mm
 works). See `docs/optical_calibration.md`.
 
-![layout](outputs/renders/optical_layout_top.png)
+![dimensioned assembly](outputs/renders/assembly_dimensioned.png)
 
 ## Repository map
 
@@ -80,7 +83,7 @@ src/umbra/
   mechanism, simulate, cad/*    motion law, cam, involute gears, turntable, shutter, base, LED arm
   scene, validate*, report      shadow scene with the real mechanism, validation.json
   slicing, plates, figures*, renders, prototypes, cli
-tests/                          55 tests (optics units, acceptance on exported files, mechanism, gears)
+tests/                          59 tests (optics units, acceptance on exported files, mechanism, gears)
 docs/                           specification, feasibility, decisions, assembly, wiring, BOM, test plan
 outputs/                        STEP, STL, 3MF, renders, projections, motion, validation (regenerable)
 ```
@@ -99,14 +102,15 @@ source .venv/bin/activate
 uv pip install -e . && uv pip install -r requirements.lock.txt
 ```
 
-Optional system tools (the pipeline reports NOT_SLICED / skips OCR without
-them): `apt-get install -y prusa-slicer tesseract-ocr libzbar0t64`.
+Optional system tools (the pipeline reports NOT_SLICED / NOT_RUN / skips OCR
+without them): `apt-get install -y prusa-slicer tesseract-ocr libzbar0t64 libopengl0`,
+plus `uv pip install -e ".[validation]"` for the MeshLab self-intersection test.
 
 ```bash
 python -m umbra.cli all --config configs/default.yaml
 ```
 
-(about 8 minutes on 4 cores). Individual steps:
+(about 10 minutes on 4 cores). Individual steps:
 
 | Command | What it does |
 |---|---|
@@ -114,12 +118,13 @@ python -m umbra.cli all --config configs/default.yaml
 | `python -m umbra.cli solve --config configs/default.yaml --stage name-only` | Gate A hull analysis |
 | `python -m umbra.cli solve --config configs/default.yaml --stage qr-only` | Gate B symbol selection + decode window |
 | `python -m umbra.cli solve --config configs/default.yaml --stage integrated` | Gate C: pure candidates (fail) + zoned yaw sweep |
+| `python -m umbra.cli solve --config configs/default.yaml --stage tradeoff` | module-size x emitter-size Pareto sweep -> `outputs/renders/tradeoff.png` |
 | `python -m umbra.cli build --config configs/default.yaml` | STEP / STL / 3MF for sculpture + mechanism + prototypes, plate layout |
 | `python -m umbra.cli simulate --config configs/default.yaml` | kinematics, loads, shutter, interference -> `outputs/motion/` |
 | `python -m umbra.cli slice --config configs/default.yaml` | PrusaSlicer on every STL + tie toolpath check |
 | `python -m umbra.cli validate --config configs/default.yaml` | optics on exported files, stress suites, `validation.json` |
 | `python -m umbra.cli render --config configs/default.yaml` | figures and the shadow-cycle GIF |
-| `pytest -q` | 55 tests, about 2 minutes |
+| `pytest -q` | 59 tests, about 2.5 minutes |
 | `python scripts/make_docs_tables.py` | regenerate `docs/print_settings.md` and the BOM from the manifests |
 
 Seeds, config hash, code revision and checksums are written into every
@@ -130,12 +135,15 @@ manifest (`outputs/production/sculpture_manifest.json`,
 
 1. `outputs/prototypes/optical_coupon.stl` and `outputs/stl/mech_coupon_*.stl`
    - 1.5 h; they set the clearances and the thinnest tie your printer can do.
+   Measure a coupon's length too: if your PLA shrinks more than 0.3 %, scale the
+   three sculpture parts up by that amount in the slicer.
 2. Gate A: `outputs/stl/sculpture_cap.stl` + `outputs/prototypes/name_only_riser.stl`
    - both words with a bare LED and a card.
 3. Gate B: `outputs/stl/sculpture_lattice.stl` (print two) +
    `outputs/prototypes/qr_coupon_stand.stl` - scan the shadow with phones.
-4. Everything else: `docs/print_settings.md` (39 files, about 950 g),
-   then `docs/assembly.md`, `docs/wiring.md`, `docs/optical_calibration.md`.
+4. Everything else: `docs/print_settings.md` (39 files, about 950 g), then
+   `docs/assembly.md` with `outputs/renders/assembly_exploded_numbered.png`,
+   `docs/parts_list.md`, `docs/wiring.md`, `docs/optical_calibration.md`.
 
 Hardware beyond filament: 3 x 608 and 3 x MR63ZZ bearings, an M8 x 45 bolt, your
 four 12.7 x 3.175 mm magnets, M3 screws/nuts, a 200 mm M3 rod, one 2 x 2 mm-die
@@ -153,6 +161,7 @@ white power LED on a star board with a 50 x 50 x 3 mm aluminium plate, a
 | `docs/optical_calibration.md` | LED / screen set-up, alignment, QR troubleshooting |
 | `docs/assembly.md` | numbered parts, magnet polarity, assembly, teardown, maintenance |
 | `docs/print_settings.md` | per-part orientation, supports, settings, sliced mass and time |
+| `docs/parts_list.md` | per-part fasteners and mating fits, numbered as in the exploded view |
 | `docs/wiring.md` | LED circuit, heat sinking, strain relief, options |
 | `docs/bill_of_materials.csv` | printed parts and hardware with alternatives and estimated prices |
 | `docs/test_plan.md` | automated tests and the physical test procedure |

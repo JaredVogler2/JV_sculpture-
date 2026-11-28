@@ -75,24 +75,7 @@ def mechanism_figures(cfg: Cfg, out_root, body: dict) -> dict:
                                                  "its top groove, crank pinion z12 / idler z22 / cam gear z80, rack slider, "
                                                  "turntable pinion z16, shutter follower under the cam", 0.6))
     res["mechanism_cutaway"] = str(p)
-    # 3. exploded view of the base stack (vertical offsets by part family)
-    lift = {"base_shell": -40.0, "hw_bearing_cam": -18.0, "cam": 0.0, "idler_gear": 0.0, "crank_shaft": 30.0,
-            "shutter_follower": -22.0, "mid_plate": 26.0, "rack_slider": 48.0, "spacer": 48.0,
-            "hw_follower_roller": 40.0, "deck": 78.0, "hw_magnet_deck": 92.0, "turntable": 118.0,
-            "hw_magnet_platter": 108.0, "hw_bearing_upper": 132.0, "hw_bearing_lower": 100.0,
-            "hw_m8_nut": 150.0, "crank_knob": 105.0, "hw_m8_bolt": -70.0}
-    parts = []
-    for n, (v, f) in mech.items():
-        if n.startswith(("rail", "mast", "screen", "shutter_vane", "vane_shaft", "hw_push_rod")):
-            continue
-        dz = next((d for k, d in lift.items() if n.startswith(k)), 0.0)
-        parts.append((v + np.array([0, 0, dz]), f, _grey(n)))
-    sc_up = [(v + np.array([0, 0, 175.0]), f, g) for v, f, g in sculpt]
-    img, _ = R.shaded_view(parts + sc_up, azimuth=42, elevation=18, px_per_mm=2.4)
-    p = out / "assembly_exploded.png"
-    cv2.imwrite(str(p), R.label(img, "Exploded stack (bottom to top): base shell, cam + gears, mid plate, rack slider, "
-                                     "deck + magnets, turntable, sculpture", 0.6))
-    res["assembly_exploded"] = str(p)
+    # 3. the numbered exploded view and the dimensioned drawing live in umbra.drawings
     # 4. top view with the sculpture in the three states
     tops = []
     for state in ("jared", "vogler", "qr"):

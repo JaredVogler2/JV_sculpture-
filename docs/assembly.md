@@ -1,6 +1,7 @@
 # Assembly, teardown and maintenance
 
-Figures: `outputs/renders/assembly_exploded.png` (stack order),
+Figures: `outputs/renders/assembly_exploded_numbered.png` (numbered parts, stack order),
+`outputs/renders/assembly_dimensioned.png` (dimensioned side / top / sculpture views),
 `outputs/renders/mechanism_cutaway.png` (cam / gears / rack),
 `outputs/renders/sculpture_exploded.png`, `outputs/renders/assembly_overview.png`,
 `outputs/motion/timing_chart.png`. Parts and hardware: `print_settings.md`,
@@ -9,7 +10,7 @@ Figures: `outputs/renders/assembly_exploded.png` (stack order),
 Tools: 2 / 2.5 mm hex keys, small cross-head driver, 13 mm spanner, needle,
 flush cutters, a compass or a marked reference magnet.
 
-## Numbered parts (as in the exploded view, bottom to top)
+## Numbered parts (as in `assembly_exploded_numbered.png`, bottom to top)
 
 | No. | Part | No. | Part |
 |---|---|---|---|
@@ -23,6 +24,7 @@ flush cutters, a compass or a marked reference magnet.
 | 8 | `deck` | 18 | `rail_a`, `rail_b`, `mast_sled`, `mast_column` |
 | 9 | magnets x3 (deck) + `magnet_cap` x3 | 19 | `led_carriage`, `led_head`, heat-sink plate, `snoot` |
 | 10 | magnet (platter) + `magnet_cap` | 20 | `vane_shaft`, `shutter_vane`, `rod_trunnion`, M3 push rod |
+|  |  | 21 | `screen_foot` x2 + matte card |
 
 ## A. Magnet polarity (do this before anything else)
 

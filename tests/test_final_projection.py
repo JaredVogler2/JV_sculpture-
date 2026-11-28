@@ -132,3 +132,26 @@ def test_quiet_zone_window_is_fully_open(ctx):
     assert abs(v[lit.max()] - (g["v"] - half)) < 0.3 and abs(v[lit.min()] - (g["v"] + half)) < 0.3
     # and the standard 4-module zone is at least 4 modules wide by design
     assert g["quiet"] * g["pitch"] >= 4.0 * g["pitch"]
+
+
+def test_qr_survives_assembly_play_and_shrinkage(ctx):
+    """Lattice at the limits of its groove clearance, 0.5 % print shrinkage: still decodes."""
+    cfg, scene = ctx["cfg"], ctx["scene"]
+    variants = {0.0: scene.body["sculpture_lattice"]}
+    c = float(cfg.sculpture.plate_clearance)
+    res, _ = VO.run_case(cfg, scene, variants, {"lattice_play": (c, c, 0.36, 0.36), "shrink": 0.995}, 0.2, seed=3)
+    assert res["pyramid"]["zxing"] and res["pyramid"]["zbar"] and res["pyramid"]["cv2_aruco"]
+
+
+def test_as_printed_cap_keeps_both_words(ctx):
+    """Slice the cap into 0.2 mm layers, drop features < 0.4 mm: both words keep IoU >= 0.90."""
+    cfg, lay, scene = ctx["cfg"], ctx["lay"], ctx["scene"]
+    (pv, pf), rep = VO.as_printed_mesh(scene.body["sculpture_cap"], min_feature=0.4)
+    assert rep["cross_section_area_kept_fraction"] > 0.995
+    body = dict(scene.body)
+    body["sculpture_cap"] = (pv, pf)
+    grid = default_grid(lay, 0.25)
+    for state in ("jared", "vogler"):
+        ill = VO.render_state(scene, state, grid, dict(cfg.optics.emitter), body=list(body.values()))
+        tgt = M.word_target(ctx["built"]["words"][state], lay, grid)
+        assert M.text_metrics(ill, tgt, lay, grid)["iou"] >= 0.90

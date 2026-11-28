@@ -1,0 +1,152 @@
+{
+ "stage": "tradeoff",
+ "config_hash": "06c648105a7d4994",
+ "seed": 20261127,
+ "gate": "C (Pareto)",
+ "sweep": {
+  "modules": [
+   {
+    "module_mm": 1.8,
+    "text_width_axis_mm": 104.0,
+    "fits": true,
+    "baseline_height_mm": 78.76,
+    "sculpture_height_mm": 101.38028121948243,
+    "plinth_sweep_radius_mm": 79.49828427244873,
+    "fits_mechanism_keepout": true,
+    "qr_on_screen_mm": 74.82993197278911,
+    "word_width_on_screen_mm": 190.66666666666666,
+    "module_on_screen_mm": 2.993197278911565,
+    "penumbra_over_module": 0.6643939393939393,
+    "qr_rate_combined": 1.0,
+    "qr_rate_hard": 0.8333333333333334,
+    "yaw_window_deg": 6.0,
+    "meets_brief_qr_size_80_140": false
+   },
+   {
+    "module_mm": 2.0,
+    "text_width_axis_mm": 104.0,
+    "fits": true,
+    "baseline_height_mm": 85.4,
+    "sculpture_height_mm": 108.02028121948243,
+    "plinth_sweep_radius_mm": 79.49828427244873,
+    "fits_mechanism_keepout": true,
+    "qr_on_screen_mm": 84.2911877394636,
+    "word_width_on_screen_mm": 190.66666666666666,
+    "module_on_screen_mm": 3.371647509578544,
+    "penumbra_over_module": 0.6102272727272727,
+    "qr_rate_combined": 1.0,
+    "qr_rate_hard": 0.9166666666666666,
+    "yaw_window_deg": 7.0,
+    "meets_brief_qr_size_80_140": true
+   },
+   {
+    "module_mm": 2.2,
+    "text_width_axis_mm": 104.0,
+    "fits": true,
+    "baseline_height_mm": 92.04,
+    "sculpture_height_mm": 114.66028121948243,
+    "plinth_sweep_radius_mm": 79.49828427244873,
+    "fits_mechanism_keepout": true,
+    "qr_on_screen_mm": 94.01709401709402,
+    "word_width_on_screen_mm": 190.66666666666666,
+    "module_on_screen_mm": 3.7606837606837606,
+    "penumbra_over_module": 0.5659090909090909,
+    "qr_rate_combined": 1.0,
+    "qr_rate_hard": 1.0,
+    "yaw_window_deg": 8.0,
+    "meets_brief_qr_size_80_140": true
+   },
+   {
+    "module_mm": 2.4,
+    "text_width_axis_mm": 104.0,
+    "fits": true,
+    "baseline_height_mm": 98.68,
+    "sculpture_height_mm": 121.30028121948243,
+    "plinth_sweep_radius_mm": 79.49828427244873,
+    "fits_mechanism_keepout": true,
+    "qr_on_screen_mm": 104.01891252955083,
+    "word_width_on_screen_mm": 190.66666666666666,
+    "module_on_screen_mm": 4.160756501182033,
+    "penumbra_over_module": 0.5289772727272728,
+    "qr_rate_combined": 1.0,
+    "qr_rate_hard": 0.9583333333333334,
+    "yaw_window_deg": 8.0,
+    "meets_brief_qr_size_80_140": true
+   },
+   {
+    "module_mm": 2.6,
+    "text_width_axis_mm": 104.0,
+    "fits": true,
+    "baseline_height_mm": 105.32000000000001,
+    "sculpture_height_mm": 127.94028121948243,
+    "plinth_sweep_radius_mm": 79.49828427244873,
+    "fits_mechanism_keepout": true,
+    "qr_on_screen_mm": 114.30855315747402,
+    "word_width_on_screen_mm": 190.66666666666666,
+    "module_on_screen_mm": 4.572342126298961,
+    "penumbra_over_module": 0.49772727272727274,
+    "qr_rate_combined": 1.0,
+    "qr_rate_hard": 0.9583333333333334,
+    "yaw_window_deg": 8.0,
+    "meets_brief_qr_size_80_140": true
+   }
+  ],
+  "emitters": [
+   {
+    "emitter_mm": 1.0,
+    "penumbra_at_letters_on_screen_mm": 0.8333333333333334,
+    "fine_tie_contrast": 1.0,
+    "iou_jared": 0.9743544591544335,
+    "iou_vogler": 0.9734756146780105,
+    "qr_rate_combined": 0.375
+   },
+   {
+    "emitter_mm": 1.6,
+    "penumbra_at_letters_on_screen_mm": 1.3333333333333333,
+    "fine_tie_contrast": 0.677710843373494,
+    "iou_jared": 0.9738690733362136,
+    "iou_vogler": 0.9722163958760225,
+    "qr_rate_combined": 0.5625
+   },
+   {
+    "emitter_mm": 2.3,
+    "penumbra_at_letters_on_screen_mm": 1.9166666666666667,
+    "fine_tie_contrast": 0.4714510214772133,
+    "iou_jared": 0.9721920347759381,
+    "iou_vogler": 0.969983565881481,
+    "qr_rate_combined": 1.0
+   },
+   {
+    "emitter_mm": 3.0,
+    "penumbra_at_letters_on_screen_mm": 2.5,
+    "fine_tie_contrast": 0.3614457831325301,
+    "iou_jared": 0.9694853644537976,
+    "iou_vogler": 0.9663548096707819,
+    "qr_rate_combined": 1.0
+   },
+   {
+    "emitter_mm": 3.4,
+    "penumbra_at_letters_on_screen_mm": 2.8333333333333335,
+    "fine_tie_contrast": 0.31892274982282076,
+    "iou_jared": 0.9676505237685866,
+    "iou_vogler": 0.963596983795925,
+    "qr_rate_combined": 1.0
+   },
+   {
+    "emitter_mm": 4.0,
+    "penumbra_at_letters_on_screen_mm": 3.3333333333333335,
+    "fine_tie_contrast": 0.27108433734939763,
+    "iou_jared": 0.963497049305159,
+    "iou_vogler": 0.958180132365636,
+    "qr_rate_combined": 1.0
+   }
+  ],
+  "n_cases": 16,
+  "notes": {
+   "qr_rate_combined": "16 seeded cases inside the declared envelope",
+   "qr_rate_hard": "24 seeded cases deliberately harsher than the envelope (ranking only)",
+   "yaw_window_deg": "largest tested |yaw error| decoded by all three primary decoders (max 8)"
+  }
+ },
+ "runtime_s": 114.5
+}

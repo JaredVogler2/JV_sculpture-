@@ -513,5 +513,5 @@
   ],
   "note": "counts = scan attempts decoded out of `cases` camera conditions (pyramid)"
  },
- "runtime_s": 31.3
+ "runtime_s": 30.4
 }

@@ -18,6 +18,11 @@ Units: mm, degrees. Every value below is generated from `configs/default.yaml`
 | Overall | base 170 x 170 x 45 mm (+3 mm feet); LED rail to x = -300; sculpture top 115 mm above the platter |
 | Power | USB 5 V, about 0.37 A; no motor, no microcontroller |
 
+Drawings generated from the CAD: `outputs/renders/assembly_dimensioned.png`
+(side elevation, top view, sculpture section with heights) and
+`outputs/renders/assembly_exploded_numbered.png` (part numbers as in
+`assembly.md` and `parts_list.md`).
+
 ## 2. Frames
 
 Fixed frame: origin on the turntable axis at the platter top; +X LED -> screen;

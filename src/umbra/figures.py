@@ -132,7 +132,12 @@ def render_all(cfg: Cfg, out_root="outputs") -> dict:
         from .figures_mech import mechanism_figures
 
         res.update(mechanism_figures(cfg, out_root, body))
-        from .figures_mech import shadow_cycle_gif
+        from .drawings import dimensioned_assembly, numbered_exploded
+        from .figures_mech import _mech_meshes, shadow_cycle_gif
+
+        mech = _mech_meshes(cfg, 0.0)
+        res["assembly_dimensioned"] = dimensioned_assembly(cfg, out_root, body, mech)
+        res["assembly_exploded_numbered"] = numbered_exploded(cfg, out_root, body, mech)
         res["shadow_cycle_gif"] = shadow_cycle_gif(cfg, out_root, body)
     except ImportError:
         res["mechanism_figures"] = "not available"

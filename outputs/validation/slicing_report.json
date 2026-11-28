@@ -276,10 +276,10 @@
    "quantity": 1
   },
   "mech_deck": {
-   "filament_used_g": 89.46,
-   "filament_used_mm": 29992.87,
-   "filament_used_cm3": 72.14,
-   "estimated_time": "10h 42m 32s",
+   "filament_used_g": 90.29,
+   "filament_used_mm": 30273.96,
+   "filament_used_cm3": 72.82,
+   "estimated_time": "10h 47m 48s",
    "layers": 85,
    "status": "SLICED",
    "settings": {
@@ -287,10 +287,10 @@
     "perimeters": 3,
     "infill": "20%",
     "supports": false,
-    "brim": 0
+    "brim": 5
    },
    "warnings": [
-    "print warning: Detected print stability issues: | mech_deck.stl | Low bed adhesion, Long bridging extrusions | Consider enabling supports. | Also consider enabling brim. | 89 => Calculating overhanging perimeters"
+    "print warning: Detected print stability issues: | mech_deck.stl | Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
    ],
    "quantity": 1
   },
@@ -329,10 +329,10 @@
    "quantity": 1
   },
   "mech_led_head": {
-   "filament_used_g": 10.58,
-   "filament_used_mm": 3547.88,
-   "filament_used_cm3": 8.53,
-   "estimated_time": "1h 5m 53s",
+   "filament_used_g": 10.76,
+   "filament_used_mm": 3608.2,
+   "filament_used_cm3": 8.68,
+   "estimated_time": "1h 7m 2s",
    "layers": 230,
    "status": "SLICED",
    "settings": {
@@ -340,11 +340,9 @@
     "perimeters": 3,
     "infill": "20%",
     "supports": false,
-    "brim": 0
+    "brim": 5
    },
-   "warnings": [
-    "print warning: Detected print stability issues: | mech_led_head.stl | Low bed adhesion | Consider enabling supports. | Also consider enabling brim. | 89 => Calculating overhanging perimeters"
-   ],
+   "warnings": [],
    "quantity": 1
   },
   "mech_magnet_cap": {
@@ -435,11 +433,11 @@
    "quantity": 1
   },
   "mech_rail_a": {
-   "filament_used_g": 29.82,
-   "filament_used_mm": 9996.97,
-   "filament_used_cm3": 24.05,
-   "estimated_time": "3h 11m 12s",
-   "layers": 83,
+   "filament_used_g": 31.15,
+   "filament_used_mm": 10445.75,
+   "filament_used_cm3": 25.12,
+   "estimated_time": "3h 33m 58s",
+   "layers": 170,
    "status": "SLICED",
    "settings": {
     "layer": 0.2,
@@ -448,9 +446,7 @@
     "supports": false,
     "brim": 0
    },
-   "warnings": [
-    "print warning: Detected print stability issues: | mech_rail_a.stl | Collapsing overhang, Long bridging extrusions | Consider enabling supports. | 89 => Calculating overhanging perimeters | 88 => Generating skirt and brim"
-   ],
+   "warnings": [],
    "quantity": 1
   },
   "mech_rail_b": {
@@ -473,10 +469,10 @@
    "quantity": 1
   },
   "mech_rod_trunnion": {
-   "filament_used_g": 0.58,
-   "filament_used_mm": 194.64,
-   "filament_used_cm3": 0.47,
-   "estimated_time": "6m 31s",
+   "filament_used_g": 0.61,
+   "filament_used_mm": 203.77,
+   "filament_used_cm3": 0.49,
+   "estimated_time": "6m 41s",
    "layers": 53,
    "status": "SLICED",
    "settings": {
@@ -484,11 +480,9 @@
     "perimeters": 3,
     "infill": "20%",
     "supports": false,
-    "brim": 0
+    "brim": 3
    },
-   "warnings": [
-    "print warning: Detected print stability issues: | mech_rod_trunnion.stl | Low bed adhesion | Consider enabling supports. | Also consider enabling brim. | 89 => Calculating overhanging perimeters"
-   ],
+   "warnings": [],
    "quantity": 1
   },
   "mech_screen_foot": {
@@ -615,10 +609,10 @@
    "quantity": 1
   },
   "mech_vane_shaft": {
-   "filament_used_g": 4.6,
-   "filament_used_mm": 1543.12,
-   "filament_used_cm3": 3.71,
-   "estimated_time": "25m 49s",
+   "filament_used_g": 4.86,
+   "filament_used_mm": 1630.73,
+   "filament_used_cm3": 3.92,
+   "estimated_time": "27m 28s",
    "layers": 37,
    "status": "SLICED",
    "settings": {
@@ -626,11 +620,9 @@
     "perimeters": 3,
     "infill": "20%",
     "supports": false,
-    "brim": 0
+    "brim": 4
    },
-   "warnings": [
-    "print warning: Detected print stability issues: | mech_vane_shaft.stl | Low bed adhesion | Consider enabling supports. | Also consider enabling brim. | 89 => Calculating overhanging perimeters"
-   ],
+   "warnings": [],
    "quantity": 1
   },
   "sculpture_cap": {
@@ -743,7 +735,7 @@
   180.0
  ],
  "note": "Generic 0.4 mm nozzle Marlin profile, PLA+ 1.24 g/cm3, 210/60 C. Times depend on the machine limits and are indicative only; filament mass comes from the generated toolpaths.",
- "production_filament_total_g": 950.0,
+ "production_filament_total_g": 952.6,
  "tie_toolpath_check": {
   "status": "PASS",
   "layers_checked": [

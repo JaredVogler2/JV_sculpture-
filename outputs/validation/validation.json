@@ -1,8 +1,8 @@
 {
  "project": "UMBRA MECHANICA",
- "generated": "2026-11-28T03:18:57Z",
+ "generated": "2026-11-28T06:55:36Z",
  "config_hash": "06c648105a7d4994",
- "code_revision": "bae8378",
+ "code_revision": "1110416",
  "units": "mm",
  "decoders": {
   "cv2_aruco": true,
@@ -135,23 +135,24 @@
    "requirement": "QR decode rate over the one factor perturbation suite (aim >= 95 %)",
    "status": "PASS",
    "metrics": {
-    "cases": 39,
+    "cases": 47,
     "decode_rate_scan_attempt": {
-     "cv2_aruco": 0.9743589743589743,
-     "cv2_std": 0.46153846153846156,
+     "cv2_aruco": 0.9574468085106383,
+     "cv2_std": 0.46808510638297873,
      "zxing": 1.0,
      "zbar": 1.0
     },
     "decode_rate_native_scale_only": {
-     "cv2_aruco": 0.9230769230769231,
-     "cv2_std": 0.05128205128205128,
-     "zxing": 0.9743589743589743,
+     "cv2_aruco": 0.9148936170212766,
+     "cv2_std": 0.0425531914893617,
+     "zxing": 0.9787234042553191,
      "zbar": 1.0
     },
-    "rate_all_primary_decoders": 0.9743589743589743,
+    "rate_all_primary_decoders": 0.9574468085106383,
     "rate_any_primary_decoder": 1.0,
     "failures_all_primary": [
-     "emitter 4.2 mm"
+     "emitter 4.2 mm",
+     "camera exposure x1.50"
     ],
     "failures_any_primary": []
    },
@@ -167,15 +168,15 @@
     "cases": 40,
     "decode_rate_scan_attempt": {
      "cv2_aruco": 1.0,
-     "cv2_std": 0.45,
+     "cv2_std": 0.5,
      "zxing": 1.0,
      "zbar": 1.0
     },
     "decode_rate_native_scale_only": {
-     "cv2_aruco": 0.875,
+     "cv2_aruco": 0.95,
      "cv2_std": 0.1,
      "zxing": 1.0,
-     "zbar": 0.925
+     "zbar": 1.0
     },
     "rate_all_primary_decoders": 1.0,
     "rate_any_primary_decoder": 1.0,
@@ -188,7 +189,7 @@
   },
   {
    "id": "O8",
-   "requirement": "Words stay legible over the alignment envelope (yaw +/-1 deg, LED +/-2.5 mm lateral, +2.5/-1.5 mm height, +/-8 mm distance, 0.4 deg tilt): registered IoU >= 0.80",
+   "requirement": "Words stay legible over the envelope (yaw +/-1 deg, LED +/-2.5 mm lateral, +2.5/-1.5 mm height, +/-8 mm distance, 0.4 deg tilt, cap play, 0.3-0.6 % shrinkage, as printed): registered IoU >= 0.80",
    "status": "PASS",
    "metrics": {
     "min_registered_iou_in_envelope": {
@@ -338,6 +339,105 @@
        "in_envelope": true,
        "iou": 0.9459,
        "iou_registered": 0.9459,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "cap play +0.2 mm x",
+       "in_envelope": true,
+       "iou": 0.968,
+       "iou_registered": 0.968,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "cap play +0.2 mm y",
+       "in_envelope": true,
+       "iou": 0.9377,
+       "iou_registered": 0.9663,
+       "image_shift_mm": [
+        0.25,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "cap play 0.15 deg",
+       "in_envelope": true,
+       "iou": 0.9649,
+       "iou_registered": 0.9649,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.3 % (LED set to the printed baseline)",
+       "in_envelope": true,
+       "iou": 0.9362,
+       "iou_registered": 0.9463,
+       "image_shift_mm": [
+        0.0,
+        0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.6 % (LED set to the printed baseline)",
+       "in_envelope": true,
+       "iou": 0.8964,
+       "iou_registered": 0.9188,
+       "image_shift_mm": [
+        0.0,
+        0.75
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.3 %, LED not re-aligned",
+       "in_envelope": true,
+       "iou": 0.9157,
+       "iou_registered": 0.9396,
+       "image_shift_mm": [
+        0.0,
+        0.5
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.6 %, LED not re-aligned (outside)",
+       "in_envelope": false,
+       "iou": 0.8587,
+       "iou_registered": 0.9068,
+       "image_shift_mm": [
+        0.0,
+        1.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "as printed: features < 0.4 mm lost",
+       "in_envelope": true,
+       "iou": 0.9764,
+       "iou_registered": 0.9764,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "as printed: features < 0.6 mm lost (pessimistic)",
+       "in_envelope": true,
+       "iou": 0.9765,
+       "iou_registered": 0.9765,
        "image_shift_mm": [
         0.0,
         0.0
@@ -545,6 +645,105 @@
        "plinth_leak_px": 0
       },
       {
+       "case": "cap play +0.2 mm x",
+       "in_envelope": true,
+       "iou": 0.9252,
+       "iou_registered": 0.961,
+       "image_shift_mm": [
+        0.5,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "cap play +0.2 mm y",
+       "in_envelope": true,
+       "iou": 0.9608,
+       "iou_registered": 0.9608,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "cap play 0.15 deg",
+       "in_envelope": true,
+       "iou": 0.9602,
+       "iou_registered": 0.9602,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.3 % (LED set to the printed baseline)",
+       "in_envelope": true,
+       "iou": 0.933,
+       "iou_registered": 0.9447,
+       "image_shift_mm": [
+        0.0,
+        0.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.6 % (LED set to the printed baseline)",
+       "in_envelope": true,
+       "iou": 0.8859,
+       "iou_registered": 0.9128,
+       "image_shift_mm": [
+        0.0,
+        0.75
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.3 %, LED not re-aligned",
+       "in_envelope": true,
+       "iou": 0.9114,
+       "iou_registered": 0.937,
+       "image_shift_mm": [
+        0.0,
+        0.5
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "print shrinkage 0.6 %, LED not re-aligned (outside)",
+       "in_envelope": false,
+       "iou": 0.8435,
+       "iou_registered": 0.8999,
+       "image_shift_mm": [
+        0.0,
+        1.25
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "as printed: features < 0.4 mm lost",
+       "in_envelope": true,
+       "iou": 0.9736,
+       "iou_registered": 0.9736,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
+       "case": "as printed: features < 0.6 mm lost (pessimistic)",
+       "in_envelope": true,
+       "iou": 0.9734,
+       "iou_registered": 0.9734,
+       "image_shift_mm": [
+        0.0,
+        0.0
+       ],
+       "plinth_leak_px": 0
+      },
+      {
        "case": "yaw -2 (outside)",
        "in_envelope": false,
        "iou": 0.7995,
@@ -605,6 +804,86 @@
    "note": "registered = after the best image translation; an LED offset mainly shifts the picture"
   },
   {
+   "id": "O10",
+   "requirement": "As printed (cap sliced in 0.2 mm layers, features < 0.4 mm and < 0.6 mm removed, gaps < 0.2 mm filled): both words keep IoU >= 0.90",
+   "status": "PASS",
+   "metrics": {
+    "iou": {
+     "jared": {
+      "as printed: features < 0.4 mm lost": 0.9764,
+      "as printed: features < 0.6 mm lost (pessimistic)": 0.9765
+     },
+     "vogler": {
+      "as printed: features < 0.4 mm lost": 0.9736,
+      "as printed: features < 0.6 mm lost (pessimistic)": 0.9734
+     }
+    },
+    "slicing": {
+     "0.4": {
+      "layer_mm": 0.2,
+      "min_feature_mm": 0.4,
+      "gap_fill_mm": 0.2,
+      "cross_section_area_kept_fraction": 0.9997654227679211
+     },
+     "0.6": {
+      "layer_mm": 0.2,
+      "min_feature_mm": 0.6,
+      "gap_fill_mm": 0.2,
+      "cross_section_area_kept_fraction": 0.9994448288068943
+     }
+    }
+   },
+   "note": "the IoU rises slightly because layer staircases enlarge the shadow of sloped cell walls"
+  },
+  {
+   "id": "O11",
+   "requirement": "QR decodes with the lattice anywhere in its groove clearance (0.25 mm, 0.36 deg), with 0.3 / 0.6 % print shrinkage, and at 0.5x / 1.5x camera exposure",
+   "status": "PASS",
+   "metrics": {
+    "camera exposure x0.50": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "camera exposure x1.50": {
+     "cv2_aruco": false,
+     "zxing": true,
+     "zbar": true
+    },
+    "print shrinkage 0.3 %": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "print shrinkage 0.6 %": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "lattice play: 0.25 mm sideways in its groove": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "lattice play: lifted 0.25 mm": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "lattice play: turned 0.36 deg in its groove": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    },
+    "lattice play: tilted 0.36 deg in its groove": {
+     "cv2_aruco": true,
+     "zxing": true,
+     "zbar": true
+    }
+   },
+   "note": "exposure cases need at least one primary decoder; play and shrinkage need all three"
+  },
+  {
    "id": "O9",
    "requirement": "Base, crank, LED rail and screen feet cast no shadow into the active image (word band / QR window with quiet zone) in any state",
    "status": "PASS",
@@ -632,732 +911,1169 @@
   },
   {
    "id": "G1",
-   "requirement": "All exported STL meshes watertight, consistently oriented, single body, right scale",
+   "requirement": "All exported STL meshes watertight, consistently oriented, single body, right scale (volume within 1 % of the BREP) and accurately tessellated (mean deviation < 10 um)",
    "status": "PASS",
    "metrics": {
-    "sculpture_cap": {
-     "file": "sculpture_cap.stl",
-     "group": "sculpture",
-     "triangles": 9166,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 58279.4,
-     "volume_vs_brep_rel_err": 2.83509059913568e-06,
-     "bbox_mm": [
-      119.94,
-      120.42,
-      26.62
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "sculpture_plinth": {
-     "file": "sculpture_plinth.stl",
-     "group": "sculpture",
-     "triangles": 4204,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 95960.9,
-     "volume_vs_brep_rel_err": 2.2988328190763724e-06,
-     "bbox_mm": [
-      116.09,
-      116.09,
-      88.04
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "sculpture_lattice": {
-     "file": "sculpture_lattice.stl",
-     "group": "sculpture",
-     "triangles": 2544,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 9859.6,
-     "volume_vs_brep_rel_err": 2.810489562756699e-07,
-     "bbox_mm": [
-      87.47,
-      79.41,
-      3.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_base_shell": {
-     "file": "mech_base_shell.stl",
-     "group": "mechanism",
-     "triangles": 10608,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 175325.9,
-     "volume_vs_brep_rel_err": 0.00013023724642059257,
-     "bbox_mm": [
-      170.0,
-      170.0,
-      42.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_mid_plate": {
-     "file": "mech_mid_plate.stl",
-     "group": "mechanism",
-     "triangles": 3476,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 62299.1,
-     "volume_vs_brep_rel_err": 2.728597708990475e-05,
-     "bbox_mm": [
-      163.2,
-      163.2,
-      2.5
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_deck": {
-     "file": "mech_deck.stl",
-     "group": "mechanism",
-     "triangles": 17466,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 101044.7,
-     "volume_vs_brep_rel_err": 3.255814090703691e-05,
-     "bbox_mm": [
-      170.0,
-      170.0,
-      17.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_cam": {
-     "file": "mech_cam.stl",
-     "group": "mechanism",
-     "triangles": 16980,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 142191.7,
-     "volume_vs_brep_rel_err": 0.0006841325093645859,
-     "bbox_mm": [
-      123.0,
-      123.0,
-      16.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_turntable": {
-     "file": "mech_turntable.stl",
-     "group": "mechanism",
-     "triangles": 8318,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 73375.6,
-     "volume_vs_brep_rel_err": 0.0009791173150559733,
-     "bbox_mm": [
-      119.98,
-      119.99,
-      33.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_rack_slider": {
-     "file": "mech_rack_slider.stl",
-     "group": "mechanism",
-     "triangles": 852,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 6282.5,
-     "volume_vs_brep_rel_err": 1.017219897080511e-05,
-     "bbox_mm": [
-      26.1,
-      68.63,
-      11.7
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_spacer_a": {
-     "file": "mech_spacer_a.stl",
-     "group": "mechanism",
-     "triangles": 672,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 646.3,
-     "volume_vs_brep_rel_err": 0.0009063108608088806,
-     "bbox_mm": [
-      11.5,
-      11.5,
-      13.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_spacer_b": {
-     "file": "mech_spacer_b.stl",
-     "group": "mechanism",
-     "triangles": 672,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 99.4,
-     "volume_vs_brep_rel_err": 0.0006745921853224393,
-     "bbox_mm": [
-      11.5,
-      11.5,
-      2.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_magnet_cap": {
-     "file": "mech_magnet_cap.stl",
-     "group": "mechanism",
-     "triangles": 1868,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 598.1,
-     "volume_vs_brep_rel_err": 0.00028960838173818854,
-     "bbox_mm": [
-      13.0,
-      26.0,
-      2.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_idler_gear": {
-     "file": "mech_idler_gear.stl",
-     "group": "mechanism",
-     "triangles": 3488,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 6709.2,
-     "volume_vs_brep_rel_err": 0.001561469924082393,
-     "bbox_mm": [
-      36.0,
-      35.76,
-      16.2
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_crank_shaft": {
-     "file": "mech_crank_shaft.stl",
-     "group": "mechanism",
-     "triangles": 4124,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 4603.1,
-     "volume_vs_brep_rel_err": 0.002090805558394827,
-     "bbox_mm": [
-      22.05,
-      22.05,
-      45.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_crank_knob": {
-     "file": "mech_crank_knob.stl",
-     "group": "mechanism",
-     "triangles": 8776,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 7237.3,
-     "volume_vs_brep_rel_err": 6.292326187805365e-05,
-     "bbox_mm": [
-      27.94,
-      28.0,
-      26.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_shutter_follower": {
-     "file": "mech_shutter_follower.stl",
-     "group": "mechanism",
-     "triangles": 1408,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 2824.9,
-     "volume_vs_brep_rel_err": 5.037451059027431e-05,
-     "bbox_mm": [
-      35.6,
-      16.0,
-      7.5
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_vane_shaft": {
-     "file": "mech_vane_shaft.stl",
-     "group": "mechanism",
-     "triangles": 648,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 5452.4,
-     "volume_vs_brep_rel_err": 0.0006229378639020912,
-     "bbox_mm": [
-      112.5,
-      16.15,
-      7.35
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_shutter_vane": {
-     "file": "mech_shutter_vane.stl",
-     "group": "mechanism",
-     "triangles": 1314,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 5949.3,
-     "volume_vs_brep_rel_err": 6.724015023319997e-05,
-     "bbox_mm": [
-      70.0,
-      26.0,
-      57.8
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_rod_trunnion": {
-     "file": "mech_rod_trunnion.stl",
-     "group": "mechanism",
-     "triangles": 1152,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 449.5,
-     "volume_vs_brep_rel_err": 0.0008658920665748607,
-     "bbox_mm": [
-      9.0,
-      9.0,
-      10.5
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_rail_a": {
-     "file": "mech_rail_a.stl",
-     "group": "mechanism",
-     "triangles": 3212,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 34604.1,
-     "volume_vs_brep_rel_err": 1.0944833502559153e-05,
-     "bbox_mm": [
-      173.0,
-      60.0,
-      16.5
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_rail_b": {
-     "file": "mech_rail_b.stl",
-     "group": "mechanism",
-     "triangles": 952,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 30966.8,
-     "volume_vs_brep_rel_err": 3.614439154718764e-07,
-     "bbox_mm": [
-      160.0,
-      40.0,
-      11.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_mast_sled": {
-     "file": "mech_mast_sled.stl",
-     "group": "mechanism",
-     "triangles": 2176,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 60220.3,
-     "volume_vs_brep_rel_err": 0.0001542238658776195,
-     "bbox_mm": [
-      127.81,
-      31.4,
-      102.4
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_mast_column": {
-     "file": "mech_mast_column.stl",
-     "group": "mechanism",
-     "triangles": 816,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 42906.2,
-     "volume_vs_brep_rel_err": 7.137161475767057e-07,
-     "bbox_mm": [
-      154.0,
-      20.0,
-      14.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_led_carriage": {
-     "file": "mech_led_carriage.stl",
-     "group": "mechanism",
-     "triangles": 1136,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 18674.9,
-     "volume_vs_brep_rel_err": 1.3724912833144442e-05,
-     "bbox_mm": [
-      45.5,
-      32.0,
-      24.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_led_head": {
-     "file": "mech_led_head.stl",
-     "group": "mechanism",
-     "triangles": 2224,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 9198.1,
-     "volume_vs_brep_rel_err": 2.0123616498900155e-05,
-     "bbox_mm": [
-      17.4,
-      47.0,
-      46.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_snoot": {
-     "file": "mech_snoot.stl",
-     "group": "mechanism",
-     "triangles": 1508,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 8905.4,
-     "volume_vs_brep_rel_err": 5.731461561926257e-06,
-     "bbox_mm": [
-      50.0,
-      50.0,
-      18.1
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_aperture_plate_2p0": {
-     "file": "mech_aperture_plate_2p0.stl",
-     "group": "mechanism",
-     "triangles": 692,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 777.9,
-     "volume_vs_brep_rel_err": 8.556236437133405e-06,
-     "bbox_mm": [
-      32.0,
-      24.8,
-      1.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_aperture_plate_2p6": {
-     "file": "mech_aperture_plate_2p6.stl",
-     "group": "mechanism",
-     "triangles": 692,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 775.7,
-     "volume_vs_brep_rel_err": 5.282685038675855e-05,
-     "bbox_mm": [
-      32.0,
-      24.8,
-      1.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_aperture_plate_3p0": {
-     "file": "mech_aperture_plate_3p0.stl",
-     "group": "mechanism",
-     "triangles": 692,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 774.0,
-     "volume_vs_brep_rel_err": 2.1542629511115935e-05,
-     "bbox_mm": [
-      32.0,
-      24.8,
-      1.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_aperture_plate_3p6": {
-     "file": "mech_aperture_plate_3p6.stl",
-     "group": "mechanism",
-     "triangles": 692,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 770.9,
-     "volume_vs_brep_rel_err": 3.1069456591341196e-05,
-     "bbox_mm": [
-      32.0,
-      24.8,
-      1.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_screen_foot": {
-     "file": "mech_screen_foot.stl",
-     "group": "mechanism",
-     "triangles": 28,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 58856.0,
-     "volume_vs_brep_rel_err": 5.6712316627393556e-11,
-     "bbox_mm": [
-      42.0,
-      70.0,
-      22.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_clearance_plate": {
-     "file": "mech_coupon_clearance_plate.stl",
-     "group": "mechanism",
-     "triangles": 2052,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 12283.6,
-     "volume_vs_brep_rel_err": 0.00012747494865933824,
-     "bbox_mm": [
-      79.0,
-      36.0,
-      6.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_clearance_plug": {
-     "file": "mech_coupon_clearance_plug.stl",
-     "group": "mechanism",
-     "triangles": 352,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 2168.2,
-     "volume_vs_brep_rel_err": 0.0002904682677274937,
-     "bbox_mm": [
-      8.0,
-      38.0,
-      16.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_bearing": {
-     "file": "mech_coupon_bearing.stl",
-     "group": "mechanism",
-     "triangles": 2136,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 20995.8,
-     "volume_vs_brep_rel_err": 0.00037316366263281795,
-     "bbox_mm": [
-      96.0,
-      34.0,
-      9.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_magnet": {
-     "file": "mech_coupon_magnet.stl",
-     "group": "mechanism",
-     "triangles": 3180,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 10339.0,
-     "volume_vs_brep_rel_err": 0.0001305340890513287,
-     "bbox_mm": [
-      66.0,
-      34.0,
-      6.2
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_fasteners": {
-     "file": "mech_coupon_fasteners.stl",
-     "group": "mechanism",
-     "triangles": 3180,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 12331.4,
-     "volume_vs_brep_rel_err": 3.8493700884841774e-05,
-     "bbox_mm": [
-      70.0,
-      26.0,
-      8.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_rack_bed": {
-     "file": "mech_coupon_rack_bed.stl",
-     "group": "mechanism",
-     "triangles": 356,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 10599.5,
-     "volume_vs_brep_rel_err": 3.491832587525492e-05,
-     "bbox_mm": [
-      64.0,
-      42.17,
-      10.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_rack": {
-     "file": "mech_coupon_rack.stl",
-     "group": "mechanism",
-     "triangles": 156,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 1713.0,
-     "volume_vs_brep_rel_err": 1.88137468231121e-05,
-     "bbox_mm": [
-      42.41,
-      8.38,
-      6.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
-    },
-    "mech_coupon_pinion": {
-     "file": "mech_coupon_pinion.stl",
-     "group": "mechanism",
-     "triangles": 3520,
-     "watertight": true,
-     "winding_consistent": true,
-     "bodies": 1,
-     "volume_mm3": 2415.9,
-     "volume_vs_brep_rel_err": 0.0021616249407789513,
-     "bbox_mm": [
-      27.6,
-      27.6,
-      6.0
-     ],
-     "degenerate_faces": 0,
-     "valid_brep": true,
-     "fits_bed": true
+    "files": 42,
+    "worst_volume_rel_err": 0.0021616249407789513,
+    "worst_mean_surface_deviation_um": 3.2428276519230606,
+    "per_file": {
+     "sculpture_cap": {
+      "file": "sculpture_cap.stl",
+      "group": "sculpture",
+      "triangles": 9166,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 58279.4,
+      "volume_vs_brep_rel_err": 2.83509059913568e-06,
+      "mean_surface_deviation_um": 0.004600070054474199,
+      "bbox_mm": [
+       119.94,
+       120.42,
+       26.62
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "sculpture_plinth": {
+      "file": "sculpture_plinth.stl",
+      "group": "sculpture",
+      "triangles": 4204,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 95960.9,
+      "volume_vs_brep_rel_err": 2.2988328190763724e-06,
+      "mean_surface_deviation_um": 0.0034816280475227016,
+      "bbox_mm": [
+       116.09,
+       116.09,
+       88.04
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "sculpture_lattice": {
+      "file": "sculpture_lattice.stl",
+      "group": "sculpture",
+      "triangles": 2544,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 9859.6,
+      "volume_vs_brep_rel_err": 2.810489562756699e-07,
+      "mean_surface_deviation_um": 0.0002069735946743276,
+      "bbox_mm": [
+       87.47,
+       79.41,
+       3.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_base_shell": {
+      "file": "mech_base_shell.stl",
+      "group": "mechanism",
+      "triangles": 10608,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 175325.9,
+      "volume_vs_brep_rel_err": 0.00013023724642059257,
+      "mean_surface_deviation_um": 0.1905411818105808,
+      "bbox_mm": [
+       170.0,
+       170.0,
+       42.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_mid_plate": {
+      "file": "mech_mid_plate.stl",
+      "group": "mechanism",
+      "triangles": 3476,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 62299.1,
+      "volume_vs_brep_rel_err": 2.728597708990475e-05,
+      "mean_surface_deviation_um": 0.031797878613740733,
+      "bbox_mm": [
+       163.2,
+       163.2,
+       2.5
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_deck": {
+      "file": "mech_deck.stl",
+      "group": "mechanism",
+      "triangles": 17466,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 101044.7,
+      "volume_vs_brep_rel_err": 3.255814090703691e-05,
+      "mean_surface_deviation_um": 0.050542800323979675,
+      "bbox_mm": [
+       170.0,
+       170.0,
+       17.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_cam": {
+      "file": "mech_cam.stl",
+      "group": "mechanism",
+      "triangles": 16980,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 142191.7,
+      "volume_vs_brep_rel_err": 0.0006841325093645859,
+      "mean_surface_deviation_um": 2.442595817240732,
+      "bbox_mm": [
+       123.0,
+       123.0,
+       16.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_turntable": {
+      "file": "mech_turntable.stl",
+      "group": "mechanism",
+      "triangles": 8318,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 73375.6,
+      "volume_vs_brep_rel_err": 0.0009791173150559733,
+      "mean_surface_deviation_um": 2.335440273646192,
+      "bbox_mm": [
+       119.98,
+       119.99,
+       33.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_rack_slider": {
+      "file": "mech_rack_slider.stl",
+      "group": "mechanism",
+      "triangles": 852,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 6282.5,
+      "volume_vs_brep_rel_err": 1.017219897080511e-05,
+      "mean_surface_deviation_um": 0.01719505358023521,
+      "bbox_mm": [
+       26.1,
+       68.63,
+       11.7
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_spacer_a": {
+      "file": "mech_spacer_a.stl",
+      "group": "mechanism",
+      "triangles": 672,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 646.3,
+      "volume_vs_brep_rel_err": 0.0009063108608088806,
+      "mean_surface_deviation_um": 0.645774579646219,
+      "bbox_mm": [
+       11.5,
+       11.5,
+       13.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_spacer_b": {
+      "file": "mech_spacer_b.stl",
+      "group": "mechanism",
+      "triangles": 672,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 99.4,
+      "volume_vs_brep_rel_err": 0.0006745921853224393,
+      "mean_surface_deviation_um": 0.2999045541966908,
+      "bbox_mm": [
+       11.5,
+       11.5,
+       2.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_magnet_cap": {
+      "file": "mech_magnet_cap.stl",
+      "group": "mechanism",
+      "triangles": 1868,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 598.1,
+      "volume_vs_brep_rel_err": 0.00028960838173818854,
+      "mean_surface_deviation_um": 0.2127655080302198,
+      "bbox_mm": [
+       13.0,
+       26.0,
+       2.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_idler_gear": {
+      "file": "mech_idler_gear.stl",
+      "group": "mechanism",
+      "triangles": 3488,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 6709.2,
+      "volume_vs_brep_rel_err": 0.001561469924082393,
+      "mean_surface_deviation_um": 2.6479702935433407,
+      "bbox_mm": [
+       36.0,
+       35.76,
+       16.2
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_crank_shaft": {
+      "file": "mech_crank_shaft.stl",
+      "group": "mechanism",
+      "triangles": 4124,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 4603.1,
+      "volume_vs_brep_rel_err": 0.002090805558394827,
+      "mean_surface_deviation_um": 3.2428276519230606,
+      "bbox_mm": [
+       22.05,
+       22.05,
+       45.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_crank_knob": {
+      "file": "mech_crank_knob.stl",
+      "group": "mechanism",
+      "triangles": 8776,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 7237.3,
+      "volume_vs_brep_rel_err": 6.292326187805365e-05,
+      "mean_surface_deviation_um": 0.14972163432941007,
+      "bbox_mm": [
+       27.94,
+       28.0,
+       26.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_shutter_follower": {
+      "file": "mech_shutter_follower.stl",
+      "group": "mechanism",
+      "triangles": 1408,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 2824.9,
+      "volume_vs_brep_rel_err": 5.037451059027431e-05,
+      "mean_surface_deviation_um": 0.07404010199058361,
+      "bbox_mm": [
+       35.6,
+       16.0,
+       7.5
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_vane_shaft": {
+      "file": "mech_vane_shaft.stl",
+      "group": "mechanism",
+      "triangles": 648,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 5452.4,
+      "volume_vs_brep_rel_err": 0.0006229378639020912,
+      "mean_surface_deviation_um": 1.1080199814765113,
+      "bbox_mm": [
+       112.5,
+       16.15,
+       7.35
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_shutter_vane": {
+      "file": "mech_shutter_vane.stl",
+      "group": "mechanism",
+      "triangles": 1314,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 5949.3,
+      "volume_vs_brep_rel_err": 6.724015023319997e-05,
+      "mean_surface_deviation_um": 0.06720151621475691,
+      "bbox_mm": [
+       70.0,
+       26.0,
+       57.8
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_rod_trunnion": {
+      "file": "mech_rod_trunnion.stl",
+      "group": "mechanism",
+      "triangles": 1152,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 449.5,
+      "volume_vs_brep_rel_err": 0.0008658920665748607,
+      "mean_surface_deviation_um": 0.8449751041067163,
+      "bbox_mm": [
+       9.0,
+       9.0,
+       10.5
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_rail_a": {
+      "file": "mech_rail_a.stl",
+      "group": "mechanism",
+      "triangles": 3228,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 35725.4,
+      "volume_vs_brep_rel_err": 1.0042296205587005e-05,
+      "mean_surface_deviation_um": 0.016296872274179676,
+      "bbox_mm": [
+       173.0,
+       60.0,
+       34.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_rail_b": {
+      "file": "mech_rail_b.stl",
+      "group": "mechanism",
+      "triangles": 952,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 30966.8,
+      "volume_vs_brep_rel_err": 3.614439154718764e-07,
+      "mean_surface_deviation_um": 0.000579700073482478,
+      "bbox_mm": [
+       160.0,
+       40.0,
+       11.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_mast_sled": {
+      "file": "mech_mast_sled.stl",
+      "group": "mechanism",
+      "triangles": 2176,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 60220.3,
+      "volume_vs_brep_rel_err": 0.0001542238658776195,
+      "mean_surface_deviation_um": 0.3875195570502746,
+      "bbox_mm": [
+       127.81,
+       31.4,
+       102.4
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_mast_column": {
+      "file": "mech_mast_column.stl",
+      "group": "mechanism",
+      "triangles": 816,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 42906.2,
+      "volume_vs_brep_rel_err": 7.137161475767057e-07,
+      "mean_surface_deviation_um": 0.002700984904879053,
+      "bbox_mm": [
+       154.0,
+       20.0,
+       14.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_led_carriage": {
+      "file": "mech_led_carriage.stl",
+      "group": "mechanism",
+      "triangles": 1136,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 18674.9,
+      "volume_vs_brep_rel_err": 1.3724912833144442e-05,
+      "mean_surface_deviation_um": 0.03241292440457535,
+      "bbox_mm": [
+       45.5,
+       32.0,
+       24.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_led_head": {
+      "file": "mech_led_head.stl",
+      "group": "mechanism",
+      "triangles": 2224,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 9198.1,
+      "volume_vs_brep_rel_err": 2.0123616498900155e-05,
+      "mean_surface_deviation_um": 0.028947416544682514,
+      "bbox_mm": [
+       17.4,
+       47.0,
+       46.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_snoot": {
+      "file": "mech_snoot.stl",
+      "group": "mechanism",
+      "triangles": 1508,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 8905.4,
+      "volume_vs_brep_rel_err": 5.731461561926257e-06,
+      "mean_surface_deviation_um": 0.005526401016660443,
+      "bbox_mm": [
+       50.0,
+       50.0,
+       18.1
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_aperture_plate_2p0": {
+      "file": "mech_aperture_plate_2p0.stl",
+      "group": "mechanism",
+      "triangles": 692,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 777.9,
+      "volume_vs_brep_rel_err": 8.556236437133405e-06,
+      "mean_surface_deviation_um": 0.0039424628598755075,
+      "bbox_mm": [
+       32.0,
+       24.8,
+       1.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_aperture_plate_2p6": {
+      "file": "mech_aperture_plate_2p6.stl",
+      "group": "mechanism",
+      "triangles": 692,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 775.7,
+      "volume_vs_brep_rel_err": 5.282685038675855e-05,
+      "mean_surface_deviation_um": 0.024307453491975443,
+      "bbox_mm": [
+       32.0,
+       24.8,
+       1.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_aperture_plate_3p0": {
+      "file": "mech_aperture_plate_3p0.stl",
+      "group": "mechanism",
+      "triangles": 692,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 774.0,
+      "volume_vs_brep_rel_err": 2.1542629511115935e-05,
+      "mean_surface_deviation_um": 0.009904053203579156,
+      "bbox_mm": [
+       32.0,
+       24.8,
+       1.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_aperture_plate_3p6": {
+      "file": "mech_aperture_plate_3p6.stl",
+      "group": "mechanism",
+      "triangles": 692,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 770.9,
+      "volume_vs_brep_rel_err": 3.1069456591341196e-05,
+      "mean_surface_deviation_um": 0.014263411890615729,
+      "bbox_mm": [
+       32.0,
+       24.8,
+       1.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_screen_foot": {
+      "file": "mech_screen_foot.stl",
+      "group": "mechanism",
+      "triangles": 28,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 58856.0,
+      "volume_vs_brep_rel_err": 5.6712316627393556e-11,
+      "mean_surface_deviation_um": 2.5911844083394815e-07,
+      "bbox_mm": [
+       42.0,
+       70.0,
+       22.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_clearance_plate": {
+      "file": "mech_coupon_clearance_plate.stl",
+      "group": "mechanism",
+      "triangles": 2052,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 12283.6,
+      "volume_vs_brep_rel_err": 0.00012747494865933824,
+      "mean_surface_deviation_um": 0.20736387871954406,
+      "bbox_mm": [
+       79.0,
+       36.0,
+       6.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_clearance_plug": {
+      "file": "mech_coupon_clearance_plug.stl",
+      "group": "mechanism",
+      "triangles": 352,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 2168.2,
+      "volume_vs_brep_rel_err": 0.0002904682677274937,
+      "mean_surface_deviation_um": 0.4530320838849,
+      "bbox_mm": [
+       8.0,
+       38.0,
+       16.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_bearing": {
+      "file": "mech_coupon_bearing.stl",
+      "group": "mechanism",
+      "triangles": 2136,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 20995.8,
+      "volume_vs_brep_rel_err": 0.00037316366263281795,
+      "mean_surface_deviation_um": 0.7698707479194853,
+      "bbox_mm": [
+       96.0,
+       34.0,
+       9.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_magnet": {
+      "file": "mech_coupon_magnet.stl",
+      "group": "mechanism",
+      "triangles": 3180,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 10339.0,
+      "volume_vs_brep_rel_err": 0.0001305340890513287,
+      "mean_surface_deviation_um": 0.19754906616647905,
+      "bbox_mm": [
+       66.0,
+       34.0,
+       6.2
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_fasteners": {
+      "file": "mech_coupon_fasteners.stl",
+      "group": "mechanism",
+      "triangles": 3180,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 12331.4,
+      "volume_vs_brep_rel_err": 3.8493700884841774e-05,
+      "mean_surface_deviation_um": 0.07555245348791156,
+      "bbox_mm": [
+       70.0,
+       26.0,
+       8.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_rack_bed": {
+      "file": "mech_coupon_rack_bed.stl",
+      "group": "mechanism",
+      "triangles": 356,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 10599.5,
+      "volume_vs_brep_rel_err": 3.491832587525492e-05,
+      "mean_surface_deviation_um": 0.05158949037956426,
+      "bbox_mm": [
+       64.0,
+       42.17,
+       10.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_rack": {
+      "file": "mech_coupon_rack.stl",
+      "group": "mechanism",
+      "triangles": 156,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 1713.0,
+      "volume_vs_brep_rel_err": 1.88137468231121e-05,
+      "mean_surface_deviation_um": 0.023099940170382943,
+      "bbox_mm": [
+       42.41,
+       8.38,
+       6.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "mech_coupon_pinion": {
+      "file": "mech_coupon_pinion.stl",
+      "group": "mechanism",
+      "triangles": 3520,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 2415.9,
+      "volume_vs_brep_rel_err": 0.0021616249407789513,
+      "mean_surface_deviation_um": 2.7783667900557116,
+      "bbox_mm": [
+       27.6,
+       27.6,
+       6.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "name_only_riser": {
+      "file": "name_only_riser.stl",
+      "group": "prototype",
+      "triangles": 2144,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 69183.6,
+      "volume_vs_brep_rel_err": 1.0645197310611088e-06,
+      "mean_surface_deviation_um": 0.0010297114849287887,
+      "bbox_mm": [
+       115.71,
+       115.71,
+       88.04
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "qr_coupon_stand": {
+      "file": "qr_coupon_stand.stl",
+      "group": "prototype",
+      "triangles": 28,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 45673.0,
+      "volume_vs_brep_rel_err": 8.8533249437578e-07,
+      "mean_surface_deviation_um": 0.0034150004267461853,
+      "bbox_mm": [
+       95.04,
+       36.0,
+       14.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     },
+     "optical_coupon": {
+      "file": "optical_coupon.stl",
+      "group": "prototype",
+      "triangles": 756,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "volume_mm3": 3897.2,
+      "volume_vs_brep_rel_err": 6.24258167688426e-07,
+      "mean_surface_deviation_um": 0.00045844829636547835,
+      "bbox_mm": [
+       66.0,
+       43.8,
+       3.0
+      ],
+      "degenerate_faces": 0,
+      "self_intersecting_faces": 0,
+      "valid_brep": true,
+      "fits_bed": true
+     }
     }
    }
   },
   {
-   "id": "G2",
-   "requirement": "STEP exports round-trip (valid solids, volume preserved)",
+   "id": "G1b",
+   "requirement": "No self-intersecting faces in any exported STL (MeshLab per-face test)",
    "status": "PASS",
    "metrics": {
-    "sculpture_plinth": {
-     "volume_rel_err": 2.1207891940140182e-07,
-     "valid": true,
-     "solids": 1
-    },
-    "sculpture_lattice": {
-     "volume_rel_err": 3.113791295888967e-07,
-     "valid": true,
-     "solids": 1
-    },
-    "sculpture_cap": {
-     "volume_rel_err": 1.5863032310822497e-07,
-     "valid": true,
-     "solids": 1
+    "files": 42,
+    "self_intersecting_faces_total": 0,
+    "files_with_self_intersections": []
+   }
+  },
+  {
+   "id": "G2",
+   "requirement": "Every STEP export round-trips (re-imported solid valid, volume preserved)",
+   "status": "PASS",
+   "metrics": {
+    "files": 42,
+    "worst_volume_rel_err": 0.00025784186660069363,
+    "tolerance": "max(1e-4 x V, 0.06 mm^3) - manifests round volumes to 0.1 mm^3",
+    "per_file": {
+     "sculpture_cap": {
+      "volume_rel_err": 1.5863032310822497e-07,
+      "volume_abs_err_mm3": 0.0092,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "sculpture_plinth": {
+      "volume_rel_err": 2.1207891940140182e-07,
+      "volume_abs_err_mm3": 0.0204,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "sculpture_lattice": {
+      "volume_rel_err": 3.113791295888967e-07,
+      "volume_abs_err_mm3": 0.0031,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_base_shell": {
+      "volume_rel_err": 1.8838559324751762e-07,
+      "volume_abs_err_mm3": 0.033,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_mid_plate": {
+      "volume_rel_err": 6.291641117684936e-08,
+      "volume_abs_err_mm3": 0.0039,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_deck": {
+      "volume_rel_err": 5.445188817750576e-08,
+      "volume_abs_err_mm3": 0.0055,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_cam": {
+      "volume_rel_err": 1.3128126274572714e-07,
+      "volume_abs_err_mm3": 0.0187,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_turntable": {
+      "volume_rel_err": 1.8917314256567266e-08,
+      "volume_abs_err_mm3": 0.0014,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_rack_slider": {
+      "volume_rel_err": 6.127727510411204e-06,
+      "volume_abs_err_mm3": 0.0385,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_spacer_a": {
+      "volume_rel_err": 2.5906982878408815e-05,
+      "volume_abs_err_mm3": 0.0168,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_spacer_b": {
+      "volume_rel_err": 0.00025784186660069363,
+      "volume_abs_err_mm3": 0.0257,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_magnet_cap": {
+      "volume_rel_err": 1.592219277681637e-05,
+      "volume_abs_err_mm3": 0.0095,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_idler_gear": {
+      "volume_rel_err": 7.2585250158915105e-06,
+      "volume_abs_err_mm3": 0.0488,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_crank_shaft": {
+      "volume_rel_err": 5.008092785634175e-06,
+      "volume_abs_err_mm3": 0.0231,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_crank_knob": {
+      "volume_rel_err": 3.626509264883362e-06,
+      "volume_abs_err_mm3": 0.0262,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_shutter_follower": {
+      "volume_rel_err": 1.7037688065062564e-05,
+      "volume_abs_err_mm3": 0.0481,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_vane_shaft": {
+      "volume_rel_err": 2.3496176761153507e-06,
+      "volume_abs_err_mm3": 0.0128,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_shutter_vane": {
+      "volume_rel_err": 7.412694687644579e-07,
+      "volume_abs_err_mm3": 0.0044,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_rod_trunnion": {
+      "volume_rel_err": 5.625856800097186e-06,
+      "volume_abs_err_mm3": 0.0025,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_rail_a": {
+      "volume_rel_err": 1.2172650194471407e-06,
+      "volume_abs_err_mm3": 0.0435,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_rail_b": {
+      "volume_rel_err": 3.222876905554955e-08,
+      "volume_abs_err_mm3": 0.001,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_mast_sled": {
+      "volume_rel_err": 4.738503207281279e-07,
+      "volume_abs_err_mm3": 0.0285,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_mast_column": {
+      "volume_rel_err": 1.1342265928656912e-06,
+      "volume_abs_err_mm3": 0.0487,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_led_carriage": {
+      "volume_rel_err": 1.3548603661857102e-06,
+      "volume_abs_err_mm3": 0.0253,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_led_head": {
+      "volume_rel_err": 3.396613272892792e-06,
+      "volume_abs_err_mm3": 0.0312,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_snoot": {
+      "volume_rel_err": 3.7819087352160563e-06,
+      "volume_abs_err_mm3": 0.0337,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_aperture_plate_2p0": {
+      "volume_rel_err": 1.0236878707975496e-05,
+      "volume_abs_err_mm3": 0.008,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_aperture_plate_2p6": {
+      "volume_rel_err": 3.137527533288246e-05,
+      "volume_abs_err_mm3": 0.0243,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_aperture_plate_3p0": {
+      "volume_rel_err": 4.516031645313303e-05,
+      "volume_abs_err_mm3": 0.035,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_aperture_plate_3p6": {
+      "volume_rel_err": 5.8543017237994416e-05,
+      "volume_abs_err_mm3": 0.0451,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_screen_foot": {
+      "volume_rel_err": 1.2362303952330138e-16,
+      "volume_abs_err_mm3": 0.0,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_clearance_plate": {
+      "volume_rel_err": 1.7715406273127989e-06,
+      "volume_abs_err_mm3": 0.0218,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_clearance_plug": {
+      "volume_rel_err": 2.2821667678522978e-05,
+      "volume_abs_err_mm3": 0.0495,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_bearing": {
+      "volume_rel_err": 9.288540059649666e-07,
+      "volume_abs_err_mm3": 0.0195,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_magnet": {
+      "volume_rel_err": 1.8823690210643755e-06,
+      "volume_abs_err_mm3": 0.0195,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_fasteners": {
+      "volume_rel_err": 2.3911606638344475e-06,
+      "volume_abs_err_mm3": 0.0295,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_rack_bed": {
+      "volume_rel_err": 3.926716094611081e-06,
+      "volume_abs_err_mm3": 0.0416,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_rack": {
+      "volume_rel_err": 1.8790870251643007e-05,
+      "volume_abs_err_mm3": 0.0322,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "mech_coupon_pinion": {
+      "volume_rel_err": 1.1638474415939352e-05,
+      "volume_abs_err_mm3": 0.0282,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "name_only_riser": {
+      "volume_rel_err": 5.799164070976176e-07,
+      "volume_abs_err_mm3": 0.0401,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "qr_coupon_stand": {
+      "volume_rel_err": 8.757909485603564e-07,
+      "volume_abs_err_mm3": 0.04,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     },
+     "optical_coupon": {
+      "volume_rel_err": 6.414861962812521e-07,
+      "volume_abs_err_mm3": 0.0025,
+      "within_tolerance": true,
+      "valid": true,
+      "solids": 1
+     }
     }
    }
   },
@@ -1366,7 +2082,7 @@
    "requirement": "Feasibility gate A (name-only) evidence recorded",
    "status": "PASS",
    "metrics": {
-    "runtime_s": 7.5
+    "runtime_s": 7.1
    },
    "artifacts": [
     "validation/feasibility_name-only.json"
@@ -1377,7 +2093,7 @@
    "requirement": "Feasibility gate B (qr-only) evidence recorded",
    "status": "PASS",
    "metrics": {
-    "runtime_s": 31.3
+    "runtime_s": 30.4
    },
    "artifacts": [
     "validation/feasibility_qr-only.json"
@@ -1388,10 +2104,101 @@
    "requirement": "Feasibility gate C (integrated) evidence recorded",
    "status": "PASS",
    "metrics": {
-    "runtime_s": 129.3
+    "runtime_s": 124.7
    },
    "artifacts": [
     "validation/feasibility_integrated.json"
+   ]
+  },
+  {
+   "id": "FP",
+   "requirement": "Design point lies on the robust plateau of the module-size / emitter-size trade-off",
+   "status": "PASS",
+   "metrics": {
+    "modules": [
+     {
+      "module_mm": 1.8,
+      "sculpture_height_mm": 101.38028121948243,
+      "qr_on_screen_mm": 74.82993197278911,
+      "qr_rate_combined": 1.0,
+      "qr_rate_hard": 0.8333333333333334,
+      "yaw_window_deg": 6.0
+     },
+     {
+      "module_mm": 2.0,
+      "sculpture_height_mm": 108.02028121948243,
+      "qr_on_screen_mm": 84.2911877394636,
+      "qr_rate_combined": 1.0,
+      "qr_rate_hard": 0.9166666666666666,
+      "yaw_window_deg": 7.0
+     },
+     {
+      "module_mm": 2.2,
+      "sculpture_height_mm": 114.66028121948243,
+      "qr_on_screen_mm": 94.01709401709402,
+      "qr_rate_combined": 1.0,
+      "qr_rate_hard": 1.0,
+      "yaw_window_deg": 8.0
+     },
+     {
+      "module_mm": 2.4,
+      "sculpture_height_mm": 121.30028121948243,
+      "qr_on_screen_mm": 104.01891252955083,
+      "qr_rate_combined": 1.0,
+      "qr_rate_hard": 0.9583333333333334,
+      "yaw_window_deg": 8.0
+     },
+     {
+      "module_mm": 2.6,
+      "sculpture_height_mm": 127.94028121948243,
+      "qr_on_screen_mm": 114.30855315747402,
+      "qr_rate_combined": 1.0,
+      "qr_rate_hard": 0.9583333333333334,
+      "yaw_window_deg": 8.0
+     }
+    ],
+    "emitters": [
+     {
+      "emitter_mm": 1.0,
+      "iou_jared": 0.9743544591544335,
+      "iou_vogler": 0.9734756146780105,
+      "qr_rate_combined": 0.375
+     },
+     {
+      "emitter_mm": 1.6,
+      "iou_jared": 0.9738690733362136,
+      "iou_vogler": 0.9722163958760225,
+      "qr_rate_combined": 0.5625
+     },
+     {
+      "emitter_mm": 2.3,
+      "iou_jared": 0.9721920347759381,
+      "iou_vogler": 0.969983565881481,
+      "qr_rate_combined": 1.0
+     },
+     {
+      "emitter_mm": 3.0,
+      "iou_jared": 0.9694853644537976,
+      "iou_vogler": 0.9663548096707819,
+      "qr_rate_combined": 1.0
+     },
+     {
+      "emitter_mm": 3.4,
+      "iou_jared": 0.9676505237685866,
+      "iou_vogler": 0.963596983795925,
+      "qr_rate_combined": 1.0
+     },
+     {
+      "emitter_mm": 4.0,
+      "iou_jared": 0.963497049305159,
+      "iou_vogler": 0.958180132365636,
+      "qr_rate_combined": 1.0
+     }
+    ]
+   },
+   "artifacts": [
+    "validation/feasibility_tradeoff.json",
+    "renders/tradeoff.png"
    ]
   },
   {
@@ -2171,8 +2978,8 @@
      },
      "mech_deck": {
       "status": "SLICED",
-      "filament_g": 89.46,
-      "time": "10h 42m 32s"
+      "filament_g": 90.29,
+      "time": "10h 47m 48s"
      },
      "mech_idler_gear": {
       "status": "SLICED",
@@ -2186,8 +2993,8 @@
      },
      "mech_led_head": {
       "status": "SLICED",
-      "filament_g": 10.58,
-      "time": "1h 5m 53s"
+      "filament_g": 10.76,
+      "time": "1h 7m 2s"
      },
      "mech_magnet_cap": {
       "status": "SLICED",
@@ -2216,8 +3023,8 @@
      },
      "mech_rail_a": {
       "status": "SLICED",
-      "filament_g": 29.82,
-      "time": "3h 11m 12s"
+      "filament_g": 31.15,
+      "time": "3h 33m 58s"
      },
      "mech_rail_b": {
       "status": "SLICED",
@@ -2226,8 +3033,8 @@
      },
      "mech_rod_trunnion": {
       "status": "SLICED",
-      "filament_g": 0.58,
-      "time": "6m 31s"
+      "filament_g": 0.61,
+      "time": "6m 41s"
      },
      "mech_screen_foot": {
       "status": "SLICED",
@@ -2266,8 +3073,8 @@
      },
      "mech_vane_shaft": {
       "status": "SLICED",
-      "filament_g": 4.6,
-      "time": "25m 49s"
+      "filament_g": 4.86,
+      "time": "27m 28s"
      },
      "sculpture_cap": {
       "status": "SLICED",
@@ -2300,7 +3107,7 @@
       "time": "1h 39m 14s"
      }
     },
-    "production_filament_total_g": 950.0,
+    "production_filament_total_g": 952.6,
     "tie_toolpath_check": {
      "status": "PASS",
      "layers_checked": [
@@ -2322,31 +3129,19 @@
       "Floating bridge anchors, Long bridging extrusions"
      ],
      "mech_deck": [
-      "Low bed adhesion, Long bridging extrusions"
-     ],
-     "mech_led_head": [
-      "Low bed adhesion"
+      "Long bridging extrusions"
      ],
      "mech_mast_sled": [
       "Floating bridge anchors, Long bridging extrusions"
      ],
-     "mech_rail_a": [
-      "Collapsing overhang, Long bridging extrusions"
-     ],
      "mech_rail_b": [
       "Floating bridge anchors, Long bridging extrusions"
-     ],
-     "mech_rod_trunnion": [
-      "Low bed adhesion"
      ],
      "mech_snoot": [
       "Floating bridge anchors, Loose extrusions, Long bridging extrusions"
      ],
      "mech_turntable": [
       "Floating bridge anchors, Long bridging extrusions"
-     ],
-     "mech_vane_shaft": [
-      "Low bed adhesion"
      ]
     }
    },

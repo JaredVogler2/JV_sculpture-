@@ -61,13 +61,16 @@ def rail_a(cfg) -> Part:
                .workplane(offset=1.71).circle(1.7).loft(combine=True))
         body = body.cut(csk)
     # rod rests (low blocks under the rod) and finger guards (arches) in the open channel
+    hw, rib, rt = g["hw"], g["rib"], g["rib_top"]
     for x in (-125.0, -185.0):
         body = body.union(box(x - 3, x + 3, -5.0, 5.0, zt + g["floor"] - 0.01, rod_z(cfg, x) - 1.7))
-        for s_ in (-1, 1):
-            body = body.union(box(x + 12, x + 16, s_ * (g["hw"] - g["rib"]), s_ * g["hw"], g["rib_top"] - 0.01, g["rib_top"] + 5.5))
-        body = body.union(box(x + 12, x + 16, -g["hw"], g["hw"], g["rib_top"] + 3.0, g["rib_top"] + 5.5))
+        # finger guard over the push rod: a 45 deg gable (no bridge, no support; a flat bar
+        # here was flagged "collapsing overhang" by the slicer)
+        prof = [(-hw, rt - 0.01), (-(hw - rib), rt - 0.01), (0.0, rt + (hw - rib)), (hw - rib, rt - 0.01),
+                (hw, rt - 0.01), (hw, rt + 3.0), (0.0, rt + 3.0 + hw), (-hw, rt + 3.0)]
+        body = body.union(cq.Workplane("YZ").workplane(offset=x + 12.0).polyline(prof).close().extrude(4.0))
     return Part("rail_a", body, [], None, print_orientation="channel floor on the bed",
-                supports="none (two 32 mm bridges)", notes="3 perimeters, 20 % infill", infill=0.5)
+                supports="none (finger guards are 45 deg gables)", notes="3 perimeters, 20 % infill", infill=0.5)
 
 
 def rail_b(cfg) -> Part:
