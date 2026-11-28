@@ -7,3 +7,5 @@ outputs/cache/
 *.npy
 *.npz
 .DS_Store
+outputs/step/mech_assembly.step
+outputs/cache_feas.log

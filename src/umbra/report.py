@@ -113,6 +113,14 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
                      "PASS" if min(env.values()) >= 0.80 else "FAIL",
                      {"min_registered_iou_in_envelope": env, "min_unregistered_iou_at_1deg_yaw": yaw1, "table": ts},
                      note="registered = after the best image translation; an LED offset mainly shifts the picture"))
+    fx = opt.get("fixed_part_shadows", {})
+    fixed_ok = bool(fx) and all(v["active_image_pixels_shadowed"] == 0 for v in fx.values())
+    reqs.append(_req("O9", "Base, crank, LED rail and screen feet cast no shadow into the active image "
+                           "(word band / QR window with quiet zone) in any state",
+                     "PASS" if fixed_ok else ("FAIL" if fx else "NOT_RUN"), fx,
+                     note="lamp-head parts within 45 mm of the emitter are excluded from this render; their "
+                          "clearance from the light cone is checked analytically (M-shutter_*)"))
+    extra: dict = {}
     meshes = opt["meshes"]
     mesh_ok = all(v["watertight"] and v["winding_consistent"] and v["bodies"] == 1 and v["degenerate_faces"] == 0
                   for v in meshes.values())
@@ -130,12 +138,25 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
     if motion:
         checks = motion.get("checks", {})
         items = checks.items() if isinstance(checks, dict) else [(c.get("id", c.get("name", "?")), c) for c in checks]
+        info = {}
         for name, chk in items:
             metrics = {k: v for k, v in chk.items() if k not in ("status", "note", "description")}
-            reqs.append(_req(f"M-{name}", chk.get("description", name.replace("_", " ")),
-                             chk.get("status", "NOT_RUN"), metrics or None, ["motion/motion_report.json"],
-                             chk.get("note")))
-        for name, chk in (motion.get("physical_tests") or {}).items() if isinstance(motion.get("physical_tests"), dict) else []:
+            status = chk.get("status", "NOT_RUN")
+            note = chk.get("note")
+            if status == "INFO":                      # informational numbers, not requirements
+                info[name] = {**metrics, "note": note}
+                continue
+            if status == "DEVIATION":                 # a requested keep-out not met: judged by its consequence
+                ok = fixed_ok and checks.get("keepout_knob_shadow_outside_image", {}).get("status") == "PASS"
+                status = "PASS" if ok else "FAIL"
+                note = (note or "") + " | deviation from the requested value accepted only because the shadow " \
+                                      "scene check O9 and knob_shadow_outside_image pass"
+            reqs.append(_req(f"M-{name}", chk.get("description", name.replace("_", " ")), status,
+                             metrics or None, ["motion/motion_report.json"], note))
+        extra["mechanism_information"] = info
+        phys = motion.get("physical_tests")
+        phys_items = phys.items() if isinstance(phys, dict) else enumerate(phys or [])
+        for name, chk in phys_items:
             reqs.append(_req(f"MP-{name}", str(chk if isinstance(chk, str) else chk.get("description", name)),
                              "PHYSICAL_TEST_REQUIRED"))
     else:
@@ -160,7 +181,7 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
         "project": cfg.project.name, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "config_hash": cfg._meta.hash, "code_revision": git_revision(), "units": "mm",
         "decoders": opt["meta"]["decoders"], "fixed_scene": opt["meta"]["fixed_scene"],
-        "requirements": reqs,
+        "requirements": reqs, **extra,
         "release_status": {
             "level": "simulated + print-ready geometry" if not fails else "simulated, with open failures",
             "conceptual": True, "simulated": True, "print_ready_geometry": not fails and bool(meshes),

@@ -26,31 +26,58 @@ def lattice_variants(cfg: Cfg, built: dict, exported_mesh, offsets=(-0.10, -0.05
     return out
 
 
+def manifest_parts(out_root: Path) -> list[dict]:
+    """Normalised part records from the sculpture and mechanism manifests."""
+    from .config import REPO_ROOT
+
+    out_root = Path(out_root)
+    recs = []
+    sp = out_root / "production" / "sculpture_manifest.json"
+    if sp.exists():
+        for name, r in json.loads(sp.read_text()).get("parts", {}).items():
+            recs.append({"name": name, "stl": out_root / r["stl"], "step": out_root / r["step"],
+                         "volume_mm3": r.get("volume_mm3"), "valid_brep": r.get("valid_brep"),
+                         "fits_bed": r.get("fits_bed"), "quantity": int(r.get("quantity", 1)), "group": "sculpture",
+                         "print": r.get("print", {}), "bbox_print_mm": r.get("bbox_print_mm")})
+    mp = out_root / "stl" / "mech_manifest.json"
+    if mp.exists():
+        man = json.loads(mp.read_text())
+        parts = man.get("parts", [])
+        for r in (parts.values() if isinstance(parts, dict) else parts):
+            f = r.get("files", {})
+            stl = Path(f.get("stl", ""))
+            stl = stl if stl.is_absolute() else (REPO_ROOT / stl)
+            step = Path(f.get("step", ""))
+            step = step if step.is_absolute() else (REPO_ROOT / step)
+            recs.append({"name": "mech_" + r["name"], "stl": stl, "step": step, "volume_mm3": r.get("volume_mm3"),
+                         "valid_brep": r.get("valid"), "fits_bed": r.get("fits_bed"),
+                         "quantity": int(r.get("quantity", 1)), "group": "mechanism",
+                         "print": {"orientation": r.get("print_orientation"), "supports": r.get("supports"),
+                                   "notes": r.get("notes")}, "bbox_print_mm": r.get("bbox_print_mm")})
+    return recs
+
+
 def mesh_checks(out_root: Path) -> dict:
-    """Integrity of every exported STL (+ BREP volume agreement where a manifest exists)."""
+    """Integrity of every exported STL (+ BREP volume agreement)."""
     import trimesh
 
     res = {}
-    for man_name in ("sculpture_manifest.json", "mechanism_manifest.json"):
-        mp = out_root / "production" / man_name
-        if not mp.exists():
+    for rec in manifest_parts(out_root):
+        if not rec["stl"].exists():
+            res[rec["name"]] = {"file": str(rec["stl"]), "missing": True, "watertight": False,
+                                "winding_consistent": False, "bodies": 0, "degenerate_faces": 0}
             continue
-        man = json.loads(mp.read_text())
-        for name, rec in man.get("parts", {}).items():
-            stl = out_root / rec["stl"] if "stl" in rec else None
-            if stl is None or not stl.exists():
-                continue
-            m = trimesh.load(stl, force="mesh")
-            vol_ref = rec.get("volume_mm3")
-            res[name] = {
-                "file": rec["stl"], "triangles": int(len(m.faces)),
-                "watertight": bool(m.is_watertight), "winding_consistent": bool(m.is_winding_consistent),
-                "bodies": int(m.body_count), "volume_mm3": round(float(m.volume), 1),
-                "volume_vs_brep_rel_err": (abs(float(m.volume) - vol_ref) / vol_ref) if vol_ref else None,
-                "bbox_mm": [round(float(x), 2) for x in m.extents],
-                "degenerate_faces": int((m.area_faces < 1e-10).sum()),
-                "valid_brep": rec.get("valid_brep"), "fits_bed": rec.get("fits_bed"),
-            }
+        m = trimesh.load(rec["stl"], force="mesh")
+        vol_ref = rec["volume_mm3"]
+        res[rec["name"]] = {
+            "file": str(rec["stl"].name), "group": rec["group"], "triangles": int(len(m.faces)),
+            "watertight": bool(m.is_watertight), "winding_consistent": bool(m.is_winding_consistent),
+            "bodies": int(m.body_count), "volume_mm3": round(float(m.volume), 1),
+            "volume_vs_brep_rel_err": (abs(float(m.volume) - vol_ref) / vol_ref) if vol_ref else None,
+            "bbox_mm": [round(float(x), 2) for x in m.extents],
+            "degenerate_faces": int((m.area_faces < 1e-10).sum()),
+            "valid_brep": rec["valid_brep"], "fits_bed": rec["fits_bed"],
+        }
     return res
 
 
@@ -92,6 +119,7 @@ def run_optics(cfg: Cfg, out_root: str | Path = "outputs", n_random: int = 40, r
     if verbose:
         print(f"[validate] QR suite done {time.time() - t0:.0f}s")
     res["text_sensitivity"] = VO.text_sensitivity(cfg, scene, built["words"])
+    res["fixed_part_shadows"] = VO.fixed_part_shadows(cfg, scene)
     res["meshes"] = mesh_checks(out_root)
     res["step_roundtrip"] = step_roundtrip(out_root)
     res["runtime_s"] = round(time.time() - t0, 1)

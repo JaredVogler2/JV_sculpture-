@@ -65,10 +65,17 @@ def cmd_build(cfg, args) -> int:
             from .cad import mech_assembly
 
             mm = mech_assembly.export_all(cfg, args.out)
-            _p(f"mechanism: {len(mm.get('parts', mm))} parts exported")
+            _p(f"mechanism: {len(mm.get('parts', mm))} parts exported, all ok = {mm.get('all_parts_ok')}")
         except Exception as exc:  # report, do not pretend
             _p(f"mechanism export FAILED: {type(exc).__name__}: {exc}")
             return 1
+    from .plates import export_3mf, plate_layout
+
+    pl = plate_layout(cfg, args.out)
+    _p(f"print plates: {pl['plate_count']} on a {pl['bed_mm'][0]:.0f} mm bed; largest footprint "
+       f"{pl['largest_footprint']}; all parts fit = {pl['all_parts_fit_bed']}")
+    tm = export_3mf(args.out)
+    _p(f"3MF: {sum(v['valid'] for v in tm.values())}/{len(tm)} files written and verified")
     _p(f"build finished in {time.time() - t0:.0f} s")
     return 0
 
@@ -77,7 +84,9 @@ def cmd_simulate(cfg, args) -> int:
     from . import simulate
 
     rep = simulate.run(cfg, Path(args.out) / "motion")
-    status = rep.get("status", rep.get("overall", "see report"))
+    summary = rep.get("summary", {}) if isinstance(rep.get("summary"), dict) else {}
+    status = summary.get("status", rep.get("status", "see report"))
+    _p(f"checks: {summary.get('pass', '?')} pass, {summary.get('fail', '?')} fail, {summary.get('info', '?')} info")
     _p(f"motion simulation: {status} -> {args.out}/motion/motion_report.json")
     return 0 if str(status).upper() != "FAIL" else 1
 
@@ -112,7 +121,7 @@ def cmd_render(cfg, args) -> int:
 
 def cmd_all(cfg, args) -> int:
     rc = 0
-    for fn in (cmd_targets, cmd_solve, cmd_build, cmd_simulate, cmd_validate, cmd_slice, cmd_render):
+    for fn in (cmd_targets, cmd_build, cmd_solve, cmd_simulate, cmd_slice, cmd_validate, cmd_render):
         try:
             rc |= fn(cfg, args)
         except Exception as exc:

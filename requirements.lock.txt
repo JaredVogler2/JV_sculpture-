@@ -20,7 +20,9 @@ iniconfig==2.3.1
 kiwisolver==1.5.1
 lazy-loader==0.6
 llvmlite==0.50.0
+lxml==6.2.0
 manifold3d==3.5.5
+mapbox-earcut==2.1.0
 matplotlib==3.11.2
 more-itertools==11.2.1
 msgpack==1.2.4

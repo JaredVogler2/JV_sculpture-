@@ -27,6 +27,8 @@ dependencies = [
   "imageio==2.38.2",
   "imageio-ffmpeg==0.8.2",
   "numba==0.68.1",
+  "mapbox-earcut==2.1.0",
+  "lxml",
   "pytest==9.2.0",
 ]
 

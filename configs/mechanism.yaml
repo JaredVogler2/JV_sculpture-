@@ -1,0 +1,176 @@
+# UMBRA MECHANICA - mechanism parameters (merged into default.yaml).
+# Units mm / degrees.  Fixed frame: origin on the turntable axis at the
+# PLATTER TOP (z = 0), +X LED -> screen, +Z up.  All z levels below are in
+# that frame.  Rationale and measured numbers: docs/mechanism_notes.md.
+mechanism:
+  yaw_tolerance_deg: 1.0          # optical yaw window (from the optics workstream)
+  detent_accuracy_deg: 0.3        # design intent for the magnetic detents
+  led_height_above_platter: 92.0  # emitter height (text baseline)
+  sculpture_mass_kg: 0.175        # as sliced: cap 52 g + plinth 103 g + lattice 12 g + screws
+  sculpture_inertia_kgm2: 4.5e-4  # yaw inertia about the turntable axis from the exported meshes
+  nominal_crank_rev_per_s: 1.0    # hand speed used for inertial load estimates
+
+  # ---- motion program (cam degrees; cam angle 0 = centre of the JARED dwell)
+  motion:
+    law: quintic                  # quintic | cycloidal
+    cam_sense: 1                  # +1: cam turns CCW (seen from above) when cranking forward
+    dwell_jared: 58.0
+    move_jared_vogler: 92.0       # 0 -> 90 deg
+    dwell_vogler: 56.0
+    move_vogler_qr: 42.0          # 90 -> theta_q
+    dwell_qr: 58.0
+    move_qr_jared: 54.0           # theta_q -> 0
+    shutter_guard: 3.0            # closed guard inside each dwell, both ends
+    shutter_ramp: 15.0            # opening / closing ramp
+
+  # ---- crank reduction: crank pinion -> idler -> cam gear (ratio 80:12 = 6.67:1)
+  drive:
+    module: 1.5
+    pressure_angle: 20.0
+    cam_teeth: 80
+    idler_teeth: 22
+    crank_teeth: 12
+    crank_profile_shift: 0.35     # 12 teeth: undercut-free needs x >= 0.30
+    face_width: 8.0
+    backlash: 0.15                # total circumferential backlash per mesh
+    centre_allowance: 0.10        # extra centre distance per mesh
+    crank_xy: [-69.5, 69.5]       # crank shaft axis (LED-side corner)
+    idler_side: -1                # which of the two idler solutions (+1 / -1)
+
+  # ---- output: rack on the cam follower slider -> pinion on the turntable hub
+  pinion:
+    module: 1.5
+    teeth: 16
+    profile_shift: 0.2            # avoids undercut at 16 teeth
+    face_width: 10.0
+    backlash: 0.15
+    rack_side: 1                  # +1: rack on the w = Rz(-90) u side (outward travel = +yaw)
+
+  # ---- face cam (top groove = turntable, bottom groove = shutter)
+  cam:
+    follower_azimuth_deg: 90.0    # roller translates along this fixed direction
+    follower_offset: 0.0          # offset of the roller line from the axis
+    r_yaw0: 32.0                  # roller-centre radius at output yaw 0
+    roller_d: 6.0                 # 2 x MR63ZZ (3x6x2.5) on an M3 screw
+    groove_clearance: 0.30        # groove width - roller diameter
+    dwell_relief: 0.05            # extra groove half-width inside dwells (detent freedom)
+    groove_depth: 7.4
+    thickness: 16.0
+    z_top: -27.0
+    centre_recess_r: 16.5
+    centre_recess_depth: 6.5
+    shutter_azimuth_deg: 180.0    # shutter follower translates along -X
+    shutter_r_open: 52.4
+    shutter_travel: 4.0           # closed = r_open - travel
+    shutter_roller_d: 6.0
+    shutter_groove_depth: 5.0
+    indicator_azimuth_deg: 148.6  # cam rim point seen through the wall window
+    points: 720                   # samples of each pitch curve
+
+  # ---- turntable stack (z levels)
+  turntable:
+    platter_r: 60.0
+    platter_thickness: 6.0
+    boss_r: 15.0
+    lower_boss_r: 14.0
+    bolt_head_h: 5.3              # ISO 4014 M8 head
+    bolt_length: 45.0
+    bearing_od: 22.0
+    bearing_id: 8.0
+    bearing_w: 7.0
+    bearing_fit: 0.10             # pocket diameter = od + fit (coupon-tunable)
+    shoulder: 1.5
+    spacer_od: 11.5
+    hub_bore: 12.6
+    stop_overtravel_deg: 4.0
+    stop_key_azimuth_deg: 135.0
+    safety_ring_gap: 0.5
+  mount:                          # sculpture interface on the platter top (body frame)
+    # positions chosen inside the plinth floor (QR frame e/t = (5,-22), (-28,10) / (5,22), (-28,-10)):
+    # clear of the lattice groove, the entrance wall and the lid-screw bosses; two different radii
+    # (22.6 / 29.7 mm), so only one yaw fits
+    pin_positions: [[19.09, 12.02], [-26.87, 12.73]]
+    pin_diameter: 4.0
+    pin_hole_depth: 4.0
+    screw_positions: [[-12.02, -19.09], [-12.73, 26.87]]
+    screw: M3
+
+  # ---- magnetic detents (owner's 12.7 x 3.175 discs)
+  magnet:
+    diameter: 12.7
+    thickness: 3.175
+    pocket_d: 13.0
+    pocket_depth: 3.4
+    platter_skin: 0.8             # printed floor under the platter magnet
+    deck_cover: 4.2               # deck top surface to the top face of a deck magnet
+    cap_t: 2.0                    # screw-fastened retaining cap thickness
+    cap_size: [13.0, 26.0]
+    radius: 47.0                  # pitch radius of the detent magnets
+    body_azimuth_deg: 180.0       # platter magnet azimuth in the body frame
+    Br_T: 1.25                    # remanence assumed (N38..N42: 1.22..1.32 T)
+    count_platter: 1
+    angle_comp_deg: {jared: 0.05, qr: 0.0, vogler: -0.05}   # cancels the pull of the neighbouring deck magnet
+
+  # ---- fixed structure (z levels) and base body
+  base:
+    size: [170.0, 170.0]
+    corner_r: 12.0
+    wall: 3.0
+    deck_top: -7.0
+    deck_thickness: 3.0
+    mid_top: -24.0
+    mid_thickness: 2.5
+    floor_top: -49.0
+    floor_thickness: 3.0
+    foot_h: 3.0
+    posts: [[72.0, 72.0], [72.0, -72.0], [-72.0, -72.0], [-8.0, 76.0], [0.0, -76.0], [76.0, 0.0]]
+    post_d: 10.0
+    indicator_azimuth_deg: 180.0  # platter rim pointer / JARED mark azimuth on the deck
+    window_y: [18.0, 42.0]        # cam-rim indicator window in the -X wall
+  slider:
+    thickness: 8.0
+    z_top: -15.5
+    back: 20.6                    # back face of the rack bar (offset from the axis)
+    rib_offset: 17.0              # inner edge of the guide rib (offset from the axis)
+    rib_w: 3.0
+    rib_h: 1.6
+    running_clearance: 0.2        # per side (coupon-tunable)
+  crank:
+    shaft_d: 10.0
+    knob_d: 28.0
+    knob_h: 12.0
+    pin_r: 9.0                    # finger pin radius on the knob
+    pin_d: 8.0
+    pin_h: 14.0
+
+  # ---- shutter linkage and LED arm
+  shutter:
+    rod_d: 3.0                    # M3 threaded rod
+    crank_r: 7.7                  # crank radius on the vane shaft
+    vane_r: 45.0                  # vane centre radius from the vane shaft
+    vane_w: 26.0
+    vane_z: [-36.0, 30.0]         # vane plate extent relative to the LED height
+    vane_t: 1.6
+    vane_gap: 1.2                 # closest approach of the (tilted) vane to the snoot face
+    post_y: 6.0                   # lateral position of the vane shaft axis
+  lighting:
+    emitter_d: 3.0                # effective source (aperture) diameter; optics window 2.3-3.4 mm
+    aperture_ahead: 5.0           # aperture plane ahead of the LED die
+    snoot_ahead: 10.0             # snoot front opening ahead of the aperture
+    field_h_deg: 20.0             # illuminated half field, horizontal
+    field_up_deg: 10.0
+    field_down_deg: 22.0
+    heatsink: [50.0, 50.0, 3.0]   # aluminium plate (bought / cut, not printed)
+    led_current_a: 0.35
+    led_vf: 2.95
+    supply_v: 5.0
+    rail_w: 40.0
+    distance_adjust: 20.0         # +/- LED distance adjustment
+    height_adjust: 15.0           # +/- LED height adjustment
+    pitch_adjust_deg: 10.0
+    screen_card_t: 5.2            # slot for a 5 mm foam board / card
+  friction:
+    mu_slide: 0.25                # PLA on PLA, lightly greased bound
+    mu_roller: 0.02
+    bearing_torque: 0.002         # N m per 608 pair under light load
+    gear_efficiency: 0.92         # per printed spur mesh

@@ -41,7 +41,6 @@ def nominal(cfg: Cfg, scene: Scene, words: dict, matrix: np.ndarray, outdir: Pat
         photo = camera_image(illum, lay, grid, ambient=float(cfg.optics.ambient))
         cv2.imwrite(str(outdir / f"{state}_nominal.png"), photo)
         cv2.imwrite(str(outdir / f"{state}_point_source.png"), (point * 255).astype(np.uint8))
-        np.save(outdir / f"{state}_illumination.npy", illum.astype(np.float16))
         entry: dict = {"image": f"{state}_nominal.png", "yaw_deg": lay.yaw[state]}
         if state != "qr":
             tgt = M.word_target(words[state], lay, grid)
@@ -151,6 +150,8 @@ def perturbation_suite(cfg: Cfg, scene: Scene, lattice_variants: dict, outdir: P
                        px: float | None = None) -> dict:
     px = px or max(float(cfg.optics.render_px), 0.2)
     outdir.mkdir(parents=True, exist_ok=True)
+    for stale in outdir.glob("*.png"):          # keep only this run's evidence
+        stale.unlink()
     seed = int(cfg.project.seed)
     groups = {"one_factor": one_factor_cases(cfg), "combined_envelope": random_cases(n_random, seed)}
     report: dict = {"render_px_mm": px, "payload": cfg.qr.payload, "decoders": list(DECODERS),
@@ -220,4 +221,33 @@ def text_sensitivity(cfg: Cfg, scene: Scene, words: dict, px: float = 0.25) -> d
                          "image_shift_mm": [round(dx * px, 2), round(-dy * px, 2)],
                          "plinth_leak_px": M.plinth_leak(illum, lay, grid, state)["leak_pixels_gt_2pct"]})
         out[state] = rows
+    return out
+
+
+def fixed_part_shadows(cfg: Cfg, scene: Scene, px: float = 0.3) -> dict:
+    """Do the stationary parts (base, crank, rail, screen feet) shadow the active image?
+
+    Renders ONLY the fixed-frame meshes with the finite emitter and counts shadowed
+    pixels inside the word band (name states) or the QR window incl. quiet zone.
+    """
+    lay, em = scene.lay, dict(cfg.optics.emitter)
+    grid = default_grid(lay, px)
+    u, v = grid.centres()
+    uu, vv = np.meshgrid(u, v)
+    out = {}
+    ill = render_illumination([], 0.0, lay, grid, em, static_meshes=scene.fixed_meshes(grid))
+    shadow = ill < 0.98
+    for state in ("jared", "vogler", "qr"):
+        if state == "qr":
+            g = M.qr_geometry(lay)
+            half = (g["n"] / 2 + g["quiet"]) * g["pitch"]
+            region = (np.abs(uu - g["u"]) <= half) & (np.abs(vv - g["v"]) <= half)
+        else:
+            lo, hi = lay.u_plinth if state == "jared" else (-lay.u_plinth[1], -lay.u_plinth[0])
+            region = (uu >= lo * lay.M0 - 10) & (uu <= hi * lay.M0 + 10) & (vv > lay.h_s) & \
+                     (vv < lay.h_s + lay.cap * lay.M0 + 12)
+        out[state] = {"active_image_pixels": int(region.sum()),
+                      "active_image_pixels_shadowed": int((shadow & region).sum()),
+                      "lowest_active_row_mm": float(vv[region].min()),
+                      "highest_fixed_shadow_row_mm": float(vv[shadow].max()) if shadow.any() else None}
     return out

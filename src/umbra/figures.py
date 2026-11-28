@@ -132,6 +132,8 @@ def render_all(cfg: Cfg, out_root="outputs") -> dict:
         from .figures_mech import mechanism_figures
 
         res.update(mechanism_figures(cfg, out_root, body))
+        from .figures_mech import shadow_cycle_gif
+        res["shadow_cycle_gif"] = shadow_cycle_gif(cfg, out_root, body)
     except ImportError:
         res["mechanism_figures"] = "not available"
     return res

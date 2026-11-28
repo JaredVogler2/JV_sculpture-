@@ -84,8 +84,12 @@ def slice_part(exe: str, stl: Path, out_dir: Path, bed, profile: dict, supports_
     if res.returncode != 0 or not gcode.exists():
         return {"status": "FAILED", "error": (res.stderr or res.stdout)[-600:], "settings": p}
     info = _parse_gcode(gcode)
-    info.update({"status": "SLICED", "settings": p, "gcode": str(gcode), "warnings": [
-        ln.strip() for ln in (res.stdout + res.stderr).splitlines() if "warn" in ln.lower()][:5]})
+    lines = [ln.strip() for ln in (res.stdout + res.stderr).splitlines() if ln.strip()]
+    warn = []
+    for k, ln in enumerate(lines):          # keep the slicer's own wording, incl. the detail lines
+        if "warn" in ln.lower():
+            warn.append(" | ".join(lines[k:k + 6])[:400])
+    info.update({"status": "SLICED", "settings": p, "gcode": str(gcode), "warnings": warn[:3]})
     return info
 
 
@@ -104,15 +108,18 @@ def slice_all(cfg: Cfg, out_root="outputs") -> dict:
                    "note": "Generic 0.4 mm nozzle Marlin profile, PLA+ 1.24 g/cm3, 210/60 C. Times depend on the "
                            "machine limits and are indicative only; filament mass comes from the generated toolpaths."})
     stls = sorted((out_root / "stl").glob("*.stl")) + sorted((out_root / "prototypes").glob("*.stl"))
-    qty = {}
-    for man in ("sculpture_manifest.json", "mechanism_manifest.json"):
-        mp = out_root / "production" / man
-        if mp.exists():
-            for name, rec in json.loads(mp.read_text()).get("parts", {}).items():
-                qty[name] = int(rec.get("quantity", 1))
+    from .validate import manifest_parts
+
+    recs = {r["name"]: r for r in manifest_parts(out_root)}
+    qty = {k: r["quantity"] for k, r in recs.items()}
     total_g = 0.0
     for stl in stls:
-        info = slice_part(exe, stl, out_root / "cache" / "gcode", cfg.printing.bed, PROFILES.get(stl.stem, {}))
+        prof = dict(PROFILES.get(stl.stem, {}))
+        rec = recs.get(stl.stem)
+        if rec and "supports" not in prof and rec["group"] == "mechanism":
+            sup = str(rec["print"].get("supports") or "none").lower()
+            prof["supports"] = not sup.startswith("none")
+        info = slice_part(exe, stl, out_root / "cache" / "gcode", cfg.printing.bed, prof)
         info["quantity"] = qty.get(stl.stem, 1)
         info.pop("gcode", None)
         report["parts"][stl.stem] = info
@@ -121,6 +128,7 @@ def slice_all(cfg: Cfg, out_root="outputs") -> dict:
     ok = [p for p in report["parts"].values() if p["status"] == "SLICED"]
     report["status"] = "SLICED" if len(ok) == len(report["parts"]) else "PARTIAL"
     report["production_filament_total_g"] = round(total_g, 1)
+    report["tie_toolpath_check"] = tie_toolpath_check(cfg, out_root)
     path.write_text(json.dumps(report, indent=1))
     return report
 

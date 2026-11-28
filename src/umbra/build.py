@@ -38,15 +38,21 @@ def sha256(path: Path) -> str:
 
 
 def mount_from_cfg(cfg: Cfg) -> dict | None:
-    """Turntable interface published by the mechanism config (None until it exists)."""
-    m = cfg.get("mechanism", {}).get("mount") if isinstance(cfg.get("mechanism"), dict) else None
+    """Turntable interface published by the mechanism config (`mechanism.mount`).
+
+    Two loose dia 4 x 8 dowel pins (4 mm in the platter, 4 mm through the sculpture
+    floor) fix the yaw; two M3 screws from inside the plinth go through floor and
+    platter into nuts trapped under the platter.
+    """
+    mech = cfg.get("mechanism", {})
+    m = mech.get("mount") if isinstance(mech, dict) else None
     if not m or "pin_positions" not in m:
         return None
     return {
-        "pin_positions": [tuple(p) for p in m["pin_positions"]],
-        "pin_socket_diameter": float(m.get("pin_socket_diameter", m.get("pin_diameter", 5.0) + 0.3)),
-        "pin_socket_depth": float(m.get("pin_socket_depth", 3.0)),
-        "screw_positions": [tuple(p) for p in m.get("screw_positions", [])],
+        "pin_positions": [tuple(map(float, p)) for p in m["pin_positions"]],
+        "pin_socket_diameter": float(m.get("pin_socket_diameter", float(m.get("pin_diameter", 4.0)) + 0.2)),
+        "pin_socket_depth": float(cfg.sculpture.floor) + 0.1,             # through the floor
+        "screw_positions": [tuple(map(float, p)) for p in m.get("screw_positions", [])],
         "screw_clearance": float(m.get("screw_clearance", 3.4)),
         "head_diameter": float(m.get("head_diameter", 6.5)),
         "head_recess": float(m.get("head_recess", 0.0)),
@@ -107,8 +113,8 @@ PRINT_NOTES = {
     "sculpture_cap": dict(orientation="lid slab flat on the bed, letters up", supports="tree/organic supports "
                           "under letter overhangs only (bars of E, bowls of R/G/D, arms of J); none on the bed side",
                           perimeters=3, infill="15 % gyroid", layer=0.2, brim="none"),
-    "sculpture_plinth": dict(orientation="floor on the bed, walls vertical", supports="none (entrance aperture "
-                             "top edge is a 62 mm bridge: enable bridge cooling)", perimeters=3, infill="20 %",
+    "sculpture_plinth": dict(orientation="floor on the bed, walls vertical", supports="none (no bridges: the "
+                             "entrance aperture is open to the top and closed by the lid)", perimeters=3, infill="20 %",
                              layer=0.2, brim="optional 3 mm"),
     "sculpture_lattice": dict(orientation="flat, source-facing face on the bed (openings widen upwards)",
                               supports="none", perimeters="2 + thin-wall (Arachne) for 0.45 mm ties",

@@ -202,9 +202,10 @@ def build_plinth(cfg, lay: Layout, mount: dict | None = None) -> cq.Workplane:
     floor2d = k_n.intersection(_halfplane(eh[0], eh[1], -(lay.e_f + lip)))
     body = _extrude(floor2d, 0.0, lay.z_floor)
     body = body.union(_extrude(walls2d, lay.z_floor - 0.01, lay.z_slab), clean=False)
-    # entrance aperture through the near wall
+    # entrance aperture through the near wall, open to the top: the lid underside is its
+    # upper edge, so the shell prints without any bridge (a 62 mm lintel would sag)
     ap = _et_poly(lay, lay.e_n - 1.0, lay.e_n + wall + 1.0, -lay.a_n, lay.a_n)
-    body = body.cut(_extrude(ap, lay.zn_lo, lay.zn_hi))
+    body = body.cut(_extrude(ap, lay.zn_lo, lay.z_slab + 0.01))
     # floor groove for the lattice plate tongue
     groove = _et_poly(lay, e_cut, lay.e_f + c, -lay.w_f / 2 - c, lay.w_f / 2 + c)
     body = body.cut(_extrude(groove, lay.z_floor - tongue - c, lay.z_floor + 0.01))

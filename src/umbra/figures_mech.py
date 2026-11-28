@@ -89,3 +89,45 @@ def mechanism_figures(cfg: Cfg, out_root, body: dict) -> dict:
     cv2.imwrite(str(p), R.vstack(tops))
     res["top_view_states"] = str(p)
     return res
+
+
+def shadow_cycle_gif(cfg: Cfg, out_root, body: dict, step_deg: float = 4.0, px: float = 0.8) -> str:
+    """Animated preview of one exhibition cycle: top view of the pose + simulated screen.
+
+    The screen frame is the point-source shadow of the exported geometry at the
+    cam-defined yaw, dimmed by the shutter-open fraction (closed shutter = dark screen).
+    """
+    import imageio.v2 as imageio
+
+    from .mechanism import motion_program
+    from .optics import default_grid, render_illumination
+    from .scene import build_scene
+
+    lay = compute_layout(cfg)
+    prog = motion_program(cfg)
+    scene = build_scene(cfg, lay, body)
+    grid = default_grid(lay, px)
+    fixed = scene.fixed_meshes(grid)
+    frames = []
+    for cam in np.arange(0.0, 360.0, step_deg):
+        yaw = float(np.atleast_1d(prog.output_yaw_deg(np.array([cam])))[0])
+        opn = float(np.atleast_1d(prog.shutter_open_fraction(np.array([cam])))[0])
+        ill = render_illumination(scene.body_meshes(), yaw, lay, grid, None, static_meshes=fixed)
+        img = (np.clip(0.06 + 0.94 * opn * ill, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
+        top, _ = R.shaded_view(R.posed(body, yaw, tint={"sculpture_cap": 70.0, "sculpture_plinth": 110.0,
+                                                        "sculpture_lattice": 30.0}),
+                               azimuth=0.0, elevation=89.9, px_per_mm=1.5,
+                               bounds=(np.array([-100.0, -100.0, -1.0]), np.array([100.0, 100.0, 130.0])))
+        h = max(img.shape[0], top.shape[0])
+        canvas = np.full((h + 40, img.shape[1] + top.shape[1] + 30), 255, dtype=np.uint8)
+        canvas[40:40 + top.shape[0], 10:10 + top.shape[1]] = top
+        canvas[40:40 + img.shape[0], 20 + top.shape[1]:20 + top.shape[1] + img.shape[1]] = img
+        state = "moving - shutter closed" if opn < 0.02 else ("shutter opening/closing" if opn < 0.98 else
+                                                              {0.0: "JARED", 90.0: "VOGLER", 45.0: "QR"}.get(round(yaw, 1), ""))
+        cv2.putText(canvas, f"cam {cam:5.1f} deg  crank turn {cam / 360 * prog.crank_to_cam_ratio:4.2f}  "
+                            f"yaw {yaw:5.1f} deg  {state}", (10, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.55, 0, 1, cv2.LINE_AA)
+        frames.append(canvas)
+    p = Path(out_root) / "motion" / "shadow_cycle.gif"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    imageio.mimsave(p, frames, duration=0.09, loop=0)
+    return str(p)
