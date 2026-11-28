@@ -15,7 +15,7 @@ Units: mm, degrees. Every value below is generated from `configs/default.yaml`
 | LED position | 300 mm from the turntable axis, 92.0 mm above the platter top, aimed horizontally at the axis |
 | Screen | matte white card / wall, 250 mm beyond the turntable axis (200-400 mm usable) |
 | Picture at 250 mm | words 191 x 38.5 mm; QR symbol 94 mm (3.76 mm modules) in a 125 mm bright window |
-| Overall | base 170 x 170 x 45 mm (+3 mm feet); LED rail to x = -300; sculpture top 116 mm above the platter |
+| Overall | base 170 x 170 x 45 mm (+3 mm feet); LED rail to x = -300; sculpture top 115 mm above the platter |
 | Power | USB 5 V, about 0.37 A; no motor, no microcontroller |
 
 ## 2. Frames
@@ -35,17 +35,17 @@ from the LED side: u = -y, v = z. Body frame = fixed frame at yaw 0;
 | `sculpture_lattice` | 87.5 x 79.4 x 3.0 | 12 g | QR stencil plate (perspective prism), captured in floor and lid grooves |
 
 Heights above the platter: floor top 4.0; QR window 12.0-85.0; lid underside
-88.0; baseline = lid top = emitter height 92.04; letter tops 110-116.
+88.0; baseline = lid top = emitter height 92.04; letter tops 110-115.
 
 Plinth footprint (body xy): (-61.1, 12.4), (-12.4, 61.1), (35.3, 71.3),
 (44.5, 11.6), (-11.6, -44.5), (-71.3, -35.3); swept radius 79.5 mm. Entrance
-aperture 62.3 wide x 60.2 tall in the face at e = -52.0; lattice plate at
-e = 20.25 ... 23.25.
+aperture 62.3 wide, from z = 27.4 up to the lid underside, in the face at
+e = -52.0; lattice plate at e = 20.25 ... 23.25.
 
 Text: Inter ExtraBold (SIL OFL 1.1), cap height 21.0 and ink width 104.0 in
 axis-plane mm; JARED x-scale 1.06 + 0.86 mm tracking, VOGLER x-scale 0.88.
 Median stroke 4.4-4.7 mm at the axis plane; the physical letters scale with
-depth from 0.87x (nearest cell, J-R, 18.3 mm tall) to 1.14x (farthest, D-V, 24 mm).
+depth from 0.87x (nearest cell, J-R, 18.3 mm tall) to 1.08x (farthest, E-V, 22.7 mm).
 
 QR: version 2 (25 x 25), byte mode, ECC M, mask 6, payload
 `https://jaredvogler.com`; module 2.2 mm at the lattice; quiet zone 4.1 modules

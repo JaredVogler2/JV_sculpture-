@@ -1,6 +1,6 @@
 {
  "units": "mm",
- "config_hash": "c61b52c4aa2bf315",
+ "config_hash": "06c648105a7d4994",
  "decoders": {
   "cv2_aruco": true,
   "cv2_std": true,
@@ -10,8 +10,8 @@
  },
  "optics": {
   "L1": 300.0,
-  "L2": 300.0,
-  "M0_axis_plane_to_screen": 2.0,
+  "L2": 250.0,
+  "M0_axis_plane_to_screen": 1.8333333333333333,
   "source_height_body_mm": 92.04,
   "image_axes": "u = -y_fixed (reading direction), v = z_fixed; viewer on the LED side"
  },
@@ -38,8 +38,8 @@
    },
    "cap_height_axis_plane_mm": 21.0,
    "ink_width_axis_plane_mm": 104.0,
-   "cap_height_screen_mm": 42.0,
-   "ink_width_screen_mm": 208.0,
+   "cap_height_screen_mm": 38.5,
+   "ink_width_screen_mm": 190.66666666666666,
    "x_scale": 1.06,
    "tracking_mm": 0.8566577181208039,
    "min_letter_gap_mm": 3.112536912751679,
@@ -50,13 +50,13 @@
     "max": 6.191122676865643
    },
    "mask_shape": [
-    626,
-    2280
+    591,
+    2107
    ],
    "mapping": {
     "px_mm": 0.1,
-    "origin_u_mm": -131.51535395945814,
-    "origin_v_above_baseline_mm": -10.563758389261745,
+    "origin_u_mm": -121.38907446283662,
+    "origin_v_above_baseline_mm": -10.516778523489933,
     "row0": "top",
     "u_of_column": "origin_u + (col + 0.5) * px",
     "v_of_row": "origin_v + (rows - row - 0.5) * px (mm above the baseline on the screen)"
@@ -80,8 +80,8 @@
    },
    "cap_height_axis_plane_mm": 21.0,
    "ink_width_axis_plane_mm": 104.0,
-   "cap_height_screen_mm": 42.0,
-   "ink_width_screen_mm": 208.0,
+   "cap_height_screen_mm": 38.5,
+   "ink_width_screen_mm": 190.66666666666666,
    "x_scale": 0.8804495429003244,
    "tracking_mm": 0.0,
    "min_letter_gap_mm": 2.047682389906726,
@@ -92,13 +92,13 @@
     "max": 5.3814496188294845
    },
    "mask_shape": [
-    632,
-    2280
+    596,
+    2107
    ],
    "mapping": {
     "px_mm": 0.1,
-    "origin_u_mm": -96.48464604054186,
-    "origin_v_above_baseline_mm": -10.563758389261745,
+    "origin_u_mm": -89.27759220383004,
+    "origin_v_above_baseline_mm": -10.516778523489933,
     "row0": "top",
     "u_of_column": "origin_u + (col + 0.5) * px",
     "v_of_row": "origin_v + (rows - row - 0.5) * px (mm above the baseline on the screen)"
@@ -747,11 +747,11 @@
   "quiet_zone_modules_standard": 4,
   "quiet_zone_modules_design": 4.1,
   "module_pitch_lattice_mm": 2.2,
-  "module_pitch_screen_mm": 4.102564102564103,
-  "symbol_size_screen_mm": 102.56410256410257,
+  "module_pitch_screen_mm": 3.7606837606837606,
+  "symbol_size_screen_mm": 94.01709401709402,
   "screen_centre_uv_mm": [
    0.0,
-   10.883822843822841
+   17.646837606837607
   ],
   "lattice_plane_depth_mm": 21.75,
   "files": {
@@ -878,7 +878,7 @@
     "x_scale": 1.052,
     "tracking_mm": -0.0,
     "min_gap_mm": 2.93,
-    "median_stroke_mm": 4.94
+    "median_stroke_mm": 4.95
    },
    "VOGLER": {
     "natural_width_mm": 129.9,
@@ -896,7 +896,7 @@
     "x_scale": 1.06,
     "tracking_mm": 0.45,
     "min_gap_mm": 2.27,
-    "median_stroke_mm": 5.34
+    "median_stroke_mm": 5.33
    },
    "VOGLER": {
     "natural_width_mm": 119.4,
@@ -939,7 +939,7 @@
     "x_scale": 0.88,
     "tracking_mm": 0.0,
     "min_gap_mm": 2.05,
-    "median_stroke_mm": 4.42
+    "median_stroke_mm": 4.41
    }
   },
   {
@@ -950,7 +950,7 @@
     "x_scale": 1.022,
     "tracking_mm": 0.0,
     "min_gap_mm": 2.73,
-    "median_stroke_mm": 3.79
+    "median_stroke_mm": 3.8
    },
    "VOGLER": {
     "natural_width_mm": 128.1,

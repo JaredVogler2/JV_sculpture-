@@ -51,13 +51,29 @@ def mechanism_figures(cfg: Cfg, out_root, body: dict) -> dict:
     p = out / "assembly_overview.png"
     cv2.imwrite(str(p), R.label(img, "UMBRA MECHANICA - full assembly, JARED state (LED mast at left, screen side at right)", 0.7))
     res["assembly_overview"] = str(p)
-    # 2. cutaway: deck, base shell top and sculpture removed -> cam, gears, rack, shutter follower
-    hide = ("deck", "base_shell", "rail", "mast", "screen", "shutter_vane", "vane_shaft", "hw_push_rod")
-    cut = [(v, f, _grey(n)) for n, (v, f) in mech.items() if not n.startswith(hide)]
-    img, _ = R.shaded_view(cut, azimuth=60, elevation=55, px_per_mm=5.0)
+    # 2. cutaway: deck, mid plate, shell walls and the platter disc removed, so the cam grooves,
+    #    the gear train, the rack slider and the turntable pinion are visible
+    def clip_below(v, f, z):
+        keep = (v[f][:, :, 2] < z).all(axis=1)
+        return v, f[keep]
+
+    cut = []
+    for n, (v, f) in mech.items():
+        if n.startswith(("cam", "idler_gear", "crank_shaft", "crank_knob", "rack_slider", "shutter_follower",
+                         "hw_follower_roller", "hw_bearing_cam", "hw_bearing_lower", "spacer")):
+            cut.append((v, f, _grey(n)))
+        elif n.startswith("turntable"):
+            cut.append((*clip_below(v, f, -7.5), _grey(n)))            # hub + pinion without the platter
+        elif n.startswith("base_shell"):
+            cut.append((*clip_below(v, f, -46.0), 105.0))              # floor only
+    views = []
+    for az, el, txt in ((62.0, 58.0, "from above"), (-118.0, 20.0, "side view from the +Y / LED-side corner")):
+        img, _ = R.shaded_view(cut, azimuth=az, elevation=el, px_per_mm=5.0)
+        views.append(R.label(img, txt, 0.6))
     p = out / "mechanism_cutaway.png"
-    cv2.imwrite(str(p), R.label(img, "Cutaway (deck + shell hidden): cam disc, crank/idler gears, rack slider, "
-                                     "turntable pinion, shutter follower", 0.7))
+    cv2.imwrite(str(p), R.label(R.hstack(views), "Cutaway (deck, mid plate, shell walls and platter disc hidden): face cam with "
+                                                 "its top groove, crank pinion z12 / idler z22 / cam gear z80, rack slider, "
+                                                 "turntable pinion z16, shutter follower under the cam", 0.6))
     res["mechanism_cutaway"] = str(p)
     # 3. exploded view of the base stack (vertical offsets by part family)
     lift = {"base_shell": -40.0, "hw_bearing_cam": -18.0, "cam": 0.0, "idler_gear": 0.0, "crank_shaft": 30.0,

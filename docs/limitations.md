@@ -26,14 +26,14 @@ CAD files. See `test_plan.md` for the physical tests that remain.
    word alone: the QR needs a 73 mm-square area where both name images are dark,
    and no yaw-only layout can get that from the letters themselves (D3).
 4. **The two words are not centred on the same screen position**: JARED sits
-   17.5 mm left and VOGLER 17.5 mm right of the LED axis (each is centred on its
-   own block shadow).
+   16 mm left and VOGLER 16 mm right of the LED axis at the nominal 250 mm screen
+   distance (each is centred on its own block shadow).
 5. **Legacy `cv2.QRCodeDetector` is not an acceptance decoder.** It flood-fills
-   through any quiet-zone tie; it decodes 46-75 % of the stress cases. OpenCV's
+   through any quiet-zone tie; it decodes about 45 % of the stress cases. OpenCV's
    ArUco-based detector, zxing-cpp and ZBar are used for acceptance.
 6. **The LED is deliberately not a point source** (3.0 mm). Letter edges are
-   therefore soft (penumbra 1.5-4 mm on the screen). Measured IoU is still
-   0.975 because the 50 % contour stays on the geometric edge.
+   therefore soft (penumbra about 1.3-3.3 mm on the screen at 250 mm). Simulated IoU is
+   still 0.974-0.979 because the 50 % contour stays on the geometric edge.
 
 ## Model limitations
 
@@ -59,14 +59,34 @@ CAD files. See `test_plan.md` for the physical tests that remain.
 1. 0.45 mm finder ties breaking during handling (plate is captured, but exposed
    through the window). Mitigation: print two plates; the plate is replaceable
    without disturbing the rest.
-2. Real LED apparent size outside 2.3-4.0 mm. Mitigation: aperture plates
-   2.0 / 2.6 / 3.0 / 3.6 mm and a movable screen.
+2. Real LED apparent size outside 2.3-3.4 mm. Mitigation: metal aperture plates
+   2.0 / 2.6 / 3.0 / 3.6 mm with a diffuser, and a movable screen.
 3. Inter-reflections inside the hollow plinth lowering QR contrast. Mitigation:
    entrance aperture clears the ray bundle by only 3 mm; matte spray or flock
    paper inside the shell if contrast is low.
 4. LED height error clipping letter feet (tolerance +2.5 / -1.5 mm).
-5. PLA creep of the 0.6 mm quiet-zone ties under the lattice's own 12 g: stress
+5. PrusaSlicer prints stability hints (bridging, bed adhesion) for 10 mechanism
+   parts that are deliberately printed without supports (22-32 mm bridges over
+   bearing pockets, windows and rail arches). Untested on a real printer; enable
+   build-plate supports / a brim for those parts if bridges sag.
+6. PLA creep of the 0.6 mm quiet-zone ties under the lattice's own 12 g: stress
    is negligible, but heat (car, window sill) will warp a 3 mm plate.
+
+## Geometry constraints worth knowing
+
+* Screen distance: at 250 mm the whole QR quiet zone lands on a card standing on
+  the same table (its lower edge is 10 mm above the table). Beyond about 300 mm
+  the lowest part of the margin falls on the table top; project onto a wall from
+  the table edge or raise the device.
+* The sculpture is 115 mm tall and sweeps a 159 mm circle: larger than the
+  100 mm starting envelope because the QR needs 2.2 mm modules (73 mm window)
+  and the block must hide it from both name directions.
+* The three 170 mm base parts need a 180 mm bed (5 mm margin each side); no
+  split variant is modelled.
+* One exhibition cycle takes 6.67 crank turns (not one): the knob had to sit in
+  the base corner outside the sculpture's sweep, which forced a 12-tooth pinion
+  and an idler. Each dwell is about 1 turn wide, the shutter-open window about
+  0.4 turn.
 
 ## Optional departure, not used
 

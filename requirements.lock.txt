@@ -63,7 +63,6 @@ trame-vuetify==3.3.0
 trimesh==5.2.2
 typing-extensions==4.16.0
 tzdata==2026.6
--e file:///home/user/JV_sculpture-
 vtk==9.6.2
 wslink==2.6.0
 yarl==1.25.1

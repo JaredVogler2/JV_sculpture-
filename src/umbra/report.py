@@ -170,7 +170,13 @@ def run_validation(cfg: Cfg, out_root="outputs", n_random: int = 40, quick: bool
                                                                      "time": v.get("estimated_time")}
                                                                  for k, v in sl["parts"].items()},
                           "production_filament_total_g": sl.get("production_filament_total_g"),
-                          "tie_toolpath_check": sl.get("tie_toolpath_check")}, ["validation/slicing_report.json"]))
+                          "tie_toolpath_check": sl.get("tie_toolpath_check"),
+                          "slicer_stability_hints": {k: [w.split("|")[2].strip() for w in v.get("warnings", [])
+                                                         if w.count("|") >= 2]
+                                                     for k, v in sl["parts"].items() if v.get("warnings")}},
+                         ["validation/slicing_report.json"],
+                         "hints are the slicer's own bridging / bed-adhesion remarks on parts printed without "
+                         "supports by design; see docs/print_settings.md"))
     else:
         reqs.append(_req("S1", "Slicer readiness", "NOT_RUN", note="run `python -m umbra.cli slice`"))
     for pid, text in PHYSICAL:

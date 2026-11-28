@@ -157,8 +157,21 @@ shadow by d x tan(yaw error): 75 mm -> 1.3 mm per degree (60 % of a module),
 
 ## 6. Integrated result on exported files
 
-See `outputs/validation/validation.json` (requirements O1-O8) for the current
-numbers; the summary table in `README.md` is copied from that file.
+From `outputs/validation/validation.json` (exported STLs + the real mechanism
+geometry in the scene, 3.0 mm emitter, L2 = 250 mm):
+
+| Requirement | Result |
+|---|---|
+| O1 JARED, yaw 0 | IoU 0.979 (finite emitter) / 0.985 (point source); missing dark 1.7 %, contamination 0.5 %; OCR "JARED" |
+| O2 VOGLER, yaw 90 | IoU 0.974 / 0.982; missing 2.2 %, contamination 0.5 %; OCR "VOGLER" |
+| O1b / O2b block solid | 0 leaking pixels of about 1.04 M |
+| O3 QR decode, yaw 45 | exact URL with OpenCV ArUco, zxing-cpp, ZBar (scan attempt); legacy OpenCV detector fails |
+| O4 modules | 0 errors of 625; worst bright 0.934, worst dark 0.000 |
+| O5 quiet zone | 4.1 modules; mean 0.961; 1.3 % below 50 % (the eight ties); 12 % below 90 % (tie + frame penumbra) |
+| O6 one-factor stress (39) | ArUco 97.4 %, zxing 100 %, ZBar 100 %; all three 97.4 % (fails: emitter 4.2 mm); any 100 % |
+| O7 combined stress (40) | all three 100 % (native scale only: 87.5 / 100 / 92.5 %); legacy OpenCV 45 % |
+| O8 words over the envelope | registered IoU >= 0.88 (JARED) / 0.87 (VOGLER); unregistered at +/-1 deg yaw 0.879 / 0.888 |
+| O9 stationary parts | 0 shadowed pixels in the word band and in the QR window |
 
 ## 7. Conclusions
 

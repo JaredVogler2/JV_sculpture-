@@ -15,8 +15,9 @@ artifacts named in brackets; regenerate them with the commands in `README.md`.
   renders a point source exactly (union of projected triangles) and a finite
   emitter by averaging N x N emitter samples. A lens/collimator was not selected:
   it adds parts and alignment and removes the penumbra this design needs (D7).
-* Baseline values: L1 = 300 mm, L2 = 300 mm (magnification 2.0 at the axis),
-  h_s = 92.04 mm = text baseline. Unit tests check magnification, sign
+* Baseline values: L1 = 300 mm, L2 = 250 mm (magnification 1.83 at the axis),
+  h_s = 92.04 mm = text baseline. The sculpture geometry depends on L1 and h_s
+  only; L2 just scales the picture (see D13). Unit tests check magnification, sign
   conventions, mirror sensitivity and penumbra width against closed forms
   [`tests/test_optics_units.py`].
 
@@ -106,9 +107,9 @@ pattern, at any tie width FDM can print, when the shadow is sharp. A tie of
 width w under a penumbra of width b has contrast ~ w / b; the detectors accept
 it below ~0.45. With w = 0.45 mm that needs b >= 1.0-1.2 mm at the lattice,
 i.e. an emitter of >= 2.3 mm at this geometry. The Gate-B sweep shows all three
-primary decoders at 6/6 from 2.3 to 4.0 mm even if the ties print at 0.55 mm.
-3.0 mm (a 2 x 2 mm-die domed LED) sits in the middle of that window; module
-contrast at the screen is still 0.91 worst case.
+primary decoders at 6/6 from 2.3 to 3.4 mm for ties printed anywhere between
+0.40 and 0.55 mm. 3.0 mm (a 2 x 2 mm-die domed LED) sits in the middle of that
+window; module contrast at the screen is still 0.93 worst case.
 
 ## D8. Tie rules (decoder-informed)
 
@@ -155,3 +156,23 @@ Native-scale-only rates are reported next to the pyramid rates so the choice
 hides nothing. The legacy `cv2.QRCodeDetector` needs an unbroken quiet zone and
 is reported for information only; acceptance uses OpenCV's ArUco-based detector
 plus zxing-cpp and ZBar.
+
+## D13. Nominal screen distance 250 mm (was 300)
+
+Measured on the full scene: at L2 = 300 mm the bottom of the QR's bright margin
+lies at v = -57 mm, 2 mm below the table top (z = -55), and the card-stand feet
+shadowed its lower corners. At 250 mm the margin ends at v = -44.8 mm, 10 mm
+above the table and 4 mm above the card's lower edge; words are 191 mm wide and
+the QR 94 mm, still inside the brief's ranges. The feet were moved to +/-125 mm.
+Requirement O9 now checks that no stationary part shadows the active image.
+
+## D14. Integration findings fixed by measurement
+
+| Finding (how it was found) | Fix |
+|---|---|
+| Lid-screw bosses near the lattice clipped 0.2 mm of the quiet zone (window-extent measurement) | bosses aligned with the QR frame; regression test on the window edges |
+| Lamp-head geometry at the emitter plane projected garbage over the whole screen (first render with the mechanism) | triangles within 45 mm of the emitter are excluded from the shadow render; vane clearance is checked analytically |
+| Mount holes requested "within r = 30" fell outside the plinth floor / into the lattice groove | positions moved (config shared by platter and plinth), radii 22.6 / 29.7 mm |
+| 0.5 mm x 62 mm lintel over the entrance aperture ("collapsing overhang" from the slicer) | aperture opened to the top; the lid closes it |
+| Off-screen voxels were treated as don't-care in the hull solver and inflated the bounds | off-screen = bright for the name views; the yaw sweep became sharper (only 45 / 135 deg clean) |
+| Text IoU dropped to 0.66 for a 3 mm LED offset | it is a pure image shift: sensitivity now reports translation-registered IoU |

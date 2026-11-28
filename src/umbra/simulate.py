@@ -276,7 +276,7 @@ def shutter_optics(cfg, n_src: int = 24, n_open: int = 21) -> dict:
     res["closed_blocks_all_direct_rays"] = _chk(worst_closed >= 1.0, {"blocked_fraction": _r(worst_closed, 4),
                                                                     "min_lateral_overlap_mm": _r(lat_closed, 2),
                                                                     "min_vertical_overlap_mm": _r(z_closed, 2)}, 1.0,
-                                                "rays from the 2.6 mm source through the snoot field stop; "
+                                                f"rays from the {li.emitter_d:.1f} mm source through the snoot field stop; "
                                                 "LED height -15 / 0 / +15 mm")
     res["open_clears_light_cone"] = _chk(worst_open <= 0.0, {"obstructed_fraction": _r(worst_open, 4),
                                                              "min_clearance_mm": _r(m_open, 2)}, 0.0)

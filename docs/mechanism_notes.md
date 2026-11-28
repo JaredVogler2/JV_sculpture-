@@ -149,11 +149,13 @@ and makes the drive lighter (6.67 turns per cycle).
 ## 6. Turntable, mount interface and hard stops (`cad/turntable.py`)
 
 * Platter dia 120 x 6, hub boss dia 30, pinion face 10 mm, lower boss dia 28.
-* **Sculpture interface (body frame, platter top):** dowel holes dia 4.1 x 4 deep at (26.0, 0.0) and
-  (-8.03, 24.73) for two loose dia 4 x 8 pins; M3 clearance holes with nut traps underneath at
-  (-8.89, -24.43) and (19.92, -16.71) (all on r = 26, at 0 / 108 / 250 / 320 deg: no rotational
-  symmetry, so only one yaw fits).  The sculpture floor needs matching dia 4.1 x >= 4 holes and two
-  M3 clearance holes; nothing protrudes above z = 0.  Config: `mechanism.mount.*`.
+* **Sculpture interface (body frame, platter top):** dowel holes dia 4.1 x 4 deep at (19.09, 12.02)
+  and (-26.87, 12.73) for two loose dia 4 x 8 pins (radii 22.6 and 29.7 mm: only one yaw fits); M3
+  clearance holes with nut traps underneath at (-12.02, -19.09) and (-12.73, 26.87).  These positions
+  were moved during integration so that all four lie inside the plinth floor, clear of the lattice
+  groove, the entrance wall and the lid-screw bosses; the sculpture floor has matching dia 4.2 through
+  holes and two M3 clearance holes; nothing protrudes above z = 0.  Config: `mechanism.mount.*`
+  (read by both the platter and the plinth builder).
 * Pointer notch on the platter rim at body azimuth 180 deg; deck engraving J / QR / V at 180 / 225 /
   270 deg plus 15 deg ticks.
 * Hard stops: a 4 mm key on the hub runs in an arc relief of the deck hole; boolean check: free at
@@ -217,13 +219,13 @@ optical axis 14.2 mm ahead of the aperture, open centre 23.2 mm to the side; the
 (re-set the two trunnion nuts afterwards).  Nearest approach of the vane to the snoot face 1.2 mm; it
 never touches the LED (>= 15 mm from the die).
 
-Ray check (`simulate.shutter_optics`: 25 points on the 2.6 mm source x 441 points on the snoot field
+Ray check (`simulate.shutter_optics`: 25 points on the 3.0 mm source x 441 points on the snoot field
 stop, LED height -15 / 0 / +15 mm):
 
 | state | result |
 |---|---|
-| closed | 100 % of direct rays blocked; overlap beyond the outermost ray 3.3 mm lateral, 8.4 mm vertical |
-| open | 0 % obstructed; clearance between the light cone and the vane 5.9 mm |
+| closed | 100 % of direct rays blocked; overlap beyond the outermost ray 2.8 mm lateral, 7.9 mm vertical |
+| open | 0 % obstructed; clearance between the light cone and the vane 5.5 mm |
 | linkage play at the vane | +/-1.46 mm (0.3 mm groove clearance + 0.2 mm joints, x 45 / 7.7) < both margins |
 | vane hub / post | top at z = 62, 8 mm below the lower edge of the illuminated field at that x |
 
@@ -231,7 +233,7 @@ Stray light: the snoot is a closed box; the only other opening is the top slot a
 plate tab (points upward, away from scene and screen).  No direct ray gets past the closed vane; what
 remains is light diffusely reflected by the matte-black vane and snoot face and escaping sideways
 through the 1.2-5.8 mm gap between them - second order, not quantified here (dark-room leak test is
-PHYSICAL_TEST_REQUIRED).  Heat: only light that has already passed the 2.6 mm aperture reaches the vane
+PHYSICAL_TEST_REQUIRED).  Heat: only light that has already passed the aperture reaches the vane
 (estimate <= 0.05 W, irradiance about 160 W/m^2 -> < 10 K rise); aluminium tape on the LED-facing side
 is an optional, labelled extra.
 
@@ -257,9 +259,11 @@ described as one.
   at z = -7 (limit -4); nothing but the crank is above z = 0 within r < 100; crank top z = +20.5
   (limit +25), all of it at x < -55.5; closest crank point to the axis 84.3 mm (limit 84).
   **Deviation:** the request "|y| > 70" is not met - the 28 mm knob spans |y| = 55.5 ... 83.5 because a
-  meshing pinion needs 12.5 mm to the wall.  Its point-source shadow lands >= 131 mm from the screen
-  centre line and below z = -71 mm on the screen, i.e. outside the plinth shadow (+/-126 mm) and below
-  the platter shadow line (-61 mm); the cranking hand is further out still.
+  meshing pinion needs 12.5 mm to the wall.  At the nominal screen distance (250 mm) its point-source
+  shadow lands >= 131.5 mm from the screen centre line and below z = -71 mm on the screen, i.e. outside
+  the plinth shadow (+/-116.9 mm) and below the platter shadow line (-48.6 mm); the limits are computed
+  from the optical layout, and the full shadow-scene render (validation requirement O9) confirms that no
+  fixed part shadows the active image.  The cranking hand is further out still.
 
 ## 11. LED arm (`cad/lighting.py`)
 
@@ -269,10 +273,11 @@ described as one.
   below through the slot) and carries the column socket and the vane-shaft tube.  `mast_column`
   (14 x 20 x 154 mm, 5 mm height scale), `led_carriage` (pinch clamp with one M4 x 25: LED height
   +/-15 mm), `led_head` (pitch hinge on an M3 x 50, +/-10 deg), `snoot`, four `aperture_plate_*`,
-  two `screen_foot` (5.2 mm slot, card face on x = +300).
+  two `screen_foot` (5.2 mm slot, card face on x = `optics.screen_distance` = +250, feet at
+  y = +/-125 under the ends of an A4-landscape card, outside the QR window).
 * LED position: die at (-300, 0, +92).  Heat-sink front face at x = -303.1, aperture / diffuser slot
-  at x = -295 (5 mm ahead of the die), field stop 11.5 x 10.0 mm at x = -285 (+/-20 deg horizontal,
-  +10 / -22 deg vertical field for a 2.6 mm source), vane 1.2 mm ahead of that.
+  at x = -295 (5 mm ahead of the die), field stop at x = -285 sized for +/-20 deg horizontal and
+  +10 / -22 deg vertical field for the 3.0 mm nominal source, vane 1.2 mm ahead of that.
 * LED: 2 x 2 mm-die class white power LED on a 20 mm star MCPCB (Cree XP-L / XM-L2, Luminus SST-40
   class), 350 mA.  The star is screwed (or thermally bonded) to a **bought 50 x 50 x 3 mm aluminium
   plate** (drill 4 x dia 3.4 on a 40 mm square; four M3 x 20 + nuts clamp snoot, plate and head
@@ -280,7 +285,8 @@ described as one.
   (44 degC at 25 degC); the printed head touches the plate only along two 7 mm ribs.  PLA is
   acceptable at 350 mA; PETG is recommended for `led_head` and `snoot` above that.
 * Aperture plates: the effective source is a diffuser disc (PTFE tape or 1 mm opal film) directly
-  behind an aperture of 1.5 / 2.0 / **2.6** / 3.2 mm.  Irradiance on the plate 5 mm from a 1 W LED is of
+  behind an aperture of 2.0 / 2.6 / **3.0** / 3.6 mm (the optics decode window is 2.3-3.4 mm; a
+  bare 2 x 2 mm-die domed LED needs no aperture at all).  Irradiance on the plate 5 mm from a 1 W LED is of
   order 4 mW/mm^2, enough to soften PLA locally, so **operate with plates cut from 0.3-0.5 mm
   aluminium or brass (same 24.8 x 32 mm outline, painted matte black)**; the printed plates are drilling
   templates / low-current (<= 100 mA) alignment aids and are labelled as such in the manifest.
@@ -293,7 +299,8 @@ described as one.
 
 ## 12. Load estimate (`mechanism.load_estimate`) - analytical, with these assumptions
 
-Total yaw inertia 5.0e-4 kg m^2 (4.0e-4 sculpture from config + 1.2e-4 turntable estimate), crank at
+Total yaw inertia 6.0e-4 kg m^2 (4.5e-4 sculpture, computed from the exported meshes at their sliced
+mass of 168 g + screws, + turntable estimate), crank at
 1 rev/s, detent torque from section 7, bearing drag 0.002 N m per bearing pair, PLA-on-PLA guide
 friction mu = 0.25 with geometry factor 1 + 2 x 12.3 / 60, 92 % efficiency per printed mesh, 0.5 N
 lumped shutter follower force.  Results: peak inertial torque 0.004 N m (negligible), peak detent load
@@ -312,8 +319,9 @@ round-trip volumes match (manifest, `--roundtrip`).
 
 ## 14. Printed parts
 
-Material black PLA+, 0.4 mm nozzle, 0.2 mm layers unless noted.  Mass = volume x 1.24 g/cm^3 x an
-assumed solid fraction per part (not a slicer result).
+Material black PLA+, 0.4 mm nozzle, 0.2 mm layers unless noted.  Mass in this table = volume x
+1.24 g/cm^3 x an assumed solid fraction per part; the masses and times actually produced by the slicer
+are in `docs/print_settings.md` (generated from `outputs/validation/slicing_report.json`).
 
 | part | qty | print bbox (mm) | est. mass (g) | print orientation | supports / bridges | settings |
 |---|---|---|---|---|---|---|
@@ -338,7 +346,7 @@ assumed solid fraction per part (not a slicer result).
 | `led_carriage` | 1 | 46 x 32 x 24 | 14 | as modelled | none | 4 perimeters, 30 % |
 | `led_head` | 1 | 17 x 47 x 46 | 7 | -Y edge on the bed | none | 4 perimeters (PETG > 350 mA) |
 | `snoot` | 1 | 50 x 50 x 18 | 7 | flange on the bed | 26 mm field-stop bridge | 3 perimeters (PETG > 350 mA) |
-| `aperture_plate_1p5/2p0/2p6/3p2` | 4 | 32 x 25 x 1 | 1 | flat | none | templates - see section 11 |
+| `aperture_plate_2p0/2p6/3p0/3p6` | 4 | 32 x 25 x 1 | 1 | flat | none | templates - see section 11 |
 | `screen_foot` | 2 | 42 x 70 x 22 | 22 | flat | none | 2 perimeters, 10 % |
 | 8 coupons | 1 each | <= 96 x 42 x 16 | 46 total | flat | none | as the parts they stand for |
 
@@ -410,7 +418,7 @@ module coupons belong to the optics workstream.
 | magnets 2.6 mm apart | 0.21 N m detent, 0.15 N m at the crank when crossing the QR detent | 6 mm gap: 0.084 N m, 0.039 N m at the crank |
 | single 608 + thrust ring | friction 0.03 N m would give a +/-1.9 deg dead band at 1 N m/rad | two opposed 608 in the hub (rolling support of the tipping moment) |
 | vane on a 31 mm arm, perpendicular when closed | open vane cut 150 mm^3 into the snoot | 45 mm arm, plate perpendicular to the arm, pushed forward until 1.2 mm clear over the whole swing |
-| 24 mm wide vane | closed overlap 2.5 mm vs +/-1.5 mm linkage play | 26 mm vane: 3.3 mm |
+| 24 mm wide vane | closed overlap 2.5 mm vs +/-1.5 mm linkage play | 26 mm vane: 3.3 mm (2.8 mm with the final 3.0 mm source) |
 | dwell relief 0.15 mm | free play +/-1.79 deg | 0.05 mm: +/-1.31 deg, still absorbs +/-0.275 mm cam error |
 | neighbouring deck magnet biases the detent | +/-0.048 deg at JARED / VOGLER | pockets shifted +/-0.05 deg -> 0.002 deg |
 
