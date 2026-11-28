@@ -26,7 +26,7 @@
     "stl": "outputs/stl/mech_base_shell.stl"
    },
    "checksum": {
-    "step": "be093162fa644cdc",
+    "step": "226f99a8c74eaf0c",
     "stl": "054ab8765bf0bc2c"
    },
    "stl_watertight": true,
@@ -57,7 +57,7 @@
     "stl": "outputs/stl/mech_mid_plate.stl"
    },
    "checksum": {
-    "step": "2253746bea3f451c",
+    "step": "638ea22b2cc51192",
     "stl": "0eafcd12bbeb3816"
    },
    "stl_watertight": true,
@@ -88,7 +88,7 @@
     "stl": "outputs/stl/mech_deck.stl"
    },
    "checksum": {
-    "step": "5be1ee2bec5549b3",
+    "step": "1ab493ad9f6f1dc3",
     "stl": "dc671595be104a7c"
    },
    "stl_watertight": true,
@@ -119,7 +119,7 @@
     "stl": "outputs/stl/mech_cam.stl"
    },
    "checksum": {
-    "step": "6493f951c3961425",
+    "step": "6e3a0428cd17db08",
     "stl": "6523f48d378ad3f2"
    },
    "stl_watertight": true,
@@ -150,7 +150,7 @@
     "stl": "outputs/stl/mech_turntable.stl"
    },
    "checksum": {
-    "step": "f72410ac71b5f452",
+    "step": "0783d51beaf7c66d",
     "stl": "174b8880ab9972a1"
    },
    "stl_watertight": true,
@@ -181,7 +181,7 @@
     "stl": "outputs/stl/mech_rack_slider.stl"
    },
    "checksum": {
-    "step": "a4431f071907bf57",
+    "step": "762a1b28e2f17167",
     "stl": "7dea378b0793765c"
    },
    "stl_watertight": true,
@@ -212,7 +212,7 @@
     "stl": "outputs/stl/mech_spacer_a.stl"
    },
    "checksum": {
-    "step": "75f18a89061421ae",
+    "step": "26fda1dcbe9fe6e6",
     "stl": "76076ca78455508f"
    },
    "stl_watertight": true,
@@ -243,7 +243,7 @@
     "stl": "outputs/stl/mech_spacer_b.stl"
    },
    "checksum": {
-    "step": "b13fff81638aa86f",
+    "step": "20dd2ca614724027",
     "stl": "43eeb2e5655ed585"
    },
    "stl_watertight": true,
@@ -274,7 +274,7 @@
     "stl": "outputs/stl/mech_magnet_cap.stl"
    },
    "checksum": {
-    "step": "f2339e0ff6834620",
+    "step": "1d10f8838b1165d2",
     "stl": "d5d791773716d3a8"
    },
    "stl_watertight": true,
@@ -305,7 +305,7 @@
     "stl": "outputs/stl/mech_idler_gear.stl"
    },
    "checksum": {
-    "step": "a929f6c6832d6566",
+    "step": "516f507f456a0cff",
     "stl": "13c2fdb4305d77dd"
    },
    "stl_watertight": true,
@@ -336,7 +336,7 @@
     "stl": "outputs/stl/mech_crank_shaft.stl"
    },
    "checksum": {
-    "step": "1342cf6ed2f3505d",
+    "step": "0e95b14b6e66e3a6",
     "stl": "e3e9b9d6696ff36c"
    },
    "stl_watertight": true,
@@ -367,7 +367,7 @@
     "stl": "outputs/stl/mech_crank_knob.stl"
    },
    "checksum": {
-    "step": "8ec3ff256ac1b63b",
+    "step": "76ddb25e5a72e504",
     "stl": "2cfe7df81e5c77cf"
    },
    "stl_watertight": true,
@@ -398,7 +398,7 @@
     "stl": "outputs/stl/mech_shutter_follower.stl"
    },
    "checksum": {
-    "step": "1ad3021c7b63301d",
+    "step": "0a3c7d57c6ca0539",
     "stl": "06c04e3f6a51a639"
    },
    "stl_watertight": true,
@@ -429,7 +429,7 @@
     "stl": "outputs/stl/mech_vane_shaft.stl"
    },
    "checksum": {
-    "step": "591df65b2fa1d35f",
+    "step": "e5f620c129f35659",
     "stl": "60468faf8332d61f"
    },
    "stl_watertight": true,
@@ -460,7 +460,7 @@
     "stl": "outputs/stl/mech_shutter_vane.stl"
    },
    "checksum": {
-    "step": "37ba7cfd2ee8c897",
+    "step": "3c67ff422f984023",
     "stl": "57fa41862ba68ae0"
    },
    "stl_watertight": true,
@@ -491,7 +491,7 @@
     "stl": "outputs/stl/mech_rod_trunnion.stl"
    },
    "checksum": {
-    "step": "a8f2d83587c256c7",
+    "step": "126c70b1040e97f7",
     "stl": "14b3fb8a6157bbc5"
    },
    "stl_watertight": true,
@@ -507,28 +507,28 @@
    "bbox_print_mm": [
     173.0,
     60.0,
-    16.5
+    34.0
    ],
    "fits_bed": true,
-   "volume_mm3": 34603.7,
-   "mass_g_est": 21.5,
+   "volume_mm3": 35725.0,
+   "mass_g_est": 22.1,
    "solid_fraction_assumed": 0.5,
    "quantity": 1,
    "print_orientation": "channel floor on the bed",
-   "supports": "none (two 32 mm bridges)",
+   "supports": "none (finger guards are 45 deg gables)",
    "notes": "3 perimeters, 20 % infill",
    "files": {
     "step": "outputs/step/mech_rail_a.step",
     "stl": "outputs/stl/mech_rail_a.stl"
    },
    "checksum": {
-    "step": "61a882dd2f84e4e5",
-    "stl": "1a04041c437c32d9"
+    "step": "3fc6cd6b05ec284e",
+    "stl": "80aea672befba27e"
    },
    "stl_watertight": true,
    "stl_winding_consistent": true,
-   "stl_triangles": 3212,
-   "stl_volume_mm3": 34604.1,
+   "stl_triangles": 3228,
+   "stl_volume_mm3": 35725.4,
    "stl_bodies": 1
   },
   {
@@ -553,7 +553,7 @@
     "stl": "outputs/stl/mech_rail_b.stl"
    },
    "checksum": {
-    "step": "0d9bd7467f91d168",
+    "step": "fbcfd5451dd7a27b",
     "stl": "bcc62a4a1b6fab04"
    },
    "stl_watertight": true,
@@ -584,7 +584,7 @@
     "stl": "outputs/stl/mech_mast_sled.stl"
    },
    "checksum": {
-    "step": "d429f5c4a357ee42",
+    "step": "61fffb616e7d3299",
     "stl": "d442d1c1a29adabe"
    },
    "stl_watertight": true,
@@ -615,7 +615,7 @@
     "stl": "outputs/stl/mech_mast_column.stl"
    },
    "checksum": {
-    "step": "f7657f63c559a479",
+    "step": "d8d20a3e5a0fa552",
     "stl": "9f81f4d23365c632"
    },
    "stl_watertight": true,
@@ -646,7 +646,7 @@
     "stl": "outputs/stl/mech_led_carriage.stl"
    },
    "checksum": {
-    "step": "6c30e9f1fc19e3e5",
+    "step": "3e24ff39798193aa",
     "stl": "e246f6e8db1633a3"
    },
    "stl_watertight": true,
@@ -677,7 +677,7 @@
     "stl": "outputs/stl/mech_led_head.stl"
    },
    "checksum": {
-    "step": "20a016ed6ae74abb",
+    "step": "79a3ec9a8d07c1b3",
     "stl": "8296ff567ebaf5d4"
    },
    "stl_watertight": true,
@@ -708,7 +708,7 @@
     "stl": "outputs/stl/mech_snoot.stl"
    },
    "checksum": {
-    "step": "afe56682b8d0a6f9",
+    "step": "debacdee310e94c6",
     "stl": "533556b8c7c3c71d"
    },
    "stl_watertight": true,
@@ -739,7 +739,7 @@
     "stl": "outputs/stl/mech_aperture_plate_2p0.stl"
    },
    "checksum": {
-    "step": "b5425d92b8430e3f",
+    "step": "ed4ee71a247b1a8f",
     "stl": "2650e3c8c9dfb648"
    },
    "stl_watertight": true,
@@ -770,7 +770,7 @@
     "stl": "outputs/stl/mech_aperture_plate_2p6.stl"
    },
    "checksum": {
-    "step": "7d495596fa837a8e",
+    "step": "aaf9537ad138614a",
     "stl": "02dda8c248f36277"
    },
    "stl_watertight": true,
@@ -801,7 +801,7 @@
     "stl": "outputs/stl/mech_aperture_plate_3p0.stl"
    },
    "checksum": {
-    "step": "ca5713e51423ac7f",
+    "step": "8a09cb22f244f0bb",
     "stl": "efd479ca80a1a08d"
    },
    "stl_watertight": true,
@@ -832,7 +832,7 @@
     "stl": "outputs/stl/mech_aperture_plate_3p6.stl"
    },
    "checksum": {
-    "step": "bbe3e452e520f96f",
+    "step": "b8bb6ca1b911b8d0",
     "stl": "c93ccb7171ec9680"
    },
    "stl_watertight": true,
@@ -863,7 +863,7 @@
     "stl": "outputs/stl/mech_screen_foot.stl"
    },
    "checksum": {
-    "step": "cb793091ab77fb65",
+    "step": "14911bc256752e14",
     "stl": "2e2b23a5d59b0be2"
    },
    "stl_watertight": true,
@@ -894,7 +894,7 @@
     "stl": "outputs/stl/mech_coupon_clearance_plate.stl"
    },
    "checksum": {
-    "step": "cf3b7a6f4bcdb87e",
+    "step": "f2d4cf243e93a453",
     "stl": "017464501ba32110"
    },
    "stl_watertight": true,
@@ -925,7 +925,7 @@
     "stl": "outputs/stl/mech_coupon_clearance_plug.stl"
    },
    "checksum": {
-    "step": "22f418762ce4d4df",
+    "step": "118962a080893298",
     "stl": "6fb665aca5aeaa88"
    },
    "stl_watertight": true,
@@ -956,7 +956,7 @@
     "stl": "outputs/stl/mech_coupon_bearing.stl"
    },
    "checksum": {
-    "step": "d7551c938d9ead03",
+    "step": "39a8d4166aea5a70",
     "stl": "c0725c67685c0e0b"
    },
    "stl_watertight": true,
@@ -987,7 +987,7 @@
     "stl": "outputs/stl/mech_coupon_magnet.stl"
    },
    "checksum": {
-    "step": "0b343fd9f28cdd37",
+    "step": "e75f2491ef5dab4f",
     "stl": "edc6e9e91ab3626c"
    },
    "stl_watertight": true,
@@ -1018,7 +1018,7 @@
     "stl": "outputs/stl/mech_coupon_fasteners.stl"
    },
    "checksum": {
-    "step": "bede46c8fa5ce862",
+    "step": "719ad796914cbf4f",
     "stl": "3ec0195d8ad5b025"
    },
    "stl_watertight": true,
@@ -1049,7 +1049,7 @@
     "stl": "outputs/stl/mech_coupon_rack_bed.stl"
    },
    "checksum": {
-    "step": "1539e3ed8e505034",
+    "step": "d4a29a632e3c698f",
     "stl": "074c9f5d9f3d984c"
    },
    "stl_watertight": true,
@@ -1080,7 +1080,7 @@
     "stl": "outputs/stl/mech_coupon_rack.stl"
    },
    "checksum": {
-    "step": "6f721e9d94908308",
+    "step": "7e6845df101b1996",
     "stl": "52f146871b099ba6"
    },
    "stl_watertight": true,
@@ -1111,7 +1111,7 @@
     "stl": "outputs/stl/mech_coupon_pinion.stl"
    },
    "checksum": {
-    "step": "8ba7c1dcad387940",
+    "step": "9b96cd2117fda5d4",
     "stl": "e0937690f64fe5c2"
    },
    "stl_watertight": true,
@@ -1123,9 +1123,9 @@
  ],
  "assembly_step": {
   "file": "outputs/step/mech_assembly.step",
-  "checksum": "d461c2f4a221f5da",
+  "checksum": "3ada91d4b2dbc93f",
   "cam_deg": 0.0
  },
  "all_parts_ok": true,
- "total_printed_mass_g_est": 623.0
+ "total_printed_mass_g_est": 623.6
 }
